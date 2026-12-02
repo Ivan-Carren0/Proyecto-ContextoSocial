@@ -34,7 +34,6 @@ Desarrollar una plataforma web centrada en las personas mayores que facilite su 
 
 ## Prototipo en Figma
 
-- [Abrir diseño de EntreNos](https://www.figma.com/design/S1pynOgBanqovaGyNHDHaa/entreNos?node-id=0-1&t=jYNaofsisHB7Gg3Y-1)
 - [Abrir prototipo navegable](https://www.figma.com/proto/S1pynOgBanqovaGyNHDHaa/entreNos?node-id=25-1040&p=f&t=46Y36GaNEC6BRdID-0&scaling=min-zoom&content-scaling=fixed&page-id=25%3A1039&starting-point-node-id=25%3A1040&show-proto-sidebar=1)
 
 ## Planificación
