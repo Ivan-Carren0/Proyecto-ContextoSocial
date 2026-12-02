@@ -1,0 +1,1680 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R] /Count 11 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1064 >>
+stream
+q 135.00 0 0 135.00 230.00 645.00 cm /Im1 Do Q
+BT 0.000 0.000 0.000 rg /F2 18.0 Tf 149.86 559.00 Td (Especificación de Requerimientos) Tj ET
+BT 0.000 0.000 0.000 rg /F2 14.0 Tf 125.56 397.00 Td (ICC710-1: COMPRENSIÓN DEL CONTEXTO SOCIAL) Tj ET
+BT 0.000 0.000 0.000 rg /F2 12.0 Tf 74.00 260.00 Td (Nombres:) Tj ET
+BT 0.000 0.000 0.000 rg /F1 12.0 Tf 132.00 260.00 Td (Bárbara Sanhueza, Diego Torres, Iván Carreño) Tj ET
+BT 0.000 0.000 0.000 rg /F2 12.0 Tf 411.00 260.00 Td (Grupo:) Tj ET
+BT 0.000 0.000 0.000 rg /F1 12.0 Tf 457.00 260.00 Td (5) Tj ET
+BT 0.000 0.000 0.000 rg /F2 12.0 Tf 74.00 230.00 Td (Carrera:) Tj ET
+BT 0.000 0.000 0.000 rg /F1 12.0 Tf 127.00 230.00 Td (Ingeniería Informática) Tj ET
+BT 0.000 0.000 0.000 rg /F2 12.0 Tf 74.00 200.00 Td (Fecha:) Tj ET
+BT 0.000 0.000 0.000 rg /F1 12.0 Tf 119.00 200.00 Td (28-11-2026) Tj ET
+BT 0.000 0.000 0.000 rg /F2 12.0 Tf 74.00 170.00 Td (Docente:) Tj ET
+BT 0.000 0.000 0.000 rg /F1 12.0 Tf 128.00 170.00 Td (Jorge Alberto Hochstetter Diez) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1072 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+BT 0.000 0.000 0.000 rg /F2 14.0 Tf 74.00 787.00 Td (Índice) Tj ET
+BT 0.000 0.000 0.000 rg /F2 9.5 Tf 58.00 735.00 Td (1. Requerimientos Funcionales) Tj ET
+BT 0.000 0.000 0.000 rg /F2 9.5 Tf 530.00 735.00 Td (3) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.5 Tf 78.00 719.00 Td (1.1. Requerimientos No Funcionales) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.5 Tf 530.00 719.00 Td (6) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.5 Tf 78.00 704.00 Td (1.2. Relación con la Problemática Social) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.5 Tf 530.00 704.00 Td (7) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.5 Tf 78.00 689.00 Td (1.3. Definición Formal) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.5 Tf 530.00 689.00 Td (10) Tj ET
+BT 0.000 0.000 0.000 rg /F2 9.5 Tf 58.00 670.00 Td (2. Prototipado en Figma) Tj ET
+BT 0.000 0.000 0.000 rg /F2 9.5 Tf 530.00 670.00 Td (10) Tj ET
+BT 0.000 0.000 0.000 rg /F2 9.5 Tf 58.00 654.00 Td (3. Planificación) Tj ET
+BT 0.000 0.000 0.000 rg /F2 9.5 Tf 530.00 654.00 Td (11) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 9190 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+BT 0.000 0.000 0.000 rg /F2 16.0 Tf 58.00 787.00 Td (1. Requerimientos Funcionales) Tj ET
+q 0.730 0.810 0.940 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 227.43 735.00 Td (Requerimientos Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 70.00 699.00 m 70.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 74.00 716.00 Td (Requerimiento) Tj ET
+q 0 G 0.55 w 177.00 699.00 m 177.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 181.00 716.00 Td (Verbo Imperativo) Tj ET
+q 0 G 0.55 w 278.00 699.00 m 278.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 282.00 716.00 Td (Descripción de la Acción Obligatoria) Tj ET
+q 0 G 0.55 w 495.00 699.00 m 495.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 499.00 716.00 Td (Actor\(es\)) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 594.80 545.00 104.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 689.00 Td (RF-01) Tj ET
+q 0 G 0.55 w 70.00 594.80 m 70.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 689.00 Td (Registro e inicio de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 678.20 Td (sesión) Tj ET
+q 0 G 0.55 w 177.00 594.80 m 177.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 689.00 Td (Registrar e iniciar) Tj ET
+q 0 G 0.55 w 278.00 594.80 m 278.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 689.00 Td (El sistema deberá permitir crear cuentas) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 678.20 Td (personales y de organización, iniciar sesión y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 667.40 Td (recuperar la contraseña con un enlace de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 656.60 Td (duración limitada enviado al correo, mediante) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 645.80 Td (el flujo del tipo de cuenta.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 635.00 Td (Criterio de aceptación: En ambos tipos de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 624.20 Td (cuenta, la recuperación deberá devolver al) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 613.40 Td (acceso correspondiente y el enlace deberá) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 602.60 Td (caducar según el plazo configurado.) Tj ET
+q 0 G 0.55 w 495.00 594.80 m 495.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 689.00 Td (Persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 678.20 Td (/ organización) Tj ET
+q 0 G 0.50 w 25.00 393.40 545.00 201.40 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 584.80 Td (RF-02) Tj ET
+q 0 G 0.55 w 70.00 393.40 m 70.00 594.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 584.80 Td (Funciones y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 574.00 Td (beneficios de la) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 563.20 Td (organización) Tj ET
+q 0 G 0.55 w 177.00 393.40 m 177.00 594.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 584.80 Td (Asignar y habilitar) Tj ET
+q 0 G 0.55 w 278.00 393.40 m 278.00 594.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 584.80 Td (El sistema deberá distinguir la cuenta de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 574.00 Td (persona mayor \(explorar, crear y participar\)) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 563.20 Td (de la cuenta organizacional \(publicar y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 552.40 Td (gestionar participantes\). Durante el registro,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 541.60 Td (la organización seleccionará su tipo en el) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 530.80 Td (campo «Tipo de organización», usando las) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 520.00 Td (opciones del prototipo \(por ejemplo, Centro) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 509.20 Td (comunitario\). Al aprobarse la verificación, el) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 498.40 Td (sistema habilitará automáticamente las) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 487.60 Td (funciones organizacionales y el permiso para) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 476.80 Td (destacar publicaciones acordes al tipo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 466.00 Td (seleccionado, sin postulación adicional.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 455.20 Td (Criterio de aceptación: Una organización en) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 444.40 Td (revisión no podrá publicar. Al aprobarse, el) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 433.60 Td (sistema habilitará de inmediato sus funciones) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 422.80 Td (organizacionales y el permiso de publicación) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 412.00 Td (destacada correspondiente al tipo elegido en) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 401.20 Td (el registro.) Tj ET
+q 0 G 0.55 w 495.00 393.40 m 495.00 594.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 584.80 Td (Persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 574.00 Td (/ organización) Tj ET
+q 0 G 0.50 w 25.00 267.60 545.00 125.80 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 383.40 Td (RF-03) Tj ET
+q 0 G 0.55 w 70.00 267.60 m 70.00 393.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 383.40 Td (Perfil, preferencias) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 372.60 Td (y accesibilidad) Tj ET
+q 0 G 0.55 w 177.00 267.60 m 177.00 393.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 383.40 Td (Consultar y editar) Tj ET
+q 0 G 0.55 w 278.00 267.60 m 278.00 393.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 383.40 Td (El sistema deberá permitir a la persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 372.60 Td (editar su perfil, intereses, objetivo, comuna) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 361.80 Td (y necesidades de apoyo; mostrar públicamente) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 351.00 Td (en el perfil el correo electrónico registrado;) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 340.20 Td (y elegir tamaño de texto estándar, mediano) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 329.40 Td (o grande.   ) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 318.60 Td (Criterio de aceptación: Los cambios guardados) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 307.80 Td (deberán reflejarse en el perfil y las vistas) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 297.00 Td (correspondientes. El correo registrado) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 286.20 Td (aparecerá visible en el perfil público y se) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 275.40 Td (aplicará el tamaño de texto seleccionado.) Tj ET
+q 0 G 0.55 w 495.00 267.60 m 495.00 393.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 383.40 Td (Persona mayor) Tj ET
+q 0 G 0.50 w 25.00 98.60 545.00 169.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 257.60 Td (RF-04) Tj ET
+q 0 G 0.55 w 70.00 98.60 m 70.00 267.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 257.60 Td (Búsqueda y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 246.80 Td (publicación destacada) Tj ET
+q 0 G 0.55 w 177.00 98.60 m 177.00 267.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 257.60 Td (Buscar y destacar) Tj ET
+q 0 G 0.55 w 278.00 98.60 m 278.00 267.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 257.60 Td (El sistema deberá permitir buscar) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 246.80 Td (actividades por texto y filtrar por Todas,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 236.00 Td (Hoy, Esta semana y Gratis. La organización) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 225.20 Td (verificada podrá destacar una publicación) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 214.40 Td (según el tipo seleccionado en el registro.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 203.60 Td (La publicación destacada aparecerá al inicio) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 192.80 Td (de la lista de actividades; destacarla solo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 182.00 Td (determina su posición.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 171.20 Td () Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 160.40 Td () Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 149.60 Td (                                                                                                                                       ) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 171.20 Td (Criterio de aceptación: La búsqueda y los) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 160.40 Td (filtros deberán actualizar los resultados. Al) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 149.60 Td (destacar una publicación, esta aparecerá al) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 138.80 Td (inicio de la lista de actividades.) Tj ET
+q 0 G 0.55 w 495.00 98.60 m 495.00 267.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 257.60 Td (Persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 246.80 Td (/ organización) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 236.00 Td (verificada) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 8943 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+q 0.730 0.810 0.940 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 227.43 735.00 Td (Requerimientos Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 70.00 699.00 m 70.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 74.00 716.00 Td (Requerimiento) Tj ET
+q 0 G 0.55 w 177.00 699.00 m 177.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 181.00 716.00 Td (Verbo Imperativo) Tj ET
+q 0 G 0.55 w 278.00 699.00 m 278.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 282.00 716.00 Td (Descripción de la Acción Obligatoria) Tj ET
+q 0 G 0.55 w 495.00 699.00 m 495.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 499.00 716.00 Td (Actor\(es\)) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 584.00 545.00 115.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 689.00 Td (RF-05) Tj ET
+q 0 G 0.55 w 70.00 584.00 m 70.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 689.00 Td (Detalle de actividad) Tj ET
+q 0 G 0.55 w 177.00 584.00 m 177.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 689.00 Td (Consultar) Tj ET
+q 0 G 0.55 w 278.00 584.00 m 278.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 689.00 Td (El sistema deberá mostrar el nombre, fecha,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 678.20 Td (hora, lugar, distancia cuando esté disponible,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 667.40 Td (organización o persona organizadora, duración,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 656.60 Td (cupos, descripción y datos de accesibilidad de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 645.80 Td (la actividad seleccionada.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 635.00 Td (Criterio de aceptación: Al abrir una actividad) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 624.20 Td (desde resultados o recomendaciones, el detalle) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 613.40 Td (deberá corresponder a esa actividad y mostrar) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 602.60 Td (los datos disponibles sin contradicciones con) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 591.80 Td (la tarjeta de origen.) Tj ET
+q 0 G 0.55 w 495.00 584.00 m 495.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 689.00 Td (Persona mayor) Tj ET
+q 0 G 0.50 w 25.00 447.40 545.00 136.60 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 574.00 Td (RF-06) Tj ET
+q 0 G 0.55 w 70.00 447.40 m 70.00 584.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 574.00 Td (Actividades) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 563.20 Td (guardadas,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 552.40 Td (participación y plan) Tj ET
+q 0 G 0.55 w 177.00 447.40 m 177.00 584.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 574.00 Td (Guardar y organizar) Tj ET
+q 0 G 0.55 w 278.00 447.40 m 278.00 584.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 574.00 Td (El sistema deberá permitir guardar una) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 563.20 Td (actividad para revisarla después, confirmar la) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 552.40 Td (participación por separado, consultar las) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 541.60 Td (próximas actividades en el plan personal y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 530.80 Td (activar o desactivar recordatorios, enviados) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 520.00 Td (dos horas antes cuando estén activados.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 509.20 Td (Criterio de aceptación: Guardar una actividad) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 498.40 Td (no deberá inscribir a la persona. Solo al) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 487.60 Td (confirmar la participación se añadirá al plan.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 476.80 Td (El estado del recordatorio deberá coincidir) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 466.00 Td (con la opción elegida y, si está activado,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 455.20 Td (indicar el aviso dos horas antes.) Tj ET
+q 0 G 0.55 w 495.00 447.40 m 495.00 584.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 574.00 Td (Persona mayor) Tj ET
+q 0 G 0.50 w 25.00 289.20 545.00 158.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 437.40 Td (RF-07) Tj ET
+q 0 G 0.55 w 70.00 289.20 m 70.00 447.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 437.40 Td (Creación y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 426.60 Td (publicación de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 415.80 Td (actividades) Tj ET
+q 0 G 0.55 w 177.00 289.20 m 177.00 447.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 437.40 Td (Crear y publicar) Tj ET
+q 0 G 0.55 w 278.00 289.20 m 278.00 447.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 437.40 Td (El sistema deberá permitir a la persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 426.60 Td (crear una actividad con título, categoría,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 415.80 Td (fecha, hora, lugar y opciones de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 405.00 Td (accesibilidad. Permitirá a una organización) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 394.20 Td (verificada publicar una actividad asociada a) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 383.40 Td (su entidad, indicando nombre, responsable,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 372.60 Td (fecha, hora, cupos, lugar y opciones de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 361.80 Td (accesibilidad y apoyo.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 351.00 Td (Criterio de aceptación: La persona mayor podrá) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 340.20 Td (completar los campos de su formulario. La) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 329.40 Td (organización podrá publicar solo con) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 318.60 Td (verificación aprobada; la actividad publicada) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 307.80 Td (quedará asociada a su entidad y mostrará) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 297.00 Td (confirmación.) Tj ET
+q 0 G 0.55 w 495.00 289.20 m 495.00 447.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 437.40 Td (Persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 426.60 Td (/ organización) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 415.80 Td (verificada) Tj ET
+q 0 G 0.50 w 25.00 120.20 545.00 169.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 279.20 Td (RF-08) Tj ET
+q 0 G 0.55 w 70.00 120.20 m 70.00 289.20 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 279.20 Td (Gestión de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 268.40 Td (actividades y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 257.60 Td (participantes) Tj ET
+q 0 G 0.55 w 177.00 120.20 m 177.00 289.20 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 279.20 Td (Gestionar y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 268.40 Td (notificar) Tj ET
+q 0 G 0.55 w 278.00 120.20 m 278.00 289.20 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 279.20 Td (El sistema deberá permitir a una organización) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 268.40 Td (verificada consultar las actividades) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 257.60 Td (publicadas y su número de cupos ocupados,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 246.80 Td (revisar la lista de participantes, editar o) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 236.00 Td (cancelar una actividad. Al cancelarla, enviará) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 225.20 Td (una notificación a todas las personas inscritas.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 214.40 Td (Las necesidades de apoyo solo se mostrarán si) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 203.60 Td (cada participante autorizó compartirlas para) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 192.80 Td (dicha actividad.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 182.00 Td (Criterio de aceptación: Editar actualizará) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 171.20 Td (los datos; cancelar pedirá confirmación) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 160.40 Td (y notificará a todas las personas inscritas.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 149.60 Td (La lista y el conteo de cupos deberán) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 138.80 Td (coincidir. Las necesidades de apoyo solo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 128.00 Td (se mostrarán con autorización vigente.                                ) Tj ET
+q 0 G 0.55 w 495.00 120.20 m 495.00 289.20 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 279.20 Td (Organización) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 268.40 Td (verificada) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 9210 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+q 0.730 0.810 0.940 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 227.43 735.00 Td (Requerimientos Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 70.00 699.00 m 70.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 74.00 716.00 Td (Requerimiento) Tj ET
+q 0 G 0.55 w 177.00 699.00 m 177.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 181.00 716.00 Td (Verbo Imperativo) Tj ET
+q 0 G 0.55 w 278.00 699.00 m 278.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 282.00 716.00 Td (Descripción de la Acción Obligatoria) Tj ET
+q 0 G 0.55 w 495.00 699.00 m 495.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 499.00 716.00 Td (Actor\(es\)) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 476.00 545.00 223.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 689.00 Td (RF-09) Tj ET
+q 0 G 0.55 w 70.00 476.00 m 70.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 689.00 Td (Personas de confianza) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 678.20 Td (y permisos de acceso) Tj ET
+q 0 G 0.55 w 177.00 476.00 m 177.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 689.00 Td (Autorizar y revocar) Tj ET
+q 0 G 0.55 w 278.00 476.00 m 278.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 689.00 Td (El sistema deberá permitir invitar a una) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 678.20 Td (persona de confianza y, tras aceptarla,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 667.40 Td (configurar y revocar permisos individuales) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 656.60 Td (para consultar actividades e inscripciones,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 645.80 Td (la lista de amistades y perfiles públicos,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 635.00 Td (y los usuarios bloqueados. La persona de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 624.20 Td (confianza solo podrá consultar las) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 613.40 Td (categorías autorizadas; las listas de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 602.60 Td (amistades y usuarios bloqueados) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 591.80 Td (permanecerán ocultas mientras sus permisos) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 581.00 Td (estén desactivados. No podrá modificar) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 570.20 Td (la cuenta.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 559.40 Td (Criterio de aceptación: Una invitación) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 548.60 Td (pendiente no dará acceso. Después de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 537.80 Td (aceptarla, cada permiso activado mostrará solo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 527.00 Td (su categoría correspondiente; desactivarlo o) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 516.20 Td (revocarlo retirará ese acceso. Las listas de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 505.40 Td (amistades y usuarios bloqueados) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 494.60 Td (permanecerán ocultas mientras sus permisos) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 483.80 Td (estén desactivados.                                         ) Tj ET
+q 0 G 0.55 w 495.00 476.00 m 495.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 689.00 Td (Persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 678.20 Td (/ persona de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 667.40 Td (confianza) Tj ET
+q 0 G 0.50 w 25.00 317.80 545.00 158.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 466.00 Td (RF-10) Tj ET
+q 0 G 0.55 w 70.00 317.80 m 70.00 476.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 466.00 Td (Ayuda de emergencia) Tj ET
+q 0 G 0.55 w 177.00 317.80 m 177.00 476.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 466.00 Td (Alertar y ofrecer) Tj ET
+q 0 G 0.55 w 278.00 317.80 m 278.00 476.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 466.00 Td (El sistema deberá permitir activar Ayuda de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 455.20 Td (emergencia para avisar a la persona de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 444.40 Td (confianza autorizada y compartir la ubicación) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 433.60 Td (aproximada. Si no hay contacto autorizado o) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 422.80 Td (este no responde, ofrecerá a la persona) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 412.00 Td (usuaria elegir entre los servicios de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 401.20 Td (emergencia 131 \(ambulancia\), 132 \(bomberos\) y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 390.40 Td (133 \(Carabineros\).) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 379.60 Td (Criterio de aceptación: Con contacto) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 368.80 Td (autorizado, el aviso indicará el envío de la) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 358.00 Td (alerta y ubicación aproximada. Sin contacto, o) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 347.20 Td (tras indicar que no responde, se presentarán) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 336.40 Td (las opciones 131, 132 y 133 para que la) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 325.60 Td (persona elija.) Tj ET
+q 0 G 0.55 w 495.00 317.80 m 495.00 476.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 466.00 Td (Persona mayor) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 455.20 Td (/ persona de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 444.40 Td (confianza) Tj ET
+q 0 G 0.50 w 25.00 138.00 545.00 179.80 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 307.80 Td (RF-11) Tj ET
+q 0 G 0.55 w 70.00 138.00 m 70.00 317.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 307.80 Td (Bloqueo y denuncia de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 297.00 Td (perfiles) Tj ET
+q 0 G 0.55 w 177.00 138.00 m 177.00 317.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 307.80 Td (Bloquear y denunciar) Tj ET
+q 0 G 0.55 w 278.00 138.00 m 278.00 317.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 307.80 Td (El sistema deberá permitir bloquear y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 297.00 Td (desbloquear perfiles y enviar una denuncia) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 286.20 Td (seleccionando perfil falso, conducta) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 275.40 Td (inapropiada o posible fraude. La opción de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 264.60 Td (posible fraude incluirá solicitudes de dinero) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 253.80 Td (o información privada, como ofertas) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 243.00 Td (sospechosas de créditos. Enviar una denuncia) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 232.20 Td (iniciará su revisión y no bloqueará) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 221.40 Td (automáticamente el perfil.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 210.60 Td (Criterio de aceptación: Al bloquear, el perfil) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 199.80 Td (bloqueado no podrá enviar mensajes, ver el) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 189.00 Td (perfil denunciante ni encontrarlo en la lista) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 178.20 Td (de participantes; podrá desbloquearse desde la) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 167.40 Td (lista de perfiles bloqueados. La denuncia) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 156.60 Td (mostrará confirmación y no ejecutará un) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 145.80 Td (bloqueo automático.) Tj ET
+q 0 G 0.55 w 495.00 138.00 m 495.00 317.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 307.80 Td (Persona mayor) Tj ET
+q 0 G 0.50 w 25.00 55.40 545.00 82.60 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 128.00 Td (RF-12) Tj ET
+q 0 G 0.55 w 70.00 55.40 m 70.00 138.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 74.00 128.00 Td (Mensajería temporal) Tj ET
+q 0 G 0.55 w 177.00 55.40 m 177.00 138.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 181.00 128.00 Td (Enviar) Tj ET
+q 0 G 0.55 w 278.00 55.40 m 278.00 138.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 128.00 Td (El sistema deberá permitir el intercambio de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 117.20 Td (mensajes temporales entre usuarios,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 106.40 Td (disponibles solo durante la vigencia) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 95.60 Td (configurada para el servicio.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 84.80 Td (Criterio de aceptación: Los mensajes dejarán) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 74.00 Td (de mostrarse en la conversación cuando venza) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 282.00 63.20 Td (su vigencia.) Tj ET
+q 0 G 0.55 w 495.00 55.40 m 495.00 138.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 128.00 Td (Personas) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 499.00 117.20 Td (usuarias) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 7112 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+BT 0.000 0.000 0.000 rg /F2 16.0 Tf 58.00 787.00 Td (1.1. Requerimientos No Funcionales) Tj ET
+q 0.620 0.920 0.820 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 219.95 735.00 Td (Requerimientos No Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 80.00 699.00 m 80.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 84.00 716.00 Td (Requerimiento) Tj ET
+q 0 G 0.55 w 200.00 699.00 m 200.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 204.00 716.00 Td (Verbo Imperativo) Tj ET
+q 0 G 0.55 w 305.00 699.00 m 305.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 309.00 716.00 Td (Descripción de la Acción Obligatoria) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 638.00 545.00 61.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 689.00 Td (RNF-01) Tj ET
+q 0 G 0.55 w 80.00 638.00 m 80.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 84.00 689.00 Td (Rendimiento) Tj ET
+q 0 G 0.55 w 200.00 638.00 m 200.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 204.00 689.00 Td (Responder) Tj ET
+q 0 G 0.55 w 305.00 638.00 m 305.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 689.00 Td (El sistema deberá cargar cada vista principal en un) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 678.20 Td (máximo de 3 segundos en condiciones normales de uso.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 667.40 Td (Criterio de aceptación: En 30 mediciones por cada flujo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 656.60 Td (principal, cada vista deberá cargar en 3 segundos o) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 645.80 Td (menos; se registrarán dispositivo, red y tiempos medidos.) Tj ET
+q 0 G 0.50 w 25.00 544.60 545.00 93.40 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 628.00 Td (RNF-02) Tj ET
+q 0 G 0.55 w 80.00 544.60 m 80.00 638.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 84.00 628.00 Td (Seguridad) Tj ET
+q 0 G 0.55 w 200.00 544.60 m 200.00 638.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 204.00 628.00 Td (Proteger) Tj ET
+q 0 G 0.55 w 305.00 544.60 m 305.00 638.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 628.00 Td (El sistema deberá almacenar las contraseñas usando) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 617.20 Td (hashing con BCrypt y proteger las comunicaciones mediante) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 606.40 Td (TLS 1.2 o superior. No almacenará contraseñas en texto) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 595.60 Td (plano.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 584.80 Td (Criterio de aceptación: La configuración y una revisión) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 574.00 Td (del almacenamiento deberán confirmar BCrypt y TLS 1.2 o) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 563.20 Td (superior; ninguna contraseña en texto plano deberá) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 552.40 Td (encontrarse en la base de datos, respaldos o registros.) Tj ET
+q 0 G 0.50 w 25.00 440.40 545.00 104.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 534.60 Td (RNF-03) Tj ET
+q 0 G 0.55 w 80.00 440.40 m 80.00 544.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 84.00 534.60 Td (Adaptación y legibilidad) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 84.00 523.80 Td (en celulares) Tj ET
+q 0 G 0.55 w 200.00 440.40 m 200.00 544.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 204.00 534.60 Td (Adaptar) Tj ET
+q 0 G 0.55 w 305.00 440.40 m 305.00 544.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 534.60 Td (La interfaz web deberá adaptarse a pantallas desde 320 px) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 523.80 Td (de ancho y ofrecer los tamaños de texto Estándar, Mediano) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 513.00 Td (y Grande disponibles en el prototipo, manteniendo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 502.20 Td (operables los controles y legible el contenido.   ) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 491.40 Td (Criterio de aceptación: En vistas principales a 320 px y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 480.60 Td (en cada tamaño de texto, no deberá haber texto cortado,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 469.80 Td (controles superpuestos ni desplazamiento horizontal; las) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 459.00 Td (acciones principales deberán seguir visibles y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 448.20 Td (utilizables.) Tj ET
+q 0 G 0.50 w 25.00 347.00 545.00 93.40 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 430.40 Td (RNF-04) Tj ET
+q 0 G 0.55 w 80.00 347.00 m 80.00 440.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 84.00 430.40 Td (Disponibilidad) Tj ET
+q 0 G 0.55 w 200.00 347.00 m 200.00 440.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 204.00 430.40 Td (Mantener) Tj ET
+q 0 G 0.55 w 305.00 347.00 m 305.00 440.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 430.40 Td (El servicio deberá alcanzar una disponibilidad mensual de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 419.60 Td (al menos 99,5 %. Las ventanas de mantenimiento) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 408.80 Td (planificadas y comunicadas se excluirán del cálculo.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 398.00 Td (Criterio de aceptación: El informe mensual deberá) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 387.20 Td (calcular el porcentaje de tiempo disponible sobre el) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 376.40 Td (tiempo de servicio planificado y mostrar un resultado) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 365.60 Td (igual o superior a 99,5 %, excluyendo únicamente los) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 354.80 Td (mantenimientos comunicados.) Tj ET
+q 0 G 0.50 w 25.00 253.60 545.00 93.40 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 337.00 Td (RNF-05) Tj ET
+q 0 G 0.55 w 80.00 253.60 m 80.00 347.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 84.00 337.00 Td (Capacidad concurrente) Tj ET
+q 0 G 0.55 w 200.00 253.60 m 200.00 347.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 204.00 337.00 Td (Soportar) Tj ET
+q 0 G 0.55 w 305.00 253.60 m 305.00 347.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 337.00 Td (El sistema deberá atender al menos 100 sesiones) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 326.20 Td (concurrentes durante 15 minutos, con un percentil 95 de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 315.40 Td (respuesta no superior a 3 segundos y una tasa de error) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 304.60 Td (inferior a 1 %.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 293.80 Td (Criterio de aceptación: La prueba de carga mantendrá 100) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 283.00 Td (sesiones durante 15 minutos y registrará p95 de respuesta) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 272.20 Td (<= 3 segundos y errores < 1 % para las solicitudes) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 309.00 261.40 Td (válidas.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (6) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 3220 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+BT 0.000 0.000 0.000 rg /F2 16.0 Tf 58.00 787.00 Td (1.2. Relación con la Problemática Social) Tj ET
+q 0.730 0.810 0.940 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 227.43 735.00 Td (Requerimientos Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 79.00 699.00 m 79.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 83.00 716.00 Td (Relación con la problemática social) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 669.80 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 689.00 Td (RF-01) Tj ET
+q 0 G 0.55 w 79.00 669.80 m 79.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 689.00 Td (Ofrecer registro y recuperación diferenciados reduce confusiones entre personas mayores y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 677.90 Td (organizaciones.) Tj ET
+q 0 G 0.50 w 25.00 640.60 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 659.80 Td (RF-02) Tj ET
+q 0 G 0.55 w 79.00 640.60 m 79.00 669.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 659.80 Td (Distinguir las cuentas personales y organizacionales permite habilitar sus funciones; el tipo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 648.70 Td (seleccionado en el registro determina las publicaciones que la organización puede destacar.) Tj ET
+q 0 G 0.50 w 25.00 600.30 545.00 40.30 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 630.60 Td (RF-03) Tj ET
+q 0 G 0.55 w 79.00 600.30 m 79.00 640.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 630.60 Td (Permitir que cada persona gestione intereses, objetivos, apoyos y tamaño de texto, y hacer visible el) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 619.50 Td (correo de contacto en su perfil, favorece la comunicación y una experiencia ajustada a sus) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 608.40 Td (preferencias.) Tj ET
+q 0 G 0.50 w 25.00 571.10 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 590.30 Td (RF-04) Tj ET
+q 0 G 0.55 w 79.00 571.10 m 79.00 600.30 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 590.30 Td (Facilitar la búsqueda de actividades y ubicar al inicio la publicación destacada según el tipo) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 579.20 Td (seleccionado en el registro.) Tj ET
+q 0 G 0.50 w 25.00 541.90 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 561.10 Td (RF-05) Tj ET
+q 0 G 0.55 w 79.00 541.90 m 79.00 571.10 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 561.10 Td (Mostrar lugar, cupos y accesibilidad permite valorar si la actividad responde a las necesidades de la) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 550.00 Td (persona.) Tj ET
+q 0 G 0.50 w 25.00 512.70 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 531.90 Td (RF-06) Tj ET
+q 0 G 0.55 w 79.00 512.70 m 79.00 541.90 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 531.90 Td (Separar la acción de guardar de la inscripción permite decidir cuándo participar y organizar las) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 520.80 Td (actividades confirmadas.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (7) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 2868 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+q 0.730 0.810 0.940 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 227.43 735.00 Td (Requerimientos Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 79.00 699.00 m 79.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 83.00 716.00 Td (Relación con la problemática social) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 669.80 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 689.00 Td (RF-07) Tj ET
+q 0 G 0.55 w 79.00 669.80 m 79.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 689.00 Td (Permitir la creación de actividades favorece que personas y organizaciones propongan oportunidades de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 677.90 Td (encuentro comunitario.) Tj ET
+q 0 G 0.50 w 25.00 640.60 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 659.80 Td (RF-08) Tj ET
+q 0 G 0.55 w 79.00 640.60 m 79.00 669.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 659.80 Td (Proporcionar herramientas de gestión ayuda a las organizaciones a coordinar actividades y comunicar) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 648.70 Td (cancelaciones a participantes.) Tj ET
+q 0 G 0.50 w 25.00 611.40 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 630.60 Td (RF-09) Tj ET
+q 0 G 0.55 w 79.00 611.40 m 79.00 640.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 630.60 Td (El consentimiento granular y revocable permite compartir solo la información que la persona decida con) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 619.50 Td (su red de confianza.) Tj ET
+q 0 G 0.50 w 25.00 583.40 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 601.40 Td (RF-10) Tj ET
+q 0 G 0.55 w 79.00 583.40 m 79.00 611.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 601.40 Td (La ayuda de emergencia ofrece alternativas de contacto sin activar la ubicación de forma permanente.) Tj ET
+q 0 G 0.50 w 25.00 554.20 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 573.40 Td (RF-11) Tj ET
+q 0 G 0.55 w 79.00 554.20 m 79.00 583.40 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 573.40 Td (Bloquear y denunciar facilita responder ante conductas dañinas o posibles fraudes, incluidas) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 562.30 Td (solicitudes sospechosas de dinero.) Tj ET
+q 0 G 0.50 w 25.00 525.00 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 544.20 Td (RF-12) Tj ET
+q 0 G 0.55 w 79.00 525.00 m 79.00 554.20 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 544.20 Td (La mensajería temporal permite establecer contacto entre usuarios con una disponibilidad acotada de) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 533.10 Td (los mensajes.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (8) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 2188 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+q 0.620 0.920 0.820 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 219.95 735.00 Td (Requerimientos No Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 79.00 699.00 m 79.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 83.00 716.00 Td (Relación con la problemática social) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 671.00 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 689.00 Td (RNF-01) Tj ET
+q 0 G 0.55 w 79.00 671.00 m 79.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 689.00 Td (Los tiempos de carga acotados facilitan el acceso continuo a las funciones principales.) Tj ET
+q 0 G 0.50 w 25.00 641.80 545.00 29.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 661.00 Td (RNF-02) Tj ET
+q 0 G 0.55 w 79.00 641.80 m 79.00 671.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 661.00 Td (La protección de credenciales y comunicaciones resguarda la confidencialidad de las personas y sus) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 649.90 Td (datos.) Tj ET
+q 0 G 0.50 w 25.00 613.80 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 631.80 Td (RNF-03) Tj ET
+q 0 G 0.55 w 79.00 613.80 m 79.00 641.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 631.80 Td (La adaptación a celulares y los tamaños de letra configurables reducen barreras de acceso y lectura.) Tj ET
+q 0 G 0.50 w 25.00 585.80 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 603.80 Td (RNF-04) Tj ET
+q 0 G 0.55 w 79.00 585.80 m 79.00 613.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 603.80 Td (La disponibilidad mensual definida favorece la continuidad del acceso a actividades e información.) Tj ET
+q 0 G 0.50 w 25.00 557.80 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 29.00 575.80 Td (RNF-05) Tj ET
+q 0 G 0.55 w 79.00 557.80 m 79.00 585.80 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.6 Tf 83.00 575.80 Td (La capacidad concurrente busca mantener tiempos de respuesta adecuados cuando aumenta el uso.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (9) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 22 0 R /Annots [25 0 R 26 0 R 27 0 R 28 0 R] >>
+endobj
+22 0 obj
+<< /Length 5075 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+BT 0.000 0.000 0.000 rg /F2 16.0 Tf 58.00 787.00 Td (1.3. Definición Formal) Tj ET
+q 0.620 0.920 0.820 rg 25.00 727.00 545.00 29.00 re f Q
+BT 0.000 0.000 0.000 rg /F2 11.0 Tf 167.59 735.00 Td (Definición Formal de Requerimientos No Funcionales) Tj ET
+q 0 G 0.50 w 25.00 699.00 545.00 57.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 716.00 Td (ID) Tj ET
+q 0 G 0.55 w 79.00 699.00 m 79.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 83.00 716.00 Td (Justificación Ética) Tj ET
+q 0 G 0.55 w 320.00 699.00 m 320.00 727.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 324.00 716.00 Td (Facilidad de Uso) Tj ET
+q 0 G 0.55 w 25.00 699.00 m 570.00 699.00 l S Q
+q 0 G 0.50 w 25.00 659.60 545.00 39.40 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 29.00 689.00 Td (RNF-01) Tj ET
+q 0 G 0.55 w 79.00 659.60 m 79.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 689.00 Td (Permite acceder a las funciones principales con) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 678.20 Td (tiempos de espera previsibles.) Tj ET
+q 0 G 0.55 w 320.00 659.60 m 320.00 699.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 689.00 Td (Medir 30 cargas por flujo principal en condiciones) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 678.20 Td (registradas; cada una debe completar en <= 3) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 667.40 Td (segundos.) Tj ET
+q 0 G 0.50 w 25.00 620.20 545.00 39.40 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 29.00 649.60 Td (RNF-02) Tj ET
+q 0 G 0.55 w 79.00 620.20 m 79.00 659.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 649.60 Td (Protege credenciales y datos transmitidos,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 638.80 Td (reduciendo el riesgo de exposición de información) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 628.00 Td (personal.) Tj ET
+q 0 G 0.55 w 320.00 620.20 m 320.00 659.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 649.60 Td (Verificar configuración BCrypt y TLS 1.2+ y revisar) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 638.80 Td (que no existan contraseñas en texto plano en) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 628.00 Td (almacenamiento o registros.) Tj ET
+q 0 G 0.50 w 25.00 570.00 545.00 50.20 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 29.00 610.20 Td (RNF-03) Tj ET
+q 0 G 0.55 w 79.00 570.00 m 79.00 620.20 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 610.20 Td (Favorece el uso desde celulares y permite ampliar) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 599.40 Td (el texto para mejorar la legibilidad.) Tj ET
+q 0 G 0.55 w 320.00 570.00 m 320.00 620.20 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 610.20 Td (Probar las vistas principales desde 320 px con texto) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 599.40 Td (estándar, mediano y grande; comprobar que no haya   ) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 588.60 Td (cortes ni superposiciones y que las acciones se) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 577.80 Td (puedan usar.) Tj ET
+q 0 G 0.50 w 25.00 530.60 545.00 39.40 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 29.00 560.00 Td (RNF-04) Tj ET
+q 0 G 0.55 w 79.00 530.60 m 79.00 570.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 560.00 Td (Favorece la continuidad de acceso a la información) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 549.20 Td (y a las actividades.) Tj ET
+q 0 G 0.55 w 320.00 530.60 m 320.00 570.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 560.00 Td (Revisar el informe mensual: disponibilidad >= 99,5 %,) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 549.20 Td (excluyendo solo mantenimientos planificados y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 538.40 Td (comunicados.) Tj ET
+q 0 G 0.50 w 25.00 496.60 545.00 34.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 29.00 520.60 Td (RNF-05) Tj ET
+q 0 G 0.55 w 79.00 496.60 m 79.00 530.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 520.60 Td (Busca conservar el funcionamiento ante una) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 83.00 509.80 Td (concurrencia mayor de personas.) Tj ET
+q 0 G 0.55 w 320.00 496.60 m 320.00 530.60 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 520.60 Td (Probar 100 sesiones durante 15 minutos; verificar p95) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.3 Tf 324.00 509.80 Td (<= 3 segundos y errores < 1 %.) Tj ET
+BT 0.000 0.000 0.000 rg /F2 9.0 Tf 25.00 486.60 Td (Referencias técnicas) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 28.00 471.60 Td (OWASP Password Storage Cheat Sheet) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 28.00 456.60 Td (OWASP Transport Layer Security Cheat Sheet) Tj ET
+BT 0.000 0.000 0.000 rg /F2 14.0 Tf 58.00 437.60 Td (2. Prototipado en Figma) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 58.00 418.60 Td (El prototipado de Figma podrá ser comprobado mediante el siguiente enlace:) Tj ET
+BT 0.050 0.220 0.750 rg /F1 9.2 Tf 58.00 402.60 Td (https://www.figma.com/design/S1pynOgBanqovaGyNHDHaa/entreNos?node-id=0-1) Tj ET
+BT 0.050 0.220 0.750 rg /F1 9.2 Tf 58.00 387.60 Td (&t=jYNaofsisHB7Gg3Y-1) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (10) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 32 0 R /F2 33 0 R >> /XObject << /Im1 31 0 R >> >> /Contents 24 0 R /Annots [29 0 R 30 0 R] >>
+endobj
+24 0 obj
+<< /Length 6128 >>
+stream
+q 42.00 0 0 42.00 500.00 775.00 cm /Im1 Do Q
+BT 0.000 0.000 0.000 rg /F2 16.0 Tf 58.00 787.00 Td (3. Planificación) Tj ET
+BT 0.000 0.000 0.000 rg /F2 10.0 Tf 25.00 756.00 Td (GitHub:) Tj ET
+BT 0.050 0.220 0.750 rg /F1 9.2 Tf 79.00 756.00 Td (https://github.com/Ivan-Carren0/Proyecto-ContextoSocial.git) Tj ET
+BT 0.000 0.000 0.000 rg /F2 10.0 Tf 25.00 737.00 Td (ClickUp:) Tj ET
+BT 0.050 0.220 0.750 rg /F1 9.2 Tf 79.00 737.00 Td (https://sharing.clickup.com/90171523485/b/h/2kza8gcx-757/280b9bf1c0e3544) Tj ET
+q 0 G 0.50 w 25.00 687.00 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 29.00 704.00 Td (N.º) Tj ET
+q 0 G 0.55 w 65.00 687.00 m 65.00 715.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 69.00 704.00 Td (Etapa) Tj ET
+q 0 G 0.55 w 182.00 687.00 m 182.00 715.00 l S Q
+BT 0.000 0.000 0.000 rg /F2 8.8 Tf 186.00 704.00 Td (Actividad) Tj ET
+q 0 G 0.55 w 25.00 687.00 m 570.00 687.00 l S Q
+q 0 G 0.50 w 25.00 659.00 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 677.00 Td (1) Tj ET
+q 0 G 0.55 w 65.00 659.00 m 65.00 687.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 677.00 Td (Diseño) Tj ET
+q 0 G 0.55 w 182.00 659.00 m 182.00 687.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 677.00 Td (Revisar y mejorar los mockups existentes en Figma. Corregir aspectos destacados en) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 666.50 Td (la retroalimentación.) Tj ET
+q 0 G 0.50 w 25.00 631.00 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 649.00 Td (2) Tj ET
+q 0 G 0.55 w 65.00 631.00 m 65.00 659.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 649.00 Td (Diseño) Tj ET
+q 0 G 0.55 w 182.00 631.00 m 182.00 659.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 649.00 Td (Incorporar feedback y corregir detalles preliminares en el diseño de mockups en) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 638.50 Td (Figma.) Tj ET
+q 0 G 0.50 w 25.00 603.00 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 621.00 Td (3) Tj ET
+q 0 G 0.55 w 65.00 603.00 m 65.00 631.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 621.00 Td (Diseño) Tj ET
+q 0 G 0.55 w 182.00 603.00 m 182.00 631.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 621.00 Td (Crear especificación de diseño \(design system\): colores, tipografía, componentes y) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 610.50 Td (espaciado.) Tj ET
+q 0 G 0.50 w 25.00 576.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 593.00 Td (4) Tj ET
+q 0 G 0.55 w 65.00 576.00 m 65.00 603.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 593.00 Td (Accesibilidad) Tj ET
+q 0 G 0.55 w 182.00 576.00 m 182.00 603.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 593.00 Td (Refinar y auditar tamaños de botones y texto en las pantallas.) Tj ET
+q 0 G 0.50 w 25.00 548.00 545.00 28.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 566.00 Td (5) Tj ET
+q 0 G 0.55 w 65.00 548.00 m 65.00 576.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 566.00 Td (Accesibilidad) Tj ET
+q 0 G 0.55 w 182.00 548.00 m 182.00 576.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 566.00 Td (Adaptar responsividad a pantallas de 320 px definidas en los requerimientos no) Tj ET
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 555.50 Td (funcionales.) Tj ET
+q 0 G 0.50 w 25.00 521.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 538.00 Td (6) Tj ET
+q 0 G 0.55 w 65.00 521.00 m 65.00 548.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 538.00 Td (Desarrollo) Tj ET
+q 0 G 0.55 w 182.00 521.00 m 182.00 548.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 538.00 Td (Configurar repositorio GitHub con estructura inicial, ramas y README.) Tj ET
+q 0 G 0.50 w 25.00 494.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 511.00 Td (7) Tj ET
+q 0 G 0.55 w 65.00 494.00 m 65.00 521.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 511.00 Td (Cierre Unidad II) Tj ET
+q 0 G 0.55 w 182.00 494.00 m 182.00 521.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 511.00 Td (Preparar demostración de requerimientos, Figma y presentación.) Tj ET
+q 0 G 0.50 w 25.00 467.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 484.00 Td (8) Tj ET
+q 0 G 0.55 w 65.00 467.00 m 65.00 494.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 484.00 Td (Desarrollo) Tj ET
+q 0 G 0.55 w 182.00 467.00 m 182.00 494.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 484.00 Td (Iniciar implementación de funcionalidades del sistema en la estructura del proyecto.) Tj ET
+q 0 G 0.50 w 25.00 440.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 457.00 Td (9) Tj ET
+q 0 G 0.55 w 65.00 440.00 m 65.00 467.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 457.00 Td (Desarrollo) Tj ET
+q 0 G 0.55 w 182.00 440.00 m 182.00 467.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 457.00 Td (Implementar backend, frontend, base de datos y endpoints.) Tj ET
+q 0 G 0.50 w 25.00 413.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 430.00 Td (10) Tj ET
+q 0 G 0.55 w 65.00 413.00 m 65.00 440.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 430.00 Td (Pruebas) Tj ET
+q 0 G 0.55 w 182.00 413.00 m 182.00 440.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 430.00 Td (Realizar pruebas funcionales de los requerimientos implementados.) Tj ET
+q 0 G 0.50 w 25.00 386.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 403.00 Td (11) Tj ET
+q 0 G 0.55 w 65.00 386.00 m 65.00 413.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 403.00 Td (Documentación) Tj ET
+q 0 G 0.55 w 182.00 386.00 m 182.00 413.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 403.00 Td (Mantener actualizados GitHub, Figma, ClickUp y la documentación del proyecto.) Tj ET
+q 0 G 0.50 w 25.00 359.00 545.00 27.00 re S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 29.00 376.00 Td (12) Tj ET
+q 0 G 0.55 w 65.00 359.00 m 65.00 386.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 69.00 376.00 Td (Cierre Unidad III) Tj ET
+q 0 G 0.55 w 182.00 359.00 m 182.00 386.00 l S Q
+BT 0.000 0.000 0.000 rg /F1 9.2 Tf 186.00 376.00 Td (Preparar demostración, documentación y presentación final.) Tj ET
+BT 0.000 0.000 0.000 rg /F1 8.0 Tf 567.00 25.00 Td (11) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Annot /Subtype /Link /Rect [27.0 468.6 570.0 480.6] /Border [0 0 0] /A << /S /URI /URI (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) >> >>
+endobj
+26 0 obj
+<< /Type /Annot /Subtype /Link /Rect [27.0 453.6 570.0 465.6] /Border [0 0 0] /A << /S /URI /URI (https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) >> >>
+endobj
+27 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56.0 399.6 570.0 411.6] /Border [0 0 0] /A << /S /URI /URI (https://www.figma.com/design/S1pynOgBanqovaGyNHDHaa/entreNos?node-id=0-1&t=jYNaofsisHB7Gg3Y-1) >> >>
+endobj
+28 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56.0 384.6 570.0 396.6] /Border [0 0 0] /A << /S /URI /URI (https://www.figma.com/design/S1pynOgBanqovaGyNHDHaa/entreNos?node-id=0-1&t=jYNaofsisHB7Gg3Y-1) >> >>
+endobj
+29 0 obj
+<< /Type /Annot /Subtype /Link /Rect [77.0 753.0 570.0 765.0] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Ivan-Carren0/Proyecto-ContextoSocial.git) >> >>
+endobj
+30 0 obj
+<< /Type /Annot /Subtype /Link /Rect [77.0 734.0 570.0 746.0] /Border [0 0 0] /A << /S /URI /URI (https://sharing.clickup.com/90171523485/b/h/2kza8gcx-757/280b9bf1c0e3544) >> >>
+endobj
+31 0 obj
+<< /Type /XObject /Subtype /Image /Width 760 /Height 760 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length 57309 >>
+stream
+ÿØÿà JFIF ,,  ÿÛ C 
+
+
+ÿÛ C		ÿÀ øø" ÿÄ           	
+ÿÄ µ   } !1AQa"q2‘¡#B±ÁRÑğ$3br‚	
+%&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyzƒ„…†‡ˆ‰Š’“”•–—˜™š¢£¤¥¦§¨©ª²³´µ¶·¸¹ºÂÃÄÅÆÇÈÉÊÒÓÔÕÖ×ØÙÚáâãäåæçèéêñòóôõö÷øùúÿÄ        	
+ÿÄ µ  w !1AQaq"2B‘¡±Á	#3RğbrÑ
+$4á%ñ&'()*56789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz‚ƒ„…†‡ˆ‰Š’“”•–—˜™š¢£¤¥¦§¨©ª²³´µ¶·¸¹ºÂÃÄÅÆÇÈÉÊÒÓÔÕÖ×ØÙÚâãäåæçèéêòóôõö÷øùúÿÚ   ? ıS¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š¯y}Œ{æm«ë@(¯=ñ'ÇŸøL°Ôµ1^¼ñ¯*ñ7í¹à«Ë§ê±ÊÃ `¿ã]0ÃU©ğÅœóÄR‡Å$}/E|W}ûkëú‹ Û[]çîäCYûJüqÖX­§‡­ÂŒ‡ôJêY}n¶^¬æxê].şGİtWÃ1øïö…ÕFWLš<ÿ Ï;‡û-ëöŠºù¼F?a{(ş”ş úÍ}áõÄöƒû¹¨¯†1ûEwRÿ Àéhÿ ŒŠşî¥ÿ ÒÒúı<Ş\şãû¹è¯†ÖûöŠ³çÈ¿“ıûÙOô¦Kñ'ö„Ñ¾ş’òãşzNçù­Q“Úkï®¥¼Ü}ÏE|-íIñ£Kpº‡íR1÷™Oş[–·æÊ5å·´9ÁÀ~‚“Ëët³ô`±ô^÷^¨û6ŠùëÂß¶‡€µX×íšÂG!ì ÿ õ|ağ¿ŠUN~'Óş5Ë<=ZYÕ
+ô§ğÉ­3$èT÷©+œÜ(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (ª××ğiöÒO4Š¨ƒ'&¼â¯í‡á/‰,á»c¨)ÀPí[S£R³´ÌªU…%y»ıy¨Ûiè^æt…G$¹Åy×ş>øgÁğ3FÖêQÿ ,’Nkä›ÿ ‰ÿ ~6Ü˜48c}>C·w ã·jêüûË­İ-ï‹ÍÊÜ¶‚HØÏç^ŠÂR£­yü‘ç¼]JºPÍ’xãöÖ¿Ôİì´O^JÍÀš$:á,í~,|V¸&-Nÿ H†CÂÈ˜Å}‡à¯€şğ,(–‘+íÁÌÊó®ÿ Åğë¤2"9ÀÚU,U*zP§óbxj“Ö¼şãå_şÅ&ÔUf×üD5Ü•“á^§á_ÙÂzVÓ¨i¶÷l:’+Ü´fÓY¶ZÈ®‡ĞŠ¿\³ÆW–Øé†ŒuJç§üğN’¶ĞíâÛÜ
+¶Ğx7C;^[;b½™ñŠê¯Ø¥Ë¢6#ò5ù_ñÃÇ^,Õş+§‡ì¥`÷3²"‡"µÂP2M9ÚÆXªĞÂE5ÏÒËxB	±bĞJ+£²¿¶Ô"ó-fI£şòŠüÊÕ?fŠZn‰ı±H^ elÈØÂŒ×û~ÓZµßˆãğ†½0;D9û­ŠŞy|]7R”ù¬eOı¢§V·Øû{ÅŞ5Óüo×óÇ
+9àÈØ®Z/¾‘7fÉO¡–¼ş
+)©Kmá%`‘‘œŸºÄw5óìíû:/Å
+¾£{uqçJñ1dûÑ‡ÁRÛT•…_Vı8Üı'Ò~2øWZ¹[xu‹7‘ÎD¼“]tºmêå£Yï_ø#ö4Ã~)Óu{‹‡ò&A˜Ÿë_oiöæÚÕ#n b¸qéSkÙJçnu*'íccïÀZø"}>9õ®oTıŸü«#ŞF=È¯Dé_||ı¯/¾øñt+9´ÇSèÏŠXxV­.ZOP¯:4cÍQhv^'ı<;¨ïşÌµ·²'¡¥yˆÿ c¿h(n4/=ª§ÍåÆåÒ¾ÀğV·.¿áû;Ù~üĞ¤‡ñ­Ò¡†{Ö‘Æ×¦ìİıLåƒ£ST­è~x|Rø[vìº±}B&A¯Oğ?í¼ÒËXĞnl~S-À*¿ZúÒëI³¼Œ¤¶Ñ0>±ƒ^SãÏÙ‡Â~9Gk˜š)O(çğ®­P­¥h[Í}Z½-iOäÎ«Â_ü7â«$š-RÕ$oùeæs]œ1] x¤Yó•5ğß‹dx.áîüçI"¨–FÆ+/Dı¢¾"|#¼ÏÆ(Ú!ÚJ‚NÔRx(UWÃÊş]F±’§¥xÛÏ¡÷íã_ÿ iï	|G‚(ìîÉ¹a’½†ÒxÕÑƒ5æNœé»MXôaR5àîIEVfEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPE‹âéŞÓ%½¾4>ª\M&İ›I]šóL–ñ´’0DQ’ÇµxçÅÚ[Ãßm%÷v÷÷ËÒİXî?Ê¾yø¹ûXk6Õ_Ãşyâ•ŸÊ‘™©Ï¸Å\øIû_x¦ş-oâiypÇ,Éé×¾kÖ†£í1.Ş]O.x©U|˜u>‡¬üAøûAjæÓO°Ôt+}¿hˆ¥O~¦½“á?ì[o£4Wş#ÔF»7ñ-ÊäŸĞWÒ~ğ^™àÛ´ÓaB«´jóßÚ;ã*|ğyÔË21r€¯¯ãMâ§Uª8uÊ˜–“«]İ£Ñ4/h¾…#Óôè-¶€3Åk^Ha´™Ôe•	×ŠøŸàíßiâmtéºİÄ$Òíˆ±À>õö~•«ÚkÖ+=´©,Rá`k‹‡«‡•ª£³^•xŞ“???jŸÚoÄ^ñhĞm ¸µyP•t`ozâ4_¾"èmââmN’3,qäsì8®ûş
+ğáíuqâ›(ö›h ß‡ü+ßÿ cˆÑøÃá¾›§É ym­ğã5ôª¡„…j1^g„©:Ø©Ò­'ä|‰ğWãgŠ~üE·Ğ<Qqu<@ä›¦<×é—†5È¼G¡Yê0Râ0ãùİÿ ğ¥§Š_\·Ø.T #=«ìÙoTŸPøc£,Ä–«ŒıkU£LU›ÜêÀÊT«O't¶=~ôn³œzÆÃô¯Ëß–ÃFı¤|=0sp[5ú‰8İƒÕHı+óöã³Ô<=ñKEÕ,­æc-º8ÉííS”¿Ş¸÷L¼Ñ~éK³Gè^ƒ"jŸ&y eki3Ÿ÷+ó7ÂÖ±èÿ µ–ºs4„ˆıwŠéôÚ×Ç2øF=O7Q¼ˆb;¡|a†+´ı“gM{TñÍ¿¼@ŠÒÅ38b¸8fÏ¥vÑ¤ğP«*¯}‘ÅVªÆNœi-·:?ø(TÓ?|7¼ïIìrkÀ>ü ñ¿‹¼Ú‡â{í63Lc¿û&¾¦ı¼şk^9ğş“o£®M»ä¤÷¯œ~xçâßÁÍè¶34pîİ…‰õ÷­0’—ÔÔi5{õ'¢ñmÔNÖè{Á/?|?â8®5_ê7p¤¡ŠJFÿ ¾kíôQAä_ ü;ı ş-j-Ó-u‰ÒY‚È<§WŞú|¯5ª;ıâkÅÇªœéÔ·Èõğ.Ÿ#Tïó*x›S]#Dº»cµc\’kòÃÄ6ñWö¦ÔF|øcš9@ê8r¥~†şÒ¾&ÿ „wá6»*nó„9]µùíûø·GŸãF¥«k¹Ušœíù°Ş¿ZìËbáF­dµJÇc%:´é7»?Rü1d–Ó¡E²Ş5ÀöQZ•‰¢x§JÕmã·0Ú¨•Işu<ecàıæşêdE2ãæ8¯–NV¶§¸œTo}<ñMğ‰6¡qKQ!¯š<ûzØx—Ço¡}Š$G¸Ç6ï½ÇQÍ|çñ‡ã.¹ûMøõ¼%áûÀº|ùR’2=Eyğõ¾|ağ­­ÉV¸ûr«”9Á¯§Ãå´£Mû‰«Û±ó•ó¢ö?ísö’Şeº\rf¹ü1ğï‹-%ŠûK¶šGë’+o@ÿ \î/ò­ù…'x³éRZ£â¿ŠŸ±…şòj¾×dÓXÂŞÔc§8ûµÄxöŠñ·Á½U4¯è×·–ŠØ7—$`øŠı’DŒeÙT´q\WÄ/„¾ø›e$µ¸¸W]§n:W¥o2ä®¹—âyÓÁò¾z•ş‡|9ñO†H5uºq–XåkÑ•ƒ AÈ<ƒ_|@ı˜¼WğƒV“YğKKEmì§“´}®ÿ à—í}ç]Ã ø­¦şÒÎß1ÔªàqŞŠ˜5(ûL;ºüP©âÜeìë«?ÀúşŠ¥¥kºÍœw³$‰ Ü6°5v¼­Sp¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢šÎ¨¥˜…©5à´7í+¦|4ÓæÓìØİjr&c6Í¼ƒô­*R­%-LêT(¹Kc¬ø¿ñÓDøc¥ÈÓŞF·dHÛ»vñ³Üø÷ö¤ñ@Ö™¢34m4…ÆpÕ£ğÇàçŠhOoø¢c>#	b·v²ãõ÷†|#£|6ĞV>Ü[@€n ÷½w*xËz‘å(ÔÆ¾iéÌâ>~ÏšÃ66š¯nvüÒÌ™lúæ½ëÅú&‘(·–ê8X|£ûE~Úv~™´=L5&ch²ß7á_<'‡¾5xãOm|jò$dä#ÄCc¯­ÁT¯ûÜD¹oÜRÆS£ûºæ·cõ.Îúø„8t# Šù·öñĞ×SøKœe–lãò¯›¿gïÚ×Ä^ñ‚øoÅó\JÍ?"²¨üëëoÚA ñ—ÂgšØ¬±Ì
+œ€ÖVm¯¹£ÄC‡Ÿ.çæÏƒ>Yx‡Áú×ˆ!Ôä´¼Ó˜íX‰9¯Vı™lÏêñh:ÄÆKDÄbyÛ$çŠòO„>ñ¼Gªè ¶¶Sİ4r£?Zú¢çş	é$‰‰·ş×@Y¦Èäöï_IŠzx™^ûy?†…wj˜ukoæ{wÇÅÑ~7üÔ“:^K,kóF9©â¾ø/ñ¿Ä¿uıcH±ÓÍóãÊTsÓŠûöbøãÚKc­êÜiŞq&FN;úW­Eû0øë“ê³hè÷R¶òüuü«Ä§‰£…S¡/~=^xzØ—
+Ñ÷d·>>
+ñÿ í7ãH®õ½.ãO°“©+ÔWèÿ ÃGàŸiºju‚$sZš>—àÛÚÂ!…;f¼¯Æ¿µ—…|Ó$ì²¼YRAœ×%jõ1¶§N6Šèº4iá/:’Õõg¹u®oÄ> ĞüM*É¨iÖ×,½±ƒ_øßş
+Q ÄÒGaks„dÿ Jñ¯ÿ ÁBuëÖo°^O
+€ƒZÒÊ±rÕ+ÕÌğ±Ñ»Ÿ¤Öß<!§²ãF±R:~äWS§iövì³‚8#ôp+ñä~Û>Ôµ{TMfP2‚=2=ëôãöoñu÷Œ<——ó¦ÂüÇéYã05°ĞR©+Ü¼&6–&N4ÕP»Ó-/ÀñÌ÷×5Ÿ'‚ô)[/¥Z±õ1ŠÚ¦¹Â1ö¯)6¶g©dÎ|h°YtëH¥SDc ÖÜ0Ê †=~bşÖ¿´Güã'·Òõv¶„LFĞN}ëÊ|=ûqøûNe3ë2¸x?ã^ü2ŠÕ©ªŠ[ój4¦é¸ì~¶üAğ·ô;6åöE2m<WÈ~/ÿ ‚zZA,—:>³sk/Qäµä>ÿ ‚ŠßØÍÕ&¸¸PyÚ}àOø(‡„õå­gIVr@şT,6?ğ-ñ8_Æõ<ßÀ <ğ÷Ç6S-ö¥{c;¼ÉI^¢¹ÿ Ú3Å¿¾ jĞøbÛL¸‚Ö)¼³4M‚Àõ÷ŸÃÿ ŠºOÄ‹??O!£Î5¯'€tYoşØÖ€Ünİ»Ş±XùB¯=X+£o©FTùiOF~aÙşÌ^6øSw‰t­>æòí6ÂOSÍyG†õ]WWøí¡mÄö×+¨.csœ+öºâÒ;‹c®SÅ~m|Eıœµ«oúfµdÚ¶¢%;S85éá3næ«Y;nyØ¬°Qt®Õö?FôùÁşâÿ *Ğf
+	<TtHÌZl
+Ü ~•ç´Å«O†^
+Ô.eK¡hÀl×ËF¤ùc»>šSTáÍ-‘áß¶'íRß¢fË>¡à4jpq¸õëàíÉı¦ñYx±cÒÚFùKHõ¯‹åø„<ñ)üAâ›í>æDäÆq÷¹çõö>£ğÁ|ï„"µÓõX¡T]ò®íØç+êªá0øzQ¥V;õì|Å<U|EYT¥-ºw>ĞÑ¼G¢xŞÅd´–;ëy=2¯ø÷û,i¾<´óJoì»ÜaMªío¯CöWøYã†×W6ºş¢—6qÇˆÔpZú4kÚq¹ÿ n·3‘ù£wå_=&ğµs+Ø÷â–&—ïccóÿ áÿ ÅşÏ>#:Oˆ-&}%¤%ÕÓgåõæ¾ßø}ñ;Eø‡¥Åw¦^%ÈqüµñSàî…ñGE–ëTãa¹#
+}kâ-cIñ—ìâ¯´C4³xv6À·¶Bİı«ºÔ±êñ÷gùœW©‚vzÃò?G¨¯0ø3ñ³HøŸ¡Ã,S$7*ƒ|r¸OĞ×§×8Jœ¹dµ=hN34^ETQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE „àPNMxí/ûBÙü9Ñ$Ólnu;¸ÊÄ!l²·ù­*R­%™T©Qr–Æoí9ûKAğïO“JÑ¦mqŸÉhÇ¿½yÀßÙ¿Vø“¯Çâï¤ğÊ²y°Ä]™Iô8ìßğ/Uø¡®Gã—¸ŠåA·K‚¬9Ïë_n'ÂvA,ğÙC…Û ^µZ‘ÂGØÑÖ]YæS„±RöÕtDgŞ^èŸt-Óyv–Ñ)!‘ é\§…¾.xWãÅ†¨™Ècù0A#±«ş<¶Ò~&xrïO°Ôíç‘¢`66q‘_šZí¯‹dïŠIrÒÜ\é;Şwò×äåëøšÏ…&2\ÖŸBñX™aåkÃ©wöø?©ü#ø¡oâYcy¬ä¼ƒ9,¸ìx¯¼fÏ‹Å_[²Cj.0ÇJ…qÑjşı¨~íqš‚Ú’ªÍ–V¯‹tOx‡öIø’Ö³¥ÅÎœ›˜D£Ö½G£ì¥¥H~'š¤°U}¬u§/Àõÿ Ûçá^ŸákH×4Åòg,fo-vó†ô¯eıœ.®¾%şÍv1M™®$Gœ“”óŞ¥âßÚÓÅZqû=İ¸a"|¥NÆ¿B¾ü?±øAà+="GŠ4·¿AĞ…a‹“£‡…)»Í3l,UZó«h3çOÙörÖ<	âÍSPÔlš’í¤BÙ9«ìÓ€0qJùëãgíiáÏ…ösG°ßMŒâ'É¾/OÛ§Y×¼ynĞÜOoe5Â/”O æ°ú®+İV¬mõœ6*IÜıUXÑ>ê…úS«ğ/‰íüUáË;È%YseŠœòTfºğÚqvg´šjèËñ&ºæ•5«3(`ySƒÒ¿ÿ jÏ‡úÏÃß_Ëq=ÒÛŞ\1‹|¬AŸµ~ØWÌ¿¶'ìımñ3Â²êB¿i²„¸Éc“ş5ìåx¿«V´¶g‘™á~±Jñİ­#9Ë1cîiµ³âŞx_T–ÎîŠD<«ŒÆ¯ĞÓºº>¦™Bÿ ÕıwOıWíOì‡ÿ $â?¢*üVĞ¿ä5cÿ ]Óÿ BûSû!ÿ É8èŸÊ¾k=şO£É?ŠÏv¦Éş­¾†M“ı[}|9ö‡ã¯íÉÿ #Ä¿õİ¿‘¯—kê/Û“şG‰ë»#_.×ê8/÷xšc ­_Û]jµµ»È¦Y>F òqY‘ÆÒ¸T˜ööìAû3Üx»Äêú¹ûÑ"y«ÆFOøV˜ŠñÃÓu$g‡¡,EEŸa~Å_'øsà]×’Ü<·f_9Ùºä÷>õôÍTÒôøô»-¢P«*`{UºüÆµWZ£©.§é4i*4Ô#Ğ*´¶’8y-¡w!š0H«5ñí¹ûOÏğşãK´Ñnš9ƒ•—Én‹¯éU‡¡<MENb+ÃyŸmÉ”…öBœ
+üõı­|+ãŠ>=Òô±hë§³˜ÉÈÊàö¦ıŸo¨nÌf¸$§§™°+ìÿ ë>ñÒ[ê6ò[\O€Ãcd©5èFrÚ¼ÓÎN–cO–±áß¿c]?…všV¡Ey7ÌæÎÑzÖoÁ?ÙfûáRò;‹×³3í’W+ŒúŠúåT"à
+ó/?¬~xfêòá•¦EÜ±çÖÅb*·M;óËB’SjÜ¦'íñÛHøKáÉİ§+¹Q‘QËv¯ÎÛO?fñ4¶·ó,­äeì#9c«â‰¼YñëÅú“vúLMç$er kŞ¿eß‰^O?…|I¥ÛÄòKóIpp8$Zú
+Xhà¨¶ãÏ.«±áTÄOY%.Xôó>¡ı¿i#â–‘´×iı©4Jéú×­øÓÀúo4‰,ï ÕÁùŒ`•ùCi®Ká_ñ/…'Û§Üj 2[r»q_­º–ïF·’PC”\îúW‹Ã¬4ãR‰ëèzø,CÄFP©«ZzŸŸÿ ¾ø£öpñŒZ÷†–{$Êg¹2ÈÛP{E}qğãŞ™ñƒÃ¶²”}Q—t‘  ŒöükĞ¼[á;é7Ğ,ÑÊ»Hjøâw<Cû3øşOèFfÑe‘b[KuáîOäkHÎ8ø{9é5³îDã,¹á¬ë±ú-EyÁ?ŒºoÅÃ4RÆ—1¢£¦ï›wzôêñ§	S“Œ·=hMTŠ”v
+(¢ °¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Šçüqâë?øz÷Qº™#òb.ªçïbšNNÈM¤®Îö€øÕcğ“ÂsŞÍ0aòõòoÁ?„š·ÇÏËâ¯£=¥µÇŸi‚pTúÄÖl#Xı«ş0no:7±d7ã_~x#Áö>Ğ-4û8R?&0ŒÈ1»íÉ¬.Hüo#ÇŠxÚœòøŞc/î4ï‡Ş•Â¬0C2í r~x|PøÉãßş(¸Ò<"É-¼r4ór;WŞ?<?uâ?İ[Z3¬¡üOË_—ñOŠşkİ¢x^ææâ{§dœ ùNEm–RŒÔª+9t¹cRPqƒº[D|şŞø«Ï/&òbÙ´bByük×¼~şı§¼9>™bâkÉG–¼ğ1_xoáÄ?ºåİö§y¨èÖn¾`chïèk-#ZıŸ¾8éU–»>«FdeCÆr¼tµß<4jTrSıâWÓcŠ8‰S‚‹‡îŞšî^ğôş,ı•ş'0¬š]ÕÈ‰w~_ò+í-[à§†?i=-rú&i\(%q]½¯Âİâw…´-SS°‡í*¢Vi$œš­ñ3âÿ †şxRhà–Ô\D8µƒÒ¼Ú¸©Wœ}’µM›G£G—´w¦ö¹¡§é~ıŸ|,N(â‹’Bç¾%ı¥¿o½Mîtßİ+Zä…$àãğ¯øıûPkßõ‰R©ìíQÈØò°¯šwËÈÅ˜÷5î`òµíqÈñ1™›kÙPÒ&·ˆ|Y¨x–öK›Ë‰İ‹\‘ÍeÚÜ½¥Ìs!ùÑƒ¨¨h¯¢I%d|óm»³ôëş	ÿ ûA[JOjWí’ËˆÔŸáê+ï0AŠüø_ñûá¿Š-ukI$ˆqE~ÇşÍ¿ôÿ Š>²ÿ IŒß,Y‘3–Ş¾7Á:U=´Œû\«ªÃÙMêm¨níc½¶’	@dq‚©ºÑ_6}ğwí‰û/‰Ş¿ Ú–¼bIÀÀçµ~mx“Ã¾Ôf´»ˆ¤‘±SÇq_Ğ…İœ7Ğ´SÆ²!*ÕóÇ?ØßAø•o4Öi9SÊ)É>½}>_›{$©ÖØù¼~Wí_´¥¹øí¡ÈjÇş»§ş„+ö§öCÿ ’qÑ?•~xø×ö*ñ'‚|Aoö{F$>tQŒnö¯Ò?Ù“Ã—~ğ*[^DñK…ù_¯JêÎ+Ó­B.ç6SB¥ÒSV=†›'ú¶úu5ÆQ¾•ñÇÖŸ¿·'üÿ ×vşF¾aŠ™Â¢–$à`Wß?´·ìéâ?ˆ>&ŞÆãÈ{ƒ™Tµİüÿ ‚}ZèÓ[ßê÷kqŒËÿ Ö¯Ğ)cèağÑæzÛcá*àkâ1åZ3şÌß²–±ñZµ¼»´'NWCƒœWëÃ‡úÃ¯ÛiVŠ€p3Ğ…hxgÁÚW…,"¶Óì¡¶¡IŒc5¹_'ÇÏ-t]¨Á`¡„˜QEgëšÍ¾…§Ows"Æ‘!|·µy‰_DzMØå>1|F¶øgàÛ­bâQÅß>Æ¿>9|F¸øƒãmNîI|ÈrÑóÛôOí½ûNIã-nãCÓ&-`ÊC›åÈâ¾0w21f9'¹¯¼Êp^ÂŸ´šÕŸšã=¼ıœ6C¡H4nÈGu8¯qø'ûQxá~¥Es›Bß>ö'Šğª+Ü©NcË5tx´êÎ”¹ ìÏÚ¿€ßµ‡‡¾)ØAn÷€êerã •oö‡øÆ›dÿ w…Üt¯Æ¿	xëWğuüW:}ìÖå#8È¥~~Ê_¶İ¾¿¾‘¯2[»;sÇà×Èâ²Ú˜I{|1õ˜\Â.>Ç¹î>ø)¡ü!øO¨Åöu"ÆEbèğ×çOÃÿ …Ãã'ÅfÓ­Ì$EıÛş<v¯ÕßZÅã_®›r&Iíœ#ÇüYò/ìŸğXğÄµ¾¿·˜/Ú÷È;Ís`ñ.:µ%/}¼?=JTÒ÷QØ|ıŠ4?‡šƒêÚ¢H+HsÈúšõÏşÔğû-íáF…Å|ıûi~Óz,–şĞ‹5İÃÈo˜}ëÈşşÇş*ø»hš®¿­İÚ™yÙ?8ïØ¯aíà±ÙÙt'Ûûû$.úŸ{øöƒğ—Ä'	¥]ïbq†"ºø'OñÎ‡=äK"²6Ó€y"¿6~*|	ñGìÍ¬ØêúnµuiódHø\s×_p~ËÅ/‡:uôÃeÌ€–Rrz
+âÄacF*½	^'f*²tkÆÒ>LÔ4ıwöMøt^¸•§˜“€Nkï/†Ş=±ø…á‹MZÊQ$s®àsX¿şiÿ <'yc41‹©jNFY~•ñÏÁˆz·ì÷ñ6óÃ:ßšÚB°‚ŞYÎ“Ç¬­¥Ì¾8ş&q¾
+§+øà~†QTô­NZÆ˜$YDVÊûŒÕÊğö=ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( »¬k–`£ÔœWÁŸµ/ÅëßˆŞ/°ğ‡dfU¸û=Ø ƒŸOÂ½÷ö®øËÃO jÚPu@7$YÁ#ÿ ­^Gûü›SÕ/üe­DÒ6¥‰ãÁO?*öpp<ME¢Øò±Suf°ğùúëû<ü³øCà¸m|¥Šoõ„Œw¯<ı¡¿l-'áuÜ66Ï$—Resó`óé]¯í1ñ¦Ûá?‚.'ŠD7j6Ï«âŸÙËáå—Ç?k~%ñ%ó-§óU%;”ñ­pôUnl^#á2ÄVt¹pØ}ÿ #Ş~~Ü:wõïìU§2€D€¯'#¸¯xñ—ÃoêZCkfĞ¼Û<Ä ×ğ¯ÌßZ‹ğûã¥ìºéöxò†Ñ€Æ¾‡Ñ¿à¡P[i6[ÛJ±Â¨Û±Îtâ02n5p±i>‡-lm*X–›]NOÆÿ ´_üâ;ıFûDVÅˆ_9«Wöwøâo‰Ş7µñ§‹ÂÌ‘9eÁÁ9ïô¯¨~êšÆ>NmÄ	ñ ˆÔÿ ¾0h|#tÖË½â(d·Pîdñ2_¸£NÓz3U†‹ıõYŞ+TŠ~:h¼öXæ7”R‚Tûâ¿&¾5|lÖ>*ëóİ^Ü™‘‰9éšgÆŒš§ÄÏİİOs!…ä,±ïÊ¥y‘9¯£ÀeñÂÇšZÉŸ=ÇË.Xé%Q^Áã…Q@{/ìóñßSøGâH¥·¸1[JàJyZñªUb¤pEgRœjÅÂkFiN¤©IJ/S÷sà¯Æİâ·‡ ¼´¸]ä UÜg8ô¯Pr+ğ§àÏÇ½káN³Í¼òË
+õ%ş^¾•ú‘ğö·ğïÄM*oï¡¶½—I¯ƒÇå“Ã>hkîpY”1	FnÒ>¢¡´¼Šú,.3ĞŠš¼#Û#–Ş9†A¥Š%…v¨À§Ñ@Q@¨$í½)h Š+ñ·ÅÀ–SMª_%±E8ÜÒª1rvŠ%ÉE]©«[hö¯qs*F‹×s_Ÿ¶Gíˆ¥'Ğ<=tÉ"“Ç9¥q_µ/í·yâw¸ÑôWlà§Ÿ`Œq_jz¥Î­róÜÌóHÇ%œäšúü»*åµZëä|¦a™İ:T~ñ—÷²jRO+ngbÄıMV¢ŠúÃå7
+(¢€
+¹¥j·=ìwVÏ²TèjÇèoì‡ûg=¬–Úˆ®šH@Ä3€	ú×è†“i¬ÛEylé"º†H=FkùíÓu9ô«¸î-ähİ0*q_¡ß±'ífCZøo\¹daûÙ[$ qıkä³L³GZŠõGÖe¹Ôj¿FygÆ½&}'ö²ºÕÑ“êa”àŒı:ğ.»¡Iá«y,.`Ü àÊ¾•ã´‡ìí§üfĞ"Õ4×ÙsaxF{ş5ñkxã?ƒ´{;J{pHON•Ë(Ã0¥ÏÊã¥™Òœğdùy”µĞ÷ŸÛãæ‘%ü#ÖR®.Åû³»}+¶ı€ü-{¥|6Ó.®¢2†?tW‡|ıµ¿ë‘xƒÆ’İCä?›åÜÂ¾™ñÏíàÏ~:f›yln @b•uIa0şóêÊ£Ìê¼Uut>)8	ú×Í?µ§À8|u¡Ç«iğ·X±¹,}WŸé^YğöÊÕş%|DƒJk4ÓNT8=³_q^ÚG¨ÙKª%B¤zòå
+¹}Tå¹éFt±ÔŸ.ÇÉß±¯ÇIu›ğŞ»)şÔIÌQ‡ù~U%zÂ¾¹r+óçö…ğMçÀŠöş7ÒQ×LµŒ´ŠŸ*8<şF¾Ëø9ñ×â‚ôÛøåWHƒÈ£µi¥–"ŸÃ/Á™á*I^…Mãø£¼¢Š+Ê=0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ª:Ş¥‘¥]]ÊÁVÙÎN:
+½_8~Ø×Á·²·”	ïØÛc8ûÇÖ¶£IÖ¨ º˜Õ¨©AÍô>vñMıÏí+ûAXÙÀ]¨Ã*He_{øGC³ğG†¬tÀñÁ¼{X_;~ÄŸG†|'>«¨F~İ-É™ÆN³u?QX¿¶_Ç»¯
+İèÚV ’òâ_)Ó8çšö+¯¬ÔÑ<Ê2XzOWy«ñûàU¯Æ­x hd•¹¸_œ¾>ğÄŸÙÒâşÇM¹˜Xİ1 ˆÔjûûáÄçğÂuoÉöK€wİG¾+ĞLøÛáÙ¼¥‚æ	cæ_)K }è¡Š©ƒ¼&¹¡rká©âí8>YØüùı–|%àÿ Š:¢¿á†}BDË½Ë„$óë_`Ú~Å?.ãÛè–ò)Oô¯¾2~ÄÚ¶…â$Õ<o%S2ğ’2»½}‡ğ[LÔ¼à¨×^‘Æ¡ŒŒXô÷­±µù’­B£³éØÇB×¥^šÓ¯qšŠxkà'¤‘Gg0·–»€ä
+ü–ı¥¿hCâï‹'qpæÖ"ñmlóƒé^íûw~ÑïâVãÃz}Î#µ—şY¶	ïŠøjG2HÎy,rkØÊ°nœ}½O‰NiŒS—±§ğ¡´QE}	óÁEPEPEP[>ñn¥áK´¹Ó§0J­¸0õ¬j(i5f4ÚwGÚ?o_Â±[Ûø†ê{È× …¾ÚøwûcøSÇğíe¶r &i şuø¬	#Š»k­_Ya¼,rVÈ×‹ˆÊhWÕhÏgš×££ÕĞ™ãT$‡T³;¿„N¤ÿ :Ú†â;…İ‹"ú©È¯ÂO|nñ‡yiw³¸ó|Ó1ï_­²OŒo¼gğı®ï¹‘JÎ}kåñÙd°qç½ÑôØ<Æ8¹r%f{¥Sd8 5âÁNç[ÓìÎ'½·„ú<€Wâÿ >ğ„nÓ_ÛLW9T™I¯Î/Ú¿ãÏˆôÏ_ØÃ3Ås”]’Æ=«åMsÇšÖ»pÒÏ¨İöóØç_S†É]H©ÎZ3æqÂ§'GT~|aÿ ‚‡èÚzËi£Ç<w*I#?•|/ñOöŒñWÄFsw¨¼–nr±¶xıkÊe¸’vÌ’4‡Õ˜š¾“€¡†øV§Ïb1õ±Ğs¹‘Ù˜å‰É4Ú(¯@ó‚Š( Š( Š( ¯èºİß‡ïÒòÊSéÑ‡j¡Eî4íª?Xÿ bŸÚzèë£j7í±ˆÁ‘±“ÇLıkêÿ ŞÚiZt—óDe
+¤ü½zf¿	şüB¼ğ‹,/ ™£føb=ëöWà§Ä‹_ ¸iUÚEØvé_š`–§µŠ÷Yöùf3ëıœ¾$|“ñ«öÃ×<[­Íá¯Û_YÈ®`gòœ®*ù»âçÃXèpkŞ%¿K««©Df3Ãƒ‘Ôg=ëôŞ/€øjú—‰\,ŒÎæh ş5ùÏûQ|a·ñ‡Å‹ËttM&	VXü°ä1=…z}hÎjxÙ-ßS‡JP‡>"WoeĞ÷ÏØ7áŸ‡´i¼G­yPK»ãyˆC‚}ëíO|YÑ<M¬Ï¦Ù\Å,°õ) 5ù >.øËâ¦“má¿	YÆÖÂïnv6@ÇğŠú{öOı˜u?]6·®\^¥äéóÇ,ÎÀ{šáÇÑRæ­^V—Dv`k4£J„}Ş¬úãwÃ;oŠ^½Ò%]§Åô?ã_#şËßn~üI×<+«;%¬s{eo•z•÷µ´‘Ëw*Œs_~ØŸ¦ğ‹tèñ²í¹óî~Q¸ë\8)©©aç³ÛÔíÆEÁ¬D7[úuE –5u9âŸ^cû?üGO‰^·Ô•ÕØaßa^^\àéÉÅô=(IN*K¨QE…Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@^]ÇcnóJÁz“Ò¿<ü}wsñËãÌÚ3Mi¥İ¤ÀuRgúW×´Ï—Áßu{„}—WŸc^ûxKífïÆwqîşĞ‹pr3?úõìa±¥:ïÑN/÷ÕcAm»> Õµ‡>K¨m²D€Æ½È_şµ~aÿ Âi¾;]^ë³¬vv·¢H’ààŠıø•ñ/ÂV·ËáMjvInv:qş5óOÅ¯ØoGñ}¬šÏ…–Y'¸L†Ç?­òú”èßÛ]9lÌqÔªUåöZ¨ô<¿öŠøŒßüm‚|7>lJ£~àî^Â¾‘×üGÀ/‘ÂeXõ9ìFÂvúÕğ’ü3ñßìÙãí¹­²ğñºL·÷®—Äÿ |AûIø»ÂÚEÇÍN"‘P:ñ¯^xe58êÙåCàææš¨ôHúÏö.ñŠ<}goªk73Ïg,yQÆq]·íwñ–ßáï€õ(¦ŞËc ò8¯Eø/ğæ†µÑ ˆ#B§ô¾=ı·ş	øóâµî ’ÊÃr}+Å¥ìqË»(Å_kC	e¬ÎÏø‚ëW…Ë—šS–fêk"º?øUğ…ÛÁ¨@Èêpx5Î‘µúl×»±ğRæ¿½¸”QE2BŠ( Š( Š( Š( Š( šGü„íëªÿ :ı’ı‡ä˜¿ûËıkñ·Hÿ ¯ıu_ç_²_°ïü“ÿ y­|îyü}Küv}!L—ıSı>™/ú§úøCíÏÅŸÛşJ>¥ÿ _'ùWÏUô/í‰ÿ %Rÿ ¯“ü«çªıOüz˜â¿/P¢Š+¨å
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€¤Ö¾Êıƒ¾<·„¼]m£_Ü°Ú0ásÒ¾:¶µ–îU4,Ìp0+İ>şÎ~8ñ6¥k{¥Z›Ôî9f¸±‘¥:.]“;p’©
+ªTÕÏ×o‰š|¾:øc¨Ca6Ö»·ùy¯ÏßşÂ:×‰<q#j·E¢bÒ¯“Å~†|)Òõ-#Áºu–¨ M
+„uæºmBòÓF·k‰U#U– 
+ø8º˜NjtºŸu[OË:½7øWû=øgá­„Im¦À·*eQßÖ¢ı¢/u'ÁSO¥Ş)"›+ß¸ÏŠŸ¶ƒ|ÖÉz~Ü2käşÕ=øËsq¤h&µ| Ê‡ğ®šLEyªµ6ó9ëâ°ô`éC#è/Ø“ãåÏ‹mî´mbñ®oÚíÕZCÎşôgÆ[ø¿Àº¬2D$˜[°Œ ×åÂñ'ìóñ‹O¾ñ}š6ÌÌqÉú×ëWƒuè<iá++õ;âº‹wÔUf4U
+Ê­=™9}W^‹¥St|]ûxºëÀ~9¿‘i0ü¦¾ñG¡”ä„WÀ´^‹/Â¿?ğ˜Z¯•l MãÖ¾İøw­.¿àİ&ô6æšrktTùkÇí~fø)8óP—Ùü’Š(¯$õŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( œ”µ[S˜[é·r“‘;~@š øÇöÒñ<š·ŒôÏ	ÛH]/¢Ã*Ÿaş5ôoÀ
+Gá_…ÚEˆŒ$±Ç´œsÒ¾>±‘¾*~ÒÚMëşúÖÊw‰»ô Jû'âÄ­/àç‡#¹ºGòy
+#ë^Î"2:xxï¹ãáä¥R¥ym±ó7í¡û<ø‹ÅZ³x§CÔnEÄl[x:·µy÷ìùûTkuTğ÷Š­¤HÔˆ<ËÆıx5ê–_ğQË3Åqozà1Ú}İ¯?h‰_>$BÚ†‘¦İ&¦2ûÜıó^•
+ug‡ÄÓÓ£ìpW©NxŒ=Mz®çè|6>ø³¤	Äz’J>ö	í\¿†ÿ f?øgÄTµ¶·Äb…SÅ~yşË?´¿‰¼®Ûé2Ë1Ó7`F¨ÙëŠı`ğ¾¨u¯Ø_æxƒóÖ¼Ì]
+Ø	rs{¬ôpµ©cW?.¨Ó Š¯w§[_FRxVT=C
+³Exç¬x×ÅÙŸÃ?´Ùc[kIÈ?½
+sšüáı¡?bİsá¼÷ZlSêV‹–/ğ;ãµ~ÁÖv½ ÙøM–Æö1%¼Ÿy}kÕÂf5°¯GuØòñx
+X˜íf=vsXÜ<Æb•[¨¨kï¿Ú÷ö0}&YõÏZ,q±2I’Gá_^ÙKapğÌŒ¤‚b¾û‰§Š‡<ğØœ4ğÓåš+ÑEÔrQ@Q@Q@Q@4ù	Úÿ ×Uşuû%ûÿ É1÷—ú×ãn‘ÿ !;_úê¿Î¿d¿aßù&/şòÿ ZùÜóøú—øìúB™/ú§ú}2_õOô5ğ‡ÛŸ‹?¶'ü”mKş¾Oò¯«è_Ûçâ>¥ÿ _'ùWÏUúøô?1Å^¡EWQÊQE QE QE QE /Zî>|%×>#j°ÛXXÏ,NqæÆ25Óüø«|^ñp[AûˆØ4…Ôà¯|WëGÀoÙÛCøG£@-íw`+ëkÆÇæ0Â.Xë#ØÀåóÅ>iiÂÿ gŸØSNğÍ¬†²c»‘ÀsÊ~SéÒ¾½Ğ¼¢xrÃN‚Ø(Àò×»E|-|M\D¹¦Ï·£†§B<°B*…¹‰ş¹ñW†å³¶¹kY
+°ŞyØQ\ñ“‹MÊ*JÌøÂŸ°=æ·âiõ-o\’t3§şí}Uà/ÙûÂ¶#Ò­%™F¡Mo|@øŸ¤ü8±{­Ow–ƒqÚkå¯ÿ ÁBü=jf‹I[£"çA ~B½~lf;á½+—	‚ßsØ~5~ÍzÄyMÜ“Ã¦²¦ÀûO}¥zÃ[-7Ã´Ñlõï¤~Y+ÿ ê¯ÍöÌøñQ:g‡ïœ$¹YXŸç]ì—ñËÄ°øúÿ Nñ5Ñi¤”FÈçÖºªeø…Aª’øzôñôor;õ>šıµ|	ÿ 	Ã9æ·‹uÊÈ*9À¦~Æ:>#ğíÖ™$›ŸMQôÆ?Æ½ÇÆ,~$ğÌĞH»Õ¢-ø|?û/xüñcÄÚc±ooŠªôôÿ 
+ä£ûì,áÖ:5W²ÄÆ§Ih~QEã°QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE WñoÄ‹á¯ŞÌÌÌ†Dû®?­vµó¿í«®áÍ¦ÇÚÒÜy}}Jë]x{J±s
+óötå.Ç‘şÄ~m_W×µyA¦¡!Vnß9¯¡>5iñÍ¬zV¯ª­£#co½q¿±O‡Dğ~¡#®Ä¾`ãÔ“^wûK|
+ñ÷ˆµÛKCÕŒ›Õq’9ú×­>Z¸·Í>[lyæ¥„V5úzìKà½\ï´Õ›Îr´WöğÚÿ Ëûé´×É:‡‰>6ü-›Q»¸>ĞÂÇùë<ûrø«Bpšı§9ÀãúWt°ØÖ¹©ÔæGká•)òŸSøCö.ğ×„õ„¿E•—øY+Ô<yã»…^G™Ò8`‹İ0+'àÅøş/xB-]-¦¶q¶e şµó_ükâèšu†’cí1• ­y0…\N%Q¬îÏNs¥†Ãº´–‡Ğßÿ i	ü@¶ˆG©Ãö·ë×¯E*ÏÈ‡r0È5üıøKâ³à»èît»£nêG#ĞWŞŸ³WíÜn'µÒ<G<“Êä*ÈÄ…Q^†7'+Î¨óğy¼jµ
+º3ôNŠÉğç‰l|O§Ewg<r¤ƒ #ƒZÕóM4ìÏ£M=QŸ®h–ºşŸ5¥ÔI*H¥~qœWæOí³û*?†onüE¤ÀÆÔÂ.z×ê5s_<eã¯Ï¦_B&…ÁùOÒ»ğX¹a*)-ºœ8Ì,qTÜ^çóõ</o+G ÚêpEG^ßûP|ºøaã+¢Ñ¶¹Œ@/Aşµx…~“N¤jÁN;3óº”åJnèQEhdQE QE 5­¬·³¬1)y ëÁ~Ôük©Çieo,…È•	šııœÿ `»}>mKÄEu»(à=+‡Œ¥„æõìwapu1R´VÏ¾şÌ^.ñ¶©o(Ò¦›•„«õ¯Ö/ÙÇá´¿<4ùwïm¬Cö<ÿ wğF‘àëT·Ò­…¼J0oWÄcsã+VGÚ`òøa=äîÂšãr0õ§Q^9ëœ_µ_ì‰¬xƒX½Ö4¸&»iÊUz
+øSÅŸõßÌñê¶/jÊpCWô4K<mŒ«^3ñ‹ödğ¿ÄÍ2`útfõò|Æ"¾ŸœJ’Tê­›Æe1ªÜé=OÃª+é?ÚöJÖş_Ë2FgµbY|”ÈQøWÍòÂğ9I£Ì0kì)V…hóÁİ#V”èË–jÌeQ[…Q@Q@wÿ şßüMñUo¼2¶ÒëÛšâô»	5-BŞŞ$gi$TÂŒõ8¯Ö?Ø‹öwƒÁTÔm¾b%ÈÁ ó^v?°”¹º½G…xªª=[ı~éß<-g·O¶ö»2|Õì)h¯ÍêT•Y9ÉêÏĞéÂ4â£‚ŠkºÆ¥˜…QÔÕà_´'íE¢|$ÓnÊ³].@>OéN•)Ö’„ØªU…(óMÙµâÿ ˆ/‚¬Ş}Nñ-‚®~jòï~ÔşñÏŒ¦Ñ¬/a™QC^§¯øWåßÆÚ‹Äß¯æS¨Hl™ˆXÛ?v³?fÏ?…¾"AtdÚÒ²FOÔÿ õëê!’òÑr¨ıãæåœsVQ‚÷OÓßÛ;ÂÓk¿
+uMBÕßzB
+„=x5ògì—ğSGñı¦©ô¢[ôµf1¸Éi¯Ğ]oKOü+ĞâAsj„ø|Oû=éZÇÃÚÄ–_c¸MˆÕ–&Ûƒ‘Ö¹0•d°Õ)ÅÙ­N¬U(ıf$®‡ğ¯ÃÖ_	¿iı+CÔmbkIÈZUÏ—ükGöğÇü+Ÿ‹^×´äòíµõaHçü+êˆ³)ñŸÄ­;ÅÖæ(Z( ùÈÎNÓı+¸ñOÁÿ x¯MÑ¡×VŞytîP»¨Áçüj>ñ©½Õ™+>ISZktuşññ_…!¹ãæˆ/î×Ãô¶økû@xjeúô»vÏü+ï/
+éºn¦%¦šñW şUòOíÅ¡ù^-ğ¶¬‹ÿ ‡~ïN¸pR^ÙÃ£¹ÛŒ‹ö
+OucìM#P]NÅ.‚­éWkÍ?gŸ|0Ó¯Ëo/ßğéuæÔ$Ü{Œ%Ï.áEVe…Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@|cû~ëOs iZt'.ºŒyí½+ìêø'ö²¼:·Äˆôãóï"m¿öĞ…zyz½tûv=Ú‹]Ï¤¼3øàü:…º/š¶Ñ¾qµó~±û{êZ/ˆn,õK{4¶C€ÌŠOò¯±´+m: é°êMÚX÷ù‡î×Ï?î~èğNòéºeıÑ…|œÖ¸gNs’©+™âHÂ.œÔlaè_·?ÃıY‘uFÓ²zî·¿l\xÓàÄ»ˆ"]BŞ;™›!·AÉúø?â•½—µ‡‡Â~’İ[!^İ	èÿ ?d¯êzş•©Ï<Ö1A*ÈÑÈ˜Èô¯j¦…:|üîG]z“ö|ªHı-øsàí#Á~û>Û­@,Üv¯Ì?ø('‹ŸÄ-´€I‘m#.ö5úŸgf|9á–‰ßyHqŸø~-~Ô:éÕş!êh[w•rÂ¹2hûLD¦õ±×›ËÙáÔ—<^¥·º–Ö@ñHñ°èQˆ5öçÄŸmşÆ¿µµç…µX4Mjà-™ÄQ<¸’xï_¨º6­µ§ÃuïI[?Qšşz´½B]2ú˜˜«FáÁÆ¿U¿`ßßğ—øU4Fs%ñ"y‡œğ¯Î0)/oMzŸ[”ã›~Â£ô>Í¢Š+äO«>Mı¹şEãŸ	¾­Ì°„¾QqÏ#ŸÎ¿"ní¤´£‘v°í_ĞW´Tñ…5+PÂxŠ`ıkñ?öğ7ü ÿ 5>8öG@M}¦I‰r‹¢úaùdª®§ÑEõGË…Q@uß¾ê|Eg§ÙÂeYdØ=+›Ól%Ôn’»1 Wê¯ìEû5ÚxOD]kS·I¦¹ŒK	q‚‡ğ5çc±qÂRæ{ô=âªrô;ŸÙöQÒ~è¶·wnÔ€Ã$É»{×ÒqD DEE (À§K_œV­:ós›»?B¥Jb¡ QE‰°QE QEÏxÇÀúg´‰ì/à’UÚ\ÆÆ¿-¿lÙ"çáÕıÎ³¤Û»éîûU@ÆúõúÕ\¿Ä/éş:ğíÍıº\)öìØà×¥‚ÆÏ	Q5·TyØÌ1P³Üş%¡‘‘†N¦W·şÓßî~xÒXlb™šU!x œç^!_£Ó©°SÌüö¥9R›„·AEV¦AE-´q2Æ£$úRéOØ›àëüFø„¿h„µ¼!fRy?Ò¿b4m>=/Lµ¶QªaF:WÉ°ÃDĞ|	§k­YçŒ©ls÷úõö~yšâ|CKd~–aÕ
+OvQ\·Ä[xÃ­Ë*Ç]Çxñ‹“²=i5vxïíSûIXü%ğäCp‚òæ2ª­¿äWägÄ‰Z¯Ä]zmFşy79? •ëé]í!ñ^÷â75-ÃKkäÄ¤ğµxõ~‹—`£…¦›^ó>0ÆËQ¥ğ¡zÖ—†¯Ç]°•	\FIÄ+2¬ií²úô‘Oë^³WV<”ìî~çşÎ~''øbÅƒùPF‡ò¯<øññûFø/w%ÂCf·ÛK<)’~¸ªŸ°>´5_‡“ bŒô¯Wøğ;Ã¿KªÙA2«o&JüÚJT•U¥ÏÑ"êVÃFT§Ã(ÿ ‚x¸DòXZÙ½¨ãvÿ \eïí-ñkÇv7ÖúlbÑ»<nFàµêŸ¶‰ğãÀÿ uFÓ¬†ªë¹%…¾aÁÿ ¥û.ø£Âwÿ ¼Ag©k{ˆìŠ¯šØ$ñ^üÑöÔèõêx“öÒ­ìgW¡è±Æ-SÆAaª9ûA'*[5é_¶F‡ı¡án‚äÁ	9ôë_.şÇú¼v?´
+ÚY‘%¡V §O½_mşÒV÷áˆ.vå£µ$Æ¼¼JT±±qV½¿ÑÃ7W	(·v/ö ÕşÑğ_H·-¹†O?îŠú.¾?ı‚uC/ƒ,-Xà¬yÁÿ tWØçccËˆŸ©èàåÍB/È(¢Šá;Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ¿<ş7Îoÿ iûsÊ¤ññÿ 5úÜ_Ÿÿ £Y?jX0nCƒşûW©—»T—¡æcõ„W™ï_ì¼O}ğ²O.dk4’9Û_˜ş/øAãë}E®µ4”Û˜b+õó\øá¿hš|Zİİ½¾ëu!f'¦+‡¸ø½ğ‡Qm·zD™ë»5Û‚ÆUÃE¨Óº}lrc0”ñNS³>øCñ>FŸo€y‘œüñgùŠû/àwíg£üE½K(v‰A
+@Œ
+ê/OÀÏEå¬º˜ş³[ÿ ~
+xGE¼mGDÑÒBL*ib1+EÊtÚğô+RiBiÄô[Í¡L–ã2:~"¿'¾&~Ç_üCãfö+%hf¸gCÏJıyØ6# UfÒlÙ‰6èIïŠàÁãgƒmÁnvâ°pÅ¤¦ö?¿á‡~#Ğ=Z?á‡~#Ğ=Zı˜şÈ³ÿ Ÿtü¨şÈ³ÿ Ÿtü«ÓşÜ¯Ùwö-ìühÿ †øÿ @õıkÙÿ eïÙÛâ/Ã‰šeõÕ°ŠÆ"Kò}Gÿ ^¿L?²,ÿ çİ?*TÒ­#mËn€úYÔÎ*Õƒ„’³4§”Ò¥58·t;Ny$²‰¦ÿ XG5f £K_>{¢2‡RC_ß¶oì¹â/ˆ3¾Õ´KA'œÜ=ëô* ÊŸõ±+ık³‰§´Ë‰ÃÇIŸŒ#öøŒæ¿­/ü0ïÄoú¯ë_³Ù_óìŸ•ÙóîŸ•{Û•û#ÈşÅ¡İŸŒÿ ğÃ¿¿è¿­öøÿ @õıköcû"Ïş}Óò£û"Ïş}Óò£ûr¿dØ´;³ò·à7ìSâû?ÚÉ­ØªØ¯,p}kõ#ÂÚ:h>±°E Œ& «±iÖĞ>èáDoP*Íyx¼mLcN}Kƒ†5¡EWw…Q@Q@Q@Q@(şÚ³õçÅM6[Í2ØIz‘mN=«àŸøaïˆÄÿ È=Zı –çR²(u=WşÈ²ÿ Ÿdü«ÚÃf•°Ôıœv<ŒF[K>yn~3ÿ ÃüFÿ  zş´ÃüFÿ  zşµû1ı‘gÿ >éùQı‘gÿ >éùWWöå~ÈåşÅ¡İŸŒÿ ğÃ¿¿è¿­lø?ö$ñô>"³k«áş~½+õÿ û"Ïş}Óò¥]&Í0·@G|Ryİv­d5“PN÷gğGÂà‡šv“*ä„r1ì?Â»ÚEPƒ `R×ÏÎNrr}Oz1PŠŠèó—í‹áOxãÀ7ú>‚ÚUàdÇÒ¾¨g´†äbXÕÇ½]ÆjilEZ~Ö©øÉ/ìIñ"åÌ`¥˜äiŸğÃ¿¿è¿­~ÌcÙùvOÊì‹?ù÷OÊ½ïíÊı‘áÿ bÑîÏÆøaßˆßô_Öì?ñ[û=x9ï_²ßÙóîŸ•Ù_óìŸ•Û•û şÅ¡İŸ.~Ä_|GğÏÃWvšÌB&y2>µê¿´_uø6Ytì	¥F_Ò½RHm†"P{Wñ’(O…®'–Ño1³ˆÛ¾y.·¶Ä{I­Ùêª^Æ‡³ƒØüèøMğÄß´?³âŞM-ehÜ‚½ÿ Ö®§Ç¿°‡‰´[æO[ÉöiÛ7Çá]§ÂÛCJğ­ìúE×‡ Ñ”NÀ»tb3÷«ê	~Ğ
+ñlQ‘­Ù¬Äd&ãkÛÄb±”§uG¢<jl%XYÊòîx§ì£û&Üü*¿ƒWÕ­Ş-AFìšúãu¿Ú>x†/ï[úŠë¬5{=MZÜ$Êz®sâŞÃ­s< ÿ 1^ëÔ¯YN¦÷Gµ0£EÂÇÊß±¢ÓU[á’,ãğ5öÅ|=ûññ.àÈéø5}Ã[fÇfXà ¢Š+Í= ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š(îšøÇãµV­õOı	«ïúüşø½pl¿iíBUZ5ÿ ÇÚ½L½{òô<¼ÃSÛ~=şÎ÷t6KuFtµE¿İóÿ ‚qëÙ'l˜ÿ ú_ã'í*>éúD&8ÜËjóãû¢¼§Oÿ ‚ŠÚNØ-ã¼WnXèÓıÒ÷NLDpR©û×ï-ã¿ØsÆŞÒ&Ö-%‚5‡Ğóüı«Ù?a/‹ÚŞ¯ªêŞÖnLÍ§œøÖÅÏÛÂÛ^ğuİŸ3È8Ax4ßØÁºµÏŠ¼Aâû6¶Šø‰Ğğ+²«­<$Ş)+ô9i*PÅEaOĞPrõ¥¦3¬Qå k—¼ø£á«	Úõ(ÒE8 ö5òŠ.[#éÜ”wgWEq¿ğ·¼+ÿ AHèÿ …½á_ú
+GUìçÙ“í!Üì¨®7ş÷…è)KiñWÃ7·:”o#tQG³Ÿ`öîu´TpN—1,±¶äajJÌĞ(¢±õ¿é~B×÷Kçji6ì„ÚZ³bŠã?áoxSş‚‘Òÿ ÂŞğ¯ı#«ösìÈöîvTWÿ {Â¿ô“ş÷…è)Î}˜{Hw;:+–Ó¾&xwU¹[j)$§¢Šéãu‘)ÊA©qqİ¤¥³ET”QE QE QE QE U-SW´Ñ­^âîQ)ÕjæOÅï
+íHóV¡)l‰rŒwggEq¿ğ·¼+ÿ AHèÿ …½á_ú
+GOÙÏ³'ÚC¹ÙQ\oü-ï
+ÿ ĞR:t_¼/4Š‰©ÆYº
+=œû´‡s°¢«ØßC¨Û,öî$‰º0«™ QEfë>"°Ğ-ÚkéÖ×©4ÒoD&í¹¥EqŸğ·¼)ÿ AHéáoxWş‚‘Õû9öd{Hw;*+ÿ …½á_ú
+GIÿ {ÂŸôg>Ì=¤;SÕ4«}bÒKk•ß©VÆ¨è~1Ò|F¥´ûµ¸ àí©¼I­&¤]^¹ C?>Â¦ÒNİJºjıÏÛ¯ö~ğ×„tKısL´òfE-»#©¯Ğ~	ëz‚m<M¥ßÚÂÍŸ†nü³]ÇíIûCê¿nîü3¤Ø¥Ärt}r8®oá—ìÏñÇÖÖš‡ö… Q¶C·oÒ¾æƒ©Km;zë¡ñ•”*â%ìcNå¿‚ÿ µÏô=~ËÙ&¶ˆÕ|WéŠ5W×~	\_ÉŸ2âÈHÙäšñoƒß°Æ…à…‚êæàİN¸%f\×º|S·Má&±@àµÚ zf¼ml=j±ö
+ÚŞz4¥íŸCåÏØëşJ]Çıpş_pWÄ?±\FëÆ/|x/1øûz¹³ã8à…Q^aè…Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@|ûI[ÿ dük–ÿ ó.c\ÿ ÛOş½}ı_~İE¹Óõlmóu—wı´_ñ¯S.¾åîy¸õû›ö=ÿ Ä¿|9ñw@Ñ®u‹»t´Ab?º+‹“öø|È@Ñ!ÏÔ…{?ÂDj>	Ò\âÖ?ı»çúÍjMÆ2i#«Ò¨”¥Ùó&“ûøÊõe“G…”€ğ¯{ğ‚4¯XGi¥Ûx•vàzWAEgSV¯Ç+šS¡N—Á5TgÓç
+pÛ•~7şÑ¼Uáßˆ:¬qê‘}¥‚ŒŸ~ËÜÖòU#ô¯Ç_Û“A:?Ì…vùó1úğkÜÉ9]g-Ï9RTT¢Ïÿ …Ùâßú	¿ëş4Âìñoıßõÿ àè¯µöpşT|g´Ÿó3¼ÿ …Ùâßú	·ëş5îŸ²n­ã/ˆ_4¸ŞõŞÑ‰Jœuó_0è4úî§oi
+oidTÀ÷8¯ÖØö{ÿ …wáE¾Ô`1^YcÜ¹89=Oá^VeZ–ƒÑ]®]F¦&²ÕÙRh6RiÚMµ¼¤3¢à‘ZQ_7wsï–šHQ’p+óoöùøÍ©è(½Ò4ëÓó…>ÿ ıjıñî¸ğ§¨;mD_?~'~Ó>=ÿ „ûân¡©$¦H¤èAã©¯ É¨{JÜíh7¯ìé('«9ïø]-ÿ  ›~¿ãGü.Ïÿ ĞMÿ _ñ®ŠûgåGÅ{Iÿ 3;Ïø]-ÿ  ›ş¿ãGü.Ïÿ ĞM¿_ñ®Š=œ?•´Ÿó3Ùş~ĞŞ$Ğ<Oous¨;Fú×ìwÁïÁã?iWqÊ²ÊÖá¤Ãdƒï_ˆæ79â¾ëı†ÿ jOøFoCÖ.V8ça!Îxã×èkÁÍ°^ÖŸ´¦µG»•c=NJF~ ÑU4ÍNZÑn-Ÿ|MĞÕºøCíÂŠ( Š( Š( '€)kÍ~6|^Ò¾øZæîöä@î‰œrØãõ5p„ªIF;²'%¹KcçÛ¿ã³x?L¸Ñ4ë°·3D26pqÿ ×¯Íóñ³Å¤ÿ ÈMÿ _ñ­ï¾(ø²{Û™	DwTÚÜÏ¥y~ÁÇEFJìüû‹•zÎQvGyÿ ³Å¿ô×ühÿ …Ùâßú	¿ëş5ÁÑ]şÎÊ?ÚOù™ŞÂìñoıßõÿ ·¥|rñ]½ôR6¤Ä)Ïñ¯8¥4{(=9PÕY¯´ÏÛoØÿ ÇÍã?„zD—3y×eIbO?tW»×çü—âÌM©¯‡n'ÚÁ3ßü+ôiHŠËÈ#"¿6ÇĞö‰Dı[ÛPŒ‡WˆşÖ:©«ü+ÔÎ!Š÷V'¡¯nªÚŸ§jÖó¨xÛ¨#5ÉJ~Îj}ºöqî~øâ—Œ¼?¬\ØÍ¨¸’Úrşµ™ÿ ³Å¿ô×ükèoÛcöq¼ğ_ˆ¦Ö¬­›É¼”ÈÄä ?È¯™J±¨¯Ó0ò¥ˆ¦ªE#óŒDjĞ¨á&Îïşg‹è&ÿ ¯øĞ¿¼ZÌö›sõÿ àêk4ó.¡Oï8­tû8*9ı¤ÿ ™Ÿ¦ÿ ğNÿ k~$ĞîçÔnLÛfî=ëîwF‡]Óg³Ç* ÷¾Sÿ ‚zxet¿ ]ÊË†gÓÜ××µù¾a4ñ2qî~…€‹ú´Tğ—ì¥àj}ı‘ÚÌŒáÁÎ}+×ôİ&ÛIaµËF «”WêÎ£¼İÎØS…="¬ç?´êÙü"ñ+göSÌW£W„şÖZßöÃİJÛv<ër1øÕáãÍV+ÌŠòå¥'äy?ìj×5¦ Ã—ü+ìêùöÑL
+´«½¸Ü½à"¾ ­ñÒæÄHÃ­B!EWÜQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE òßíãáá©|>Ó¥	¹£½Wü™}I^QûGødø›ÀrByˆ<ŸÏô®¬,ù+F^g6&ôeöRñ'öÿ ‚Jîİöp±ı1Å{|yûø‘SN×ôùç[×@³û¯JòDa'ÏF,(¢Šâ;a¹Hõù¹ÿ ,ğ6İCG¼†>0]ˆÆ¿I+æ_ÛkÀGÅ^¹¼H¼Ç¶€‘Çùõ¯O.«ì±1ló±ô½®Hül­-Ã×¾ »K{;y'v8Mz?ÃÙÓÅ5c±´,¬A;”+ô[ösı‰´Åo¨jÖ¤_¦23_q‹Ì(áV®ï±ñx\\KÚÈòÿ Øëö=6Ï»®À:†Xf\"¿A¬,¢Óíb‚ˆ¡@ÃYXÃ§À°ÂŠˆ½ŒUŠøV*x©óÌû¬6hr@)	À¥®â÷Ä›†¹Õ/%ª:JåŒ\ä£ÙÓ)(''±ó¯íÙñÒøoûÖà<—ÑØ#}ÓÏ_Ê¿&®næS$Œ]s^ñ÷âÅ÷ÄßŞÍ4¥í£˜˜yí^Y_¥`0«EG«ÜüïŠxšÍ­QEèhQE UÍ+U¸Ñï¡º¶Å4M¹Xu©Ñ@Ó±ú!û~Ù^@µĞuùË•3ÌØµ~†h^ ±ñŒW6WÎ¡¾CœWóÕky-”É,.ÈÊAN+ë/ÙëöÚÖ¼ ğØêw@ià…bNN|¶a”ûFêPß±ôøÓ‘*u¶î~ºÑ^9ğ¯ö˜ğ¯Ä«MæùØd‚@¯_†d5t`ÊFrkãçNtß,Õ¬„ãQsEÜ’Š(¬Í'€+#Ä^*Óü1f÷7Ó,q¨ÉäWÉŸ¿oÃ×šàkàÃcÓCW+SG5lE:
+óg¼|bøé¡ü2Ğîgšî¸DÊÅ¿æ&¿'?h¿Ú;Uø³®Ü…¸–=<¶ä€5Ç|WøÙ¯|RÕä¹Ôn	PÇhV8ÅyÉ$œM}Î-†sÏYÌe‰÷!¤A˜³y&’Š+Û<@¢Š( ¢Š(ÑşüF›áÇ-¯af_2DŠúnÿ ë×í§Â¯ZxçÂv7vÒ,„BöœóŠüŠCŠëÃ)WŞ°‡í/ı…q†µ+œ}¦_”Û>ÿ Zùìßí©ûXn¡Êqj”ı”¶géÅ^Æö-BÙ'…·FüƒV+àÏ·8¿Š´ß‰¸±½·IdhÊÆïü&¿&iŸÙkVøc¯]Kk—6jI|½köj¹|?Ò¼}¤Ka©B¯ƒÈQšõp8ùàåŞ=/†.=™üıËÃ##©VS‚j¹ Û=Şµa)bÓÆ0=ØWİ?´ì{§Ü\ê>³-	%ßuxÁ¿‚š¨ø•lDI°Úq÷¿úÕ÷Tñ´jÒu ö>*x:´ª(I©ß²ÿ „Ï…şÚ)]¦hQñõìµàûÓ|3¦[¨Û²İ ³_šÕ›œÜ™ú%(¨AEQY…|“ûpk^IÒ´Å|5Ú”×­}híµú×Àßµv´ş1ø×à«fŞ‘Üì~^–_jÉö¹çã¥ËE®çÒß²fˆt/ƒE³®}İìµÏxD_ørŞÍWhNß€®†¸ªË¤¥İt£ÉÇ°QE‘¨QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE Vo‰,’ÿ AÔ!uºŞEõ*kJ™*	bt=H¦ÄÏÏ—²ü4øÔt)XªßŞÉ ÏÅŸë_¡JÁ†AÈ¯ÿ i}¼ñóÃšİºùpÆ¥İ€úw¯´¾øƒşØj;·ùËœæ½lwï#
+ëª<¼ä”é>Œéè¢ŠòT*–­£ÚkvRÚİÂ“Å ÚÊã Š»E4í°nsZÃ¿ømXéVöî?Š5Åt€ €)h¦ääîØ’QÑ ¢œšã¾ |UÑ>iS_jWR1’‹ İDbæí¨¥%y3OÆ~3Ó¼£Ï}sº‰ŞÅ~RşØ?µ%×ÄnëM°•’Àäb6ùsÒ¤ı«këÿ ˆú„Ún—tâÂ6*³÷kä‰ÈìÌrIÉ¯·Ë2ÅE*µ~#ã3,ÇÚşê–ÀîÒ1f9cÔšmWÒ8QE QE QE  â’Š ê<'ãÍsÃ—¶ÿ `Ô§¶PëòÆØÈÍ~¼şÄ^5¿ñ¯Ãi®¯å’Ycp€Èr{ÿ …~3XÇä?ïç_¯ğO_ù%W_õÔ6¯Îã«ó[[ŸE“N^ÙÆúUÒ1ÂŸ¥-5şã}+á¶?/oo‰ş ÓõÈ,í5‹h|Â¥Q°æ¾¾Ôîµ)L·34Ò¬ÇšúÓş
+ÿ #U¿ıu?Ö¾A¯Ó2øÆ8hÙœcäŞ"I°¢Š+Ñ<à¢Š( ¢Š( ¢Š( ­?k×^Ôâ½´•¢š3•d<ŠÌ¢ôcM­Qú¿ûşÕ6~.Ò-´-^á ¸‚0²·.q_fE*Mº0eaE>ñÿ ƒ5x/leò¤GŸ¥~˜~Ë_¶½¯Š`µÑüAtÏ|pªìØPÿ 
+ø¬Ë,”­Eh}]™)¥J«ÔûzŠ§¦êÖºµ¬sÛMˆã#kƒW+æ±ôÛÜÚCyxÖD<nõÍCğËÃ¶Ú£_Ã¥[ErİdUæºº)©5³%Å=ĞØĞFŠŠ0ª0 §QEIAEP=Zí,´ùå‘‚€ÉúWç¿Ãë9¾#üy»»æhôí@ó×õëëoÚsÇ#À¿&½lfo/ƒÏ"¼söğz¬Ş%Ön¢Ì—³yÈÄuoøW¯…~Ê…J¿#ÉÄşò¼)|Ï°BKEä°QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QEóí—à!®ü>Ôuh“7vñaôªß±‡Ä?í¿Øè°7VpüàzW¾xËÃ±x¯Ã×ZdÊ9†5ğgÂİjo‚_´>»crLvºÃÆ9ìPÿ hÃJ—Uª<šÿ ¸ÄF¯G£?C¨¨,®îÎ	”‚$En=ÆjzñÏX(¢Š +Ÿñ4O
+!mNõ-€ù«}†Té_ÿ Á@ôÛ<wúmÓ&ŸY•s+³	Ab*ªmÚç.&³¡IÔJö;Ï_·Vƒákˆ4+¸5	ğWdWçOÆÚ3Äõ9fšâ[x‰+å$Ÿ)å7÷sŞ]<³±27Rjµ}ö/£…Ö*ï¹ğ˜¬Â¶'Fì‡I#Jåİ‹1êM6Š+Ó<À¢Š( ¢Š( ¢Š( ¢Š( ¢Š(Å‡ü~Cşøşuú÷ÿ õÿ ’Uuÿ ]Gójü„°ÿ ÈßÎ¿^ÿ à¿òJ®¿ë¨şm_?ÿ »|Ï%ÿ x~‡Õt×ûô§S_î7Ò¾û“òGş
+ÿ #U¿ıu?Ö¾A¯¯¿à ò5[ÿ ×Sıkäı;şíólwûÄ‚Š(®ó€(¢Š (¢Š (¢Š (¢Š *æ«Şi3,¶—[È:4m‚*;a~Ï¿¶ş³ài!±ÔÚ-øC$ÏœZı øoûSx?Æö0³j°¥Ëã÷b¿³Ší¾_k­®Û[hÓ:L]xQ3^/*£^ó^ë=¼&gZ õGïfª[j°‰m¤ÆFAn¼Ëàªi~Ó¤Ôæóe–>â½6¾
+qQ“ŠgÜÂNQM…QY–QX¾1ÖS@ğÎ£~îÈ„¿&šWvBnÊìøçöÜñ|¾ Ô[ÁÖ§|åÕö)çôÏÀÇáo‡ú@U,–Ë¼cœ×Ç_-§øİûGz`fÓö•Ë2Ö¿@ôë5Óìa·A„v^®3÷4áAz³ÊÂ^­I×~ˆ³EW’zÁEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP_şÛ_$±—Iñ•ûB]¬Ó2ñò†µ}©\—ÄßÛø¿Â—ö“F$c„ÏcŠëÂÖt*©œ¸š^Ú›‰Ç~Í_"ø‘àD¹Im¶Ç¨Jõêüöı¼Kyğ7âÌ~Ô¥d¶»çÜü(øÿ Ğ«ôÎî;ëhç‰ƒÆã!‡CZc(û*—ÏTg„­íiÚ[­É¨¢Šà;‚¸/Œ¿ ø‡àCLxƒÉ2mnMw´UÆNR]	”TÓ‹ê~üsøksğãÇ†œñ†Ú¤ş5æõúÅûp~ÍñøÓ@}WM€-â“,ƒ$Í~Ujú\úEüö×´o²á†:Wé8RÅQRê·?;Ça^«]JŠ(¯DóBŠ( Š( Š( Š( Š–ŞÚ[©D…Øö»Oüñ7‰¦EƒJº(Çïø©”£y;JnÑGaÿ ÿ ¾?~½Á=~]×QüÚ¾+ğGì%âM~X%–Y-àØtÇô¯ÑÏÙáÿ ü&—<ş{»İ¯ø×Ëçª5(òBWw>›)ÃU§Wq²=’šÿ q¾”êFz×Æ^~HÁ@ÿ äj·ÿ ®§ú×È5ú—ûV~ÇúŸÅ]N;ëKï(#—*^¾Şõñ—¿d?øMäÚÜ^î‘õ¯Ğğº.ŒaÍ©ğ8ü-om)òèx·¬x3YĞ¤u½Óç·ÚzÈ˜¬Rê1^Òiê¦´bQE(¢Š (¢Š (¢Š (¢Š r)v u5ö÷ìû?Í®ø†ÏÄ—väØ‘‚ädzô¯›ş|*¿øâë(¡ä&Q&#õûAğsá•ŸÃ?	[i°DŠTÊı+çó|j£OÙAêÏ¡Êpn¬ı´–ˆíìlÒÂÎ+xÆ5Ú01SÑE|öáEP_.şÙŸWÃ5‡k(óµPmÊçœÿ …}â=~ÛÃZT·÷N±ÃVc_z}¦¡ûF|rºß½ôıô:deJã<~uêà(©ÏÚOá‰çcj5NÈúGö3øZøyosuîå‰a“ƒÏZú>¨èÚ\FŸµ¼b4TéW«†½GV£›êuÑ¤¨ÓP]Š(¬‚Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š)²H±!g!Tu&€EyW¿h?x.ò;3o-ãH±˜I98¯DĞõeÖtøn”ad@ãâ´•9F*MhÌÕHÉ¸§ª4i¬êŸy€úš§«êöÚ-”·7R¬Q¢–%ºq_şÑµÖªÚ¤ºW„¬dÔ£*GÚ-XpGäÖø|4ñ2å|D0ñæ‘÷gÚ"ÿ ‰ÿ }
+punŒĞ×å÷ÃŸ‹ÿ ¼=âÚ¥ûOgËÂŒ38ëï^¢şÔ>]ªë½–İN³ı
+»g–T‹åRMœpÌiÉ]¦‘÷íã?
+?i|DcöŞÊø€>Ï“ŞëÙE•C)Ü§¸¯.p•9rÉYœ'‹š/AÔ„A¥¢³,ø×ö×øEsSøóH‹öqìF^;{»^¡û)ü\ƒÇµÓd›v¡cYÔ‡üšö_ø~ÛÄúLº}Ük,uW¿=/cÖ?f/Œ’\ªÌÚ^±x‰ãÿ ­^Õ±t=‹ø£±ãÖOYV_Üı ¢°üâ›?h°ßYN“ÄÊ2ÉÓ8­ÊñšiÙºwWAERWSÓâÕ,'µ™CG* ŒğE~`şÛß²Ô¾Ô®5ıÔÿ g"‘±ÎãÏø×êEsŞ5ğ]‡ôY´ëèc–9zï¯C‹–¢’Û©ÃŒÂÇO•î>³BĞHQzÓ+êÏÚãöY¿øq­O©éĞÉqiq!m¨¿,b¾Te(ÅHÁWèôkB¼àô?<­Ft&á4%Q[Q@Sã¦‘Qfc€ 4Ç d× |0ø3¯|LÔã·Óm‹‚û[ ×«şÍ_²†©ñSR·šî)m,˜ó+/ËÖ¿R>ü
+ğÿ Ãm&Ş,mŞá0^Iõ¯šCîCYæ-#ß‘>[ø'ÿ öÓ´å‚ëÄÖ®—¶ô¯¯<ğ@ğ]¼qXÚ¡ Wj QÀ¥¯‹¯Œ­ˆwœ±£…¥AZ‰-aO»kôP*@ è1KEqaEPYº¨?QU®´«KÈÊIoÇ([¢ì‰üJı•ü#ñÚcum‰˜q±@¯ƒş>şÁšÏ…kßÙ“f¤[9Àë_«•WPÓmµKv†êš2ÚãŠôğÙ|3Ñİv<ÜF!j¬Ïç·[ğıæƒvö÷Q2H„©Èô¬Úıvı¦¿cm+Ç:]Î£¤EÊ¯B¼±Ç^•ùuñá­ğçZÎşÒXc¶¬’½_oƒÇÓÆGİÑö>/©…–»w8ê(¢½#Í
+(¢€
+(¢€
+İğ„¯¼e¬Ã§iñ.$û£†ü5{â}JK8fw
+v™¯ÓïØËöM·ğ¥…¶»¬@­t¬G2òAæ¸1˜¸a)ó=ú†<Tì¶;¿ÙöpµøcáÈu‹p·—Q}Ã¿ùôğ¦AvÑ,Q HÔ`(è*JüâµiW›œ÷gèTiFŒ"QE`l„…‚–¼÷ã?Ä»/‡^º¹¸™#–H™bpKc€*á9(ÇvL¤ œ™óïí±ñŠTÓî|¤MRî=ñ¢Ÿoo÷«Ğd¿„iào	ÁªÏÛûøCLHïşE|õû8øRøßñ./kqÈmígx„3«.şäµúeg…¬vğ $U^‚½\T–šÃCæyxhºõ"[t'¢Š+Ç=`¢‘˜"–' “^IñOöˆĞ>ÛÈ©yoszVß?3JÒåQòÅ\Îs5y;´Ò*õ`>¦™ö˜çªßB¾	ñíñâMãÃ£xföv?,ğı
+¼ûâ^³ñÀzú½Ş¥¨Å$cwì;Œ×©¶m¥)$ÙæË0ŠMÆ-£ôåeGû®­ô9§×æGÁÚ—Æ>Õ¬_ÄVÙ÷îª“Ü0ÛQÍ~øOÅ>-Ò"¾±."ed<ŠåÅa'…v–¨éÃb¡‰WŒÚ¢Š¡.»aÑ¶{¤YÇT=k‰&ö;/bıŠÁÔ09¡¥¤0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Šl±¡f8QÉ4 ’H±!g`ªrN+åÏÚ“öª±øw¥M¦é²»ê3!ThNà­ïŠ—öı¤“Âshº¥Ş°ÇoÆkÉş~ËÚô}SÄ>(iÍÍÁóàŠrXsØW±†ÃÂšUñt]Ï'^snú¾Ç~Í^Ôÿ hŸ‹3ê>%ÿ JP«80r	nÿ Jı@·[/è0£²Ã¼JŸ3€|#ğ+ÅšÁ¯úæ¬yzuŒ6øYÆOÏÿ Ö­ïÚãî©ñ?PO
+x(Û{ÕÚ×í†SşMvã)TÅWŠZBËÑ˜JÃQrzÊÿ 2ŸíûCk¼Hşğ|²+¤¢)Î#)<àŠõß€?²†•áO	µÛ5}Nfn\wäÿ :±û3~Í–¾Ó ÕõˆşÕ«LŸ¼sëÍ}<ñYA½ÈHÔcé^~# ½…"¿º…7í«êßà~|ü4¾¼ø;û@j¶ ùÚ½÷—<0?Â¾äñWÃıÇZqƒT·ÆëÎ1é_şÒı‰¾3xR-U’æÚüyæûİ1_|ø^9£Ñ­Ö|™6/ŞëÒ´Æ¶•:»I£,÷ªSŞ(ø³âïì‘ğşù¼Kà8ÒËìäÍ&y$ûcÛşÍ?µx†í</âYœkp&é^\¢ŸÏèkêë‹h®áh¦d†
+°È5ñíUû9]X^7‹ü($ŠûÍ$6ÙPNOOÆŠUãŠ^Ç¿FhËı­º£í(fYâYƒ+‚iõóì±ûFÅã};ûX‘-µ;fé<±^}9^mj2£7	•*±­8…xçíğzÓâw…&‘à^ÚDZÜÍşM{5ÑdB¬)àƒŞ¢GJJqİR
+¤\e³>	ı•¾/j?¼R¾ñÎ¯¸¿9TÆp95÷•Ôw¶ÑÏG×Éµ×ìû.¥Ş*ğê:j¨GÉn6œzŠ×ı•h¸|Kfş×$[]BÀuV9ga¿z˜ŠqÄCë—ª<Ü=IPŸÕêü™õ5Q^9ëQ@§Ä?‡ºgÄ-{F0d* â¿,ÿ j_ØşûáÎ¡u¨é6 iƒ'dk“½«õŞ±|Ká=;Å62[^ÛE2¸Áó5éà±Õ0’ÓnÇŒÁC=ÏçÆæÖ[IZ9Q‘”à†¨kôö¤ı‡e³–ãWğô2\îÌŒ‘Œ¯ƒµÿ j>¼{]Bİ­çNªİ«ïğØªx¨óAŸ	ˆÂÔÃK–hÉ¢Š+¬ãN}-û)şÍßüAÄöû­!uvŞ¸Êûf¼»àÂËÏ‰ş3²Ó"‰Ú)/nE~Î|øSeğ×Â6‘À‰p±ívÛ†?Zğ³LwÕ¡É‰æYúÄùçğ££ø}ğûKø{¡C§iy1(uÅu4Q_)9;³î£dŒÁFI zš©ªj¶Ú=£Ü]H"‰A%|uûBşİ–ãOĞÚé°TFTÖô0õ1å¦®a_Oi³ë}kÅÚ^…½Íä“ŒyªXĞõû_[í:Œ©Í~$øËöñ7Äj)e½¸´W•NÈå kôëö ÔeÔ¾K$×rûÇÌí“Ş½,^Y,%ROSÏÂæ1ÅUpŠĞú:Š)¯÷OÒ¼CÙ9={ânáÛØm®çHä•¶Îoéºå–«
+Éos€öY¯ËÛÓÅÚ®›âÛ3k}<&?êÜZó_„¶‰>]@$–KÈÔ€|é3Çã_GUh*´Ş¬ùùæÑ¥YÓšÑ³ıikÀ~~ÔÚÅ=:(ç¼Š+òˆ—©5ïªÁ†G"¼´§F\³Vg·N¬*ÇšèZù§öªı˜´ïŠšêÚÕZöi6:×ÒÔÙ#YQ‘Àea‚ztkN„ÔàõB«J5 á5¡üıü@ğ¡àvm>ú&GVl|¤f¹zıNıº¿fÈ|G£^x“L·î5Ú"q?úÕùyªiòéwóZÌ»%‰¶²Æ¿HÁbã‹¤¦·ê~yŒÂËQÅìT¢Š+¼à
+İğ—ƒõêğéö;Ë)À`„Šëş|×ş&êPÇcc$Ğ1R]=3Í~ŸşÍ²‘ğÇO‚îî5¸»8r&LO$s^^30§„÷‘ê`ğ1R½¬'öHı-<'i³¯Ú#Ï"†R1Â¾Õ‚·…"A„E
+°¢#·ŒGĞtU¤¯Ïñ‰âgÏ6}å
+ÃÁB(¢Šæ:Š*;‰ÒÚ	%sµKìh–½®ÚøwM–úíÂCËdâ¿=¾(ø«Yı¦¾)é®ÒišuÊÈC‚T®rpzv®Óö¡øïuã}m|áWûWÛAä…°ÊÃÿ ×^Ïû/üƒáÏ†­oïSÌÕf™F[8õ¯nŒV
+Ÿ¶ŸÄöGVOSØÃá[›ğ³áı‡Ã¯ÛéÖˆU‘ÀîØçù×eH-xÒ““rg¯¨¥SRÔíô«I..$XÑNæ¤¼¼ŠÆİæ•‚"‚I5ğÇíñ÷Tøâ‹øS71Ë!·¸–Á¯ÿ Zº0øyb%e·SŸ^4#w¹Ôüxı¯^BoxI§şÔİ°Ë—B	ÇQø×7ğ›öZÕ¾#êQøƒÇÈ—¥›ÌL§ëšõOÙãö\±ğ]…¾§­fÿ R+‡K¸ô÷¯¤-íb´ŒGk€ª0+¾¦&uìğß6qÓÃÎ»ö˜¸ç|)à=À:“¦[ùÆ§:WÆµ/‰.>#|hÓübÛí.à;Ó¨ÈÚ?­}ÉâFdğş¢É÷Å»‘\øáĞß~Òº|º³z²È$ä•Ş?úÔ°;Î´µikB’Ñ6{×‹?f­7Ä?4ûµQ°¶>Iã‡ÏâŸ³ŸÅÍ[àÇŒ—À¾&™ÄEËô*˜Î'ŠûñQ-¡AB:v¯˜¿jÿ ÙÕ|i£Ï¬èªĞêËÈû8ÚØõ°øˆÕ½û?Á½	SµZ;¯ÅKiºŒ:­”7P8xå]ÊAÏñ×í{ªøÃá¦³ÿ 	Nv°éÒN©œãpÏCOı˜¿hÉ4ÃsáŸ¸±–Ä‹xŒ‡,øÇÿ ^¹ÏÛ/â½·Äp|¢½¹I!>ö	?¥i‡ÃN%FJëô2Äb!WÌŸê}#û<ülÓ¾,xV)a˜˜R]ì2[¿ëÕùyáÅ?³½£ß„ô›…Ü´Œv¦y¯Ğß…tÿ ‰~µÔí&IeÉU¬1¸UJ\ôâÍ°x—V<•4’;j(¢¼³Ó
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€£$àWÎ´Ïíià-7û'Nsq©Ş©Š3nwnzô­OÚ_öŒ²øM ÜÛÙÎ‡[)‚1^û<üÕ~+x¦ãÆ>/I£†IEÕªï,À­z¸l<co[á[yf"¼¥/aGâ{ù¿³gìû©ø÷X‹ÆŞ3ÅãIü®×õkíÛ;ll¢µ…vÃ…Uôİ;NƒKµH-ãH£Q€@¥Z®LF"X‰]íÑT(F„yVıO–ÿ iÏÙX|F‚}OAZjîKI3c,8şuò—ÃÍ+\ıµó.©§]ê3Ç!e–Ş û_ª¡†zÌÔ<5¥êq2Oalû¿‰¡R•vPÌ'NŸ²š¼NJØÔŸµƒ´?á·§6û°u@øëä?¥xwÆÛKÅŒ2Øé/ye3•Ê¾±øéâÏ|(ÒäóRÕ/æ8£hû
+ùïàÇÀGãÇŒ¢ñ/ˆ4ä´ÓÊp»sÁÀ téáş­ûiÓ²]Ï;õ‰KØÆwo±Wö=ø'âx–Oë»™Œ‚uiWôõ¯Ò(“Ë‰û 
+ËğÇ†,|)¤[iöP¢Gl¨#Ş´æ™mãiáTdšğñx™bªs5eĞö0˜e†§Ë×©%VÔ,bÔlå·™w$ˆTƒî1_1|pıµtŸ‡Z´vzT‘İÈ§l©.æôÏ5è¿ş>ØüeÑ ¸GŠ×MÏmnÛÇ­KÃV?jÖ†‹JSöIê|ÃûAü"Ô~
+xÖøf6·Ó­ó5Äp®K1çµ}Mû>|_¶ø¡àÛƒ'úkGºDcó¨®ËÇş³ñ_…o´ëØZx§B¤"noÂ¾øS©ßüøß©ØÜùéW°Û‰‰r:•èEıv‹Œ¾8ş'‹ÂUæÃ#ôJŠ†Ê´ÙÁ0é$jÿ ˜ÍM^!ë^ÙÅnğÊ»‘WÂŸ´_À}Ká¯‰ ñ…Ùb†Cst‘.Yúú~÷•gëš%¯ˆ4Ùì®£WŠUÚw(5×†ÄK;­ºœ¸Š¯=úû4~Ñv¼?km|æSnçYÎÖéèkè`ÀrB+à5¿‚.—Æ^Yc’EV™–0²H„×Ğÿ ³ïí!¤|JÒâ³ší´â'q÷‡WV'oCX¿ÀæÃâ$Ÿ±­¤—â{ÍQ^Qé”µ›ïìÍ*êëi)m^¦¼@ı­t‹Ÿ_[Ke)Ïï.2‹×Å{¿‰5k]E»»¼`°Eg$db¿.>8Ë?Ç/ŒÏ‚s3;LaÈ?ì×­€ÃÃäªmß±åãq ¢á¿nçêU½Õ‰4ÓåÉÅ¼ËÈFŠù«ãÿ ìc£|E¶¸ºÒ­!·¿l±‘ˆæ¸ÙçÇß~,¶^/³[M6'˜ìXíç‘_[xCâŸ‡<vBéŸi$g?:ÍÆ¶
+§57¢ê¶-J–2ª-ú3ñâçìåâ/†zœÑÍo-Ä[(É }EyU¾Ÿ4·ñZ²2Hîk“_¿>3øo£xßO–ÖúÖH0\D¥¿:ùÅ¿ğO}üc©§‰İVá$ÀÈŸZúL.u	FÕ´gÏbryÆW£ª.~ÀŸ“Ã]oP€}µd‘‚$ÿ …}·X¾ğå¿…ôK[+t±ÄŠ@äVÕ|&¼±]GÔúœ5‡¤© ª÷÷±iÖrÜLÁ#wÇb¾Xı´hX>ø]ô»{…Yïâ)ÎÏ=?*Še^¢§¥V«0s—CÃ?m/Úîk{Ë¿h7MˆNeC•#8í_Ÿ¶¯q¬^Kss!’I³ÜÔÚş»sâBK«™IòY‰¬Êı+…†š„w?:Åbg‰›”¶,iÿ ñù:ïÎ¿_àŸÏÂ»­àŒJ:ıZ¿!t‘JÔò¯ó¯ÙØfİ-şÈ¡u?Î¼¬ñÿ ³¥æz™*ıûgÒt×ûô§S_î7Ò¾ûƒòGş
+ÿ #U¿ıu?Ö¾A¯¯¿à ò5Ûÿ ×Sıkäı;şíólwûÄÃáÏÄmKáö·o{cpĞˆßqÛ_®²ígñ[Ãv¶wSƒ©*vväñéøWâız·ìûñwPøYã+{»i›d®‘²³œ'ùÖ9†
+8ºnËŞFù~6Xj‰?…Ÿºàädr)kø[ãË/xZÒúÒQ)&ò;69®Æ¿9”\‹?@Œ”•ÑC[Ñ­µí>KK¸Ä°¸åM~:~ÙeøuãK‹Ôƒm½ôå“jôÿ ëWìÕx'í7û>[|jµ±¡; f5ç¿ø×«–âş«Zòø^ç™˜á~³KMÑø¹¦h7ú¼É­¬Ó³?v…¿•}oû>~ÃšÇf·¿Ô•RĞÍË´‘ø×Øÿ ?bÏ|<¶†êáKÅ<¤É¸~¦¾•°Ó-tÈ+x#‰Tcä@¿Ê½|fs{Â‡ŞyXLÖ¸à~üğ÷Âí2´û†á®:b½ RÑ_)9Ê£æ“»>Œ,UQE…S]ÄhÌÜ4 ’J¡y"¬Ç WÈÿ µoí2tdxpÉ.¨ÒyNöÙ•Şß]ı¥ÿ j84(›Ã~.5[°b¶İè:×/û/~Îš¦¦6ñtRiİ&ItsÀ?_Jö0ô#FX¯·EÜòk×•i{
+7ØÚı•fÆÒ?â¦ñ%Ö§4Ÿh†B0ÈçõÚ¨@ àTV¶±ÙÀÄ¡ Pb¦¯>½yWŸ<ú4cB±
+B@<
+Zçüwâğ×…u+öm­%Æ}«œ‘³vWgÏ¶/Ç9<)áÙôMÜêìÀ'æ8<tWöHıŸ¢Ñm&ñ>»Ï}¨bæ7#IÇ_Ê¾6Õ¾8?Šş=É«Ü2M
+‚¢7ù“†ô<WÑÖŸµgšÊ=N´’4]ªÿ ²×ÓÏV•F—Õ³ç)âiU¬êÔ{lºxÓïH£êi‘ŞÛÊÛRhÙ½
+üâø—ûZü]ğ}˜¸¿Ò-`†FòÕ³Üÿ À}ê¯ÂÏÚÃÆö)°¸ñ=¼VºT­½äœ)üp,®³‡=×Şvÿ iRçå³ûÒ›˜EÍ¼‘0Êº•#ë_ŸßµÂÍwá·ãñÿ ‡KE”g)
+å‰8=¿İ¯¹¼ã=?Ç¾§§Mç[Ì2¬;ÕxZÇÅºT¶Ñ#Å'RÈ¸ğÕå…©v´ê¼E‰§dıñÂÏø(uŒ:tvz¶yu{í“ålçéŠôŸÛóB–Aá½H–ÿ Tÿ üM|ëñ«àüø‹³±UåÈiÇ
+ğ:v¯ª¾|?ğÄÍSL•nWOî—Ç=ëÙ¯b«(6Ÿ™åP©‹“tœ’høËÇö:¯Æ?[ŞøCL»Ñå’bÏ$°°yè+ê¯ÙÓöOŸAÔ#ñ‹Lz¨ë‡—Œ“úú×Ó´BŞÊßÆÏò­åEA…G ®ùŒ§gMY~']a?iQİşñWá6›ñÂWT¶êÎÑùq–è|Eàë¿²ßÄùôTÌúu·HE$‘œôô¯ÑÚñÚ3àe‡Å_¸1l»¶4má‹FH÷LL`ªñ¶*ƒ•ªÒÒHõ?x‚×ÄºM½í¤É*I±(ÙÆFqZµğOìÕñ³UøIâeğ‹qmçNí‘·1@Üuö"¾î°¿‡S´æİ·Ã Ê·­râpòÃÎİ:3\6!W…öktX¢Š+ë
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+ó/£øeáI§(^i£eA¯M¯˜ÿ mí:[ßiR %"“sãÓ5Õ…„gZ1–Ç6"N¥(îx_À¿…ú¿íãUñ‡ˆ¥’m29Z3ip8#w ¯¿´ÓÃºdVq,1D»B¯LW‰şÆº…¦¡ğÒG¶Û…›iÆ3kß«|uYN«ƒÑ-‘†”aMMjßP¢ŠBq^qè!A'€+Ä¿hÚNøe¡ÜÇnéu¨ìÊC|çÂ“öı ôÏ„>–F¸tû£Py#õ5ğÂïÁñ·âİ¥×Œ$“f HR™ã¯¶+ØÁàHºÕº¿ÉÅã$¨Ó~óüRøIğƒÄ?´'Œdñˆå™t¶q<6·+Âãœ
+ûßÃ>°ğ¦—–Ÿn–Ñ*€U:Z‡ÁÚF›¢èVÖºb ¶EÂ8ü*Ş¹®ÚxzÁîï$ÄI5Ë‰ÄK+-Ù8|<hFïV÷dÚ§o¤ÚIqs*Å.âÌp1_şÑ´ıŞ·u/…<#³İ1ÇÚ­îÏ|lı¤õŸ‰úëøWÁ.f_3ì÷ ƒĞúcğ¯Yı›¿e‹OÛA¬ëP1Ö›–|Ã{×]:4ğ‘Ukü]ËR¬ñOÙĞÛ«9_²B^iÓj¾0Ù«\^*­Àæ<ö¯6ø±à­cönø‘'‰4eœè3N‘ıÜp‹¿“ùÒ¿Cb‰ Q*€ ®gâ€tïè3X_Äv±^wcŠÎùûG*šÅô5
+
+šŒ4k©æöß´–7Ãiµèn`2[B[3şóv:b¾gğ'‡uÚ3â¬šóÁ.Ÿ§Æë4fAÃc+Ê¾-|Ô>øÜÅ|'‹Ã³9–`ıÒsô¯¾ÿ fGÃwôÕĞÊ”ğH±Šíœa„¥í(ëÍ×±ÇKWÙÕVåéÜõ»²XÛAœùQªgè «Q_:{ÁEPn½ YxO’Òú¸‰[§"¾øéğZøO¯øEä†Úe’ÒÕ~ù<×ŞõSQÓmõ[W‚â5xÜ`†®Ì>&Xy]j»¸Œ<kÇ]ûŸ:şÎµŸ, ÒµÌišŒIóı¥°Äã¥}#ñÜF7„dŞ¾4øûû'İ[êâoDë¨+ùÒ H\ÕÁ/ÚÆëÃÚ„>ñÄ¾MğmŠ ãjœwü+®®×µÃ|×c"T_²Ä|™{öĞñŠn¿³´-
+ÒíîO&Ya\Œõ®›öJıœâøy E©ê±¬ú©;ŒÎ0Àkß­ Ñ¼ekk¨F#™Î„€MWø­OáŸ
+\\Ù(YH jËë2t–
+İÍ~¯U×›¿cãÏÛ‹âş› =¦‰¦„ŞÉû‡¿•xÇÂÿ ø»@ğ­¯ˆt½ÄÌy²„‚Ø>•§Ûé¿>+êPxÔÊ¼"g=ÿ úCøâŸø¥nü‰6€Jªù­»ŒóÇÒ¾…F8z*ŠŞ×wÙ¿ŠªêÛO-Ñì³ßÆıGYĞîá#´ÀÚ¶ÆšëåõîúŒô_q§ê6÷OŒ•‰òkä?ÛÇ°|=ğhá–ßQ½µÄ`›ô¯!ÿ ‚ø¯W‹ÄÚµÖ­9ûV"–sÙIï^TğJµbc§‘éÃèÕëæ~šÑ_ÜşÜzCøúÖët(ã _FÙüOÒN•§İM6ßµıÌ‘Íyu0µi[nzTñ4ªß•ìtúµËZØÊè¥Ø)ÀJü|ı­`ñ‹ümx.4Ëém­ço)Šp;~uûÌW	‚„w®oÄ_4O£-İ´m¥Pfºpµƒ©Îãs›…x¸r)Xü¼Ğoì	²DG]ËŠ A`×í‹¿b/x›{Ë››²€x·‰ÿ àœ;6™k!ôÍ}]<ë?‹Cæ*dõáğê~héş&v¿õÕ~É~Ã§?dÿ y­|Ã7ü§W·½Kk<ª¸<ûû_öwøgsğ¿Â/¦İ'—!`qù×Ÿ›c(â(¨Ó•Ùİ•á+PªİEdz½#}Óô¥¤# ×ÈŸV~Nÿ ÁD´óiâ[3Ÿ2Sÿ ³WÆ¸¯×OÚgöQ»øÅªYMbDä“ùÿ yÿ ßÓÙ×íö®|Wİa3=,<c7ª>+—W«^RŠĞüİ·²é‚Å9=€­í+À^!½6µÒ®d`A5ú³á?ø'ß€ôfI%·—xçšö/~Ï^ğ©SijŞ›š™å(ü
+ã§’Õ±óoì¾*Ğ´&±Ö »Eyr<åÆM}ÁUlôËkÂAq€1ò 3Ï`–u÷¯ÄVúÅGRÖ¹õxz>Âš§{Ø’Šæføƒ¤[ëK¥¼À]°È\Šóuı§<8|cı‚nH¹3y!N:ÔFIì%VİÕ4«Lìpª2I¯¾.şÖzO‚|ë×Q¾9Q-–Ò½úş§J€ÿ ¬Œq_”ÿ ´G‚¯>|Z³Öî·ù3Ü4çq$cšïËèSÄTqŸËÌáÇW©B
+P>’ø3ñSÅ^7ñ¤—ú¬—:6›*‘\Œ(<ñü«ì›	Ò{H™$ü£æø¯Îß
+k¿¾65¤Ú,VÃÃë"Ì>VÚOAè+íO x¾ÆÖŞÏHš`×ûŸ˜¼u+4Õ“ìº‚«tÓ¿«êz5W=ãé~Òä¿Ô§	}pFkÈIÉÙ«j*ìÖÔµ;m*Ùçº™!K9À¯ÿ hïÚ–âæy|1á(d»»cshwpx®3âŸí	âoëx{Á-æÚ™<™Ë>SèGá^Ãû;şÊV~Xuj}g«ù‡¯zöaB>Ó«è¿Ìò'^x§ìèmÕÿ ‘ÉşÎß²íÄ÷?ğ’ø¶A¨İLÂx–qóGÕö”:}ºÃo%è£µ>Ş%*¨À b¤¯:½y×—4BP,BŠ(®c +/ÄZ>!Òç²CÇ*`zbµ(¦Ğš¾ŒüŞı¢¿foøV>&“ÅÚm‘»²Sƒi
+ç¾I¯høYñOáÛx[Û.ÒÊÿ O€ŠF!İ¿É¯ >.ëZ‰áK‰µöQjAàœãŞ¿2<5ğÎÿ âßÄûøü6%}îÈ¸ä—Ûô¯¥¡/®Ñıók—©óõ£õ:·¤¯ÍĞôèôk¿Ú‹â´©ki%‡Õ–hÁ†' ı ¯¬¼mû4èÿ ÃÑ¤ÚÙCo~¶ëÜÈ u®§àÇÂ7áW†-tëH¶¼C˜sĞµèõæb1Í*ZF;ô0ª1n¦²–ççgÃŸx‹öfñüº&¸×š8u‚qˆÆxÈ¯¾¼-â›iPŞØÜGq¢’c9Á#¥y¿ÇÏWÅmE–ô¨CIAƒ¸r9ú×Ê~-k¿³£ğŠœÃ¦Í+H'åÇ'Ù«¢p:ğøÖë¹„e,ù'¬Ï±÷Ä¿‡ºwÄ/İXŞÛ¤Ò4ebwşë_	i—Úÿ ìŸñAmn{Ÿ©É
+1Iÿ ë×è?†¼Ggâ­ÛR±Io:îRjà¾:|Òş*xZâÎò1¼å·Àõ®\.#Ù·J¦±{8šÑ*”ş%±Ùø+Åö>2Ğm/ìç_60ìˆÙÛŸZß¯Îƒu€ÿ ®¼1ªÜmÓæ¹ò ù³…ÿ JıĞ<AiâM:;Û)¿CšŒVXyuìÊÂâUxÙüKsJšêJ°È#S¨®¸ùkö°ıá(Òî|E¡ ¶Ö M±¼C/Ó·åX²‡ÇéŞy<#âĞŞX›ppd>Õöª„H¯pİ+óÇ–÷?´ÿ aç¦ ¦à/…{xY}f”¨Ôéª}«Ôj}wGé
+0tV‚2)Õ[MiÖ¡ºùKŸÈUšñd(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š +ø©à¨¼oáKë7Pd0°BG ‘Ú»**£'¤‰”T•™ùÅğÃÆúÿ ì¿ãƒáıNÖy4g•¦k©H¹lãõ¯ºüñWÃ¾3Óíæ²Ôà–i-•5“ñ[àw‡~*ØË­içÈããü+äı{ölø‰ğ¯Q’ëÁw0ÙÚnÜ«Œœ~W³'C¹¤ùgø3ÈŠ­ƒvŠæ‡â½‹€»³Ç\×‰|~ı¢´…úÊÇuúŒ˜àæ'Ò¾p~=4_b: óÏ¼·Ç§÷ª~É¾*ø£¯C«|Ah¯ÑxÀÁ ıI¥ON“ç¯5eØ©âêU\”`ïæyŸÃ_x£ö¬ø‰&­­}ªÏE}²Ç¼ÇIÀëí_C|mı‘cÿ „j=GÃ-…ı¤*mWÄ½=«é_|<ÑşhğéÚDE¼C
+¼S<ñIøy¢Üj:ŒËåÄ2P8
+Š˜ê•*¯c¢["©à©Ó¦ı³»{³ãÏß´¾¡ğŞKŸxÁØXÇµno™N=`|WøÅâ_ÚÄcÃ†â2ápoíHÚ§ëî{W•üH·Ÿö¥ø›4:¼«j·ØÊ‡sëÅ}aáÃŸ²?Ããq}e'Ú#!hFyÆ{
+õjF•ª(şñôìy”åR²tÜ¿vºÂƒ>ø% Ã©kó[É<{Ú[€wnõéí^ëá_éŞ,Ó–ïN¹âà4gŠüúÖ¼kãßÚ‹Ä_eÑ¦x´ˆeÆË„aò©µõgÁßÂ’ğÄV¤Ê¬¤´ñšòñT\Õ%y¾‡§†¬›å§Au=ÒŠ‚Îò+ëtš&®20sS×z§ñ;á†—ñ/Ã÷Z}äyÒ®Õ×%ká)bñgì¥ã÷u[­GC–U‰AÀ8$t¯Òä>%ü6Ò~%hRØjpyà#yczX\R¢:Šñg'í}øi$RøYñ_Hø“¢Ãsew’íPÈ‡ØäWy_œzç†|aû%x¥¯tÖ1øe¥’P³NGCõí_`|øı£|TÑá1ÍäŞ* Â’~†ŒN‘{ZNğbÃâyß³©¤‘ë”R+ê)kÍ= ¢Š(’Ä“ÆÉ"†F ÷¯øíû.i-&¸ÓLzEù\,ğ¯Ì?C_@QZÒ«:2æƒ³2©J5cË4~uxsÆ=ı›5ãc¨Z_k:fñÜLFÕ_^¢¾»øsñÃÂ¿ô…{»o´¶µ9&»?|?Ò|¦5«ŸÒ ¯>#şÊ¾"øo¨É¬ü>1XF„ÉõìEz¼ôqŸ»>ıærVÂ|>ô{uG±ü]ı•ôÚ=îŒñi7Aw,.	>½sŸ>ø›áõÌ:¶¥u©ÚÃnì­9à§ØWğÛöÀÔ|#}ãE»špÂ ëÏÔƒ_Wøgâƒãı,Iose+±¤Áª¼Nœõ‹êU%‡­?iOIv?6><İêß¼g=åÌ2Áe§JÑÜ®åš_µQ¿Òt(¤bey`8ÊA¯ÔÏ~Ï^Ô<7ªÚé–Š·¹bÙkæmoöA›áå¥Ö¡gn‚îê6Œ²õíõ¯W áÈÖÛ#ËÄ`«)ó§¾ìùÃöUø]uâïŒúmİÃ½Å±•¼Ça	aœşµìüK©kÿ th÷rÃ™|© „ñŒ÷¯]ı”¾Şü8ğ«©jÄÍnÙâe^@,Çü+Ä>êvGöñ]Ş¸
+fä4m'Ê3ëZJ·¶«9­T„F±¥=§Ö´7Ä×ø3ğt^Å!¸¼DA·8còÒ|	øÍ6¯à«½o\Se
+@%V˜ğÃ"¾rı³<u¼E„tÉ<ñ"+ ‡píéV?h-VëÀ|áëFòµ-3/¯, ¯>XÊ” ×½'øòÄ¸Õœ“÷b¿ÕußÛ®ÒÇWk{>;ë@qö„<uú×´|'øë¡üN³/Üp0JyÒ¼öoı•|«|$¶¸ÕlV[ù“#+ô£ÀŸ³•ßÁ=fÿ [±’Óc+*0'ö5…ZxF¥i%øšÒ©ŠN3±õ7ˆ|{ xU7jºœ6C8ıá=kIøÓàÍjåmí5ûY§cÂ)9?¥|â=[Å´ŸÇ-_Ã–WAô«b$XÜ™$÷ö­¯Œß³¦»ğ?Ã2x¯AhíMœJÎÃ®â2zQBÀSN0œí'Ğ:nó„/Ôı†t¸‰dƒ£rïRWÏÿ ²WÅ»ˆ¾
+²ŠöS5ìPæF=Í{±­Zèv¦âêE1Ô³ +Ê«JT¦é½ÑêS«S[ê®£©Ûi6Í=ÜËJ2YºStİVßU„KnêèFr§5ò×íÙñ3Sğ„dÆ^q<ô$
+ª]jŠšêMjÊ7Qô=ÄµW„4MKìËªÚHms¸üµ×it_øn]KI¼†ıã…å1Ä{Í|ƒğ“ö:Ñ>"ø.ãTÕm}Fò1*É‘Ô×°üı'øTšµ»¼É¬¥‰"F(Ã×Ş½
+´p°MFO™~'*Ø™´åÊÍÿ ‚¿´í·Å-VîÉ­ÒÚXn 3×G¯µxwÇ:¿‚ş(ÚXG<ßg¹¼X° kçNãÄ¿	¾3fxbaeuwq$ÈH8Élö#Ö­üjğOÄ¯4Oxå.Q®PQNFÔ×­OJU+®Y-åÔÆU'>h½YêõÍcÁß´¿Ç{1ÓÑ¨?&HSX_tiü9}ğûÆ:s3%Ü‚æàÇéó!]oÅXâwì¹}®[!šö°‚O
+Gô­‡–ƒãgÁ;½&h$kİÃd~b‘†ÎxÏûÔF^Î1“û/•„£Ï)E}¥t}[ğoâ•‡Œ|k«Ísh@RIã¥ywíGà¿üağ^£s§]Á{g
+‘Œ¶É¯•~xã4:ZøkK½K}49"7Ftõ¯­ş|Ö<krş#šk“½È ZóªQ†£©ë};éÕ*š§(imYñÇÂ_â—¢[ø?Nğõõ©„m7‘à=}«ê¿€_³Ş³á¸üE¯xâb¯æ˜g=2s•éŞ+ñ÷ƒ>	¯ÉGŸqŠOä>µó?Œÿ i|\Ô_IğC\ZE!)™¢lg§^+¢U*âÓäŠŒ^ìÆ4éamÏ.f¶GĞ?iíÀ–rÁ§ÜA¨_WÈCóÚ¾U²ĞüûPxd»7şÒd%HÈÙŒğ{ö¯WøOû6«zº×¡öõÈ“rcï®këOønËÂúzYØGåB  >•ÈëQÁ®Z>ô»*•\Sæ­¤{ÂO€Ú'Ã}6û<77@{‚¿3Zõ001KEyœª>i;³Õ„#MrÅQPXQE5äXÆY‚Rq@®+âGÅ=áŞ=İíä1Ì¨Z8¤?|úWñÓöÑ>i³¡‘§¼¹E»n==kå?x;Ç_µ7Šæ¯'›áèåEÊU¶zr}ëÒ¡„æµªíÌóëâ¹_³¥¬Š!×¼]ûXøÕ¬ícºÓ4I"xîø?}­ğsàŞ—ğÏA·†("{£Læfõ5©ğÃá>‰ğ¿DŠÃI¶ò#P	u®â–#Î•*ZE†ÁûJòbUÿ ´m¼áœ¾aè´İFåa²¹Û"¬¢6+“ßùñãïÚ#Æ_ş(Å&¥q,ºJLÄ¤HÇåÏ–,Kj;£LF"8tœºŸ¢$<ƒ^!ûE~ÏÚwÅ/İ›x£µÕv¥Ê¯Î¼vı+gá/Çıâf•ÖÒ™×%%l0ü+ÕQÃ¨aÈ5šu0Õ/³FSÄBÛ¦~||ø×­üñ%×‡|MÃN„0Üİ•‡¨æºÿ _µf£â»“áßÙ¾ ePEÍ¡çŸ©¯Zı¦g7âÏ‡å•-•ï`FxØã†¯‘¿fãcğ'âœZ?‰àqx¤‘(Sãš÷©{D]u}tıO£¯BJƒ—ºúş‡_£şÅZ·Š|?âGU5IÏŠ)Î­ÇŠ¹ğãV­ğWÅÁ¾,óc³¶PíÙá‰Èş•÷†ª[jút6®¯Šv°<W‘|nı™ü9ñf).nl„šƒÛÎ:õÉw¶n%{¯ğ:¥‚öV©‡İ~'{¦üVğ¶§iñk6ÌAàš[ÏŠş°mnÚ0y'ü+ãÉ?d?ˆúLum 8E=‡oâ§ÚşÇ¾>Ôæ­\ÛÏ?0ûÔ}W¿µĞ¿¬â6özÏÇÚîÚÃM¸Ó|(©¬Ş8ù³|ÙÇ¹ƒû'üÔoõûÿ x$YµL°Ü¸x¯Eøeûx?Á÷1ßÜiÀß¡Îñ½ûWĞ¶1i¶‘ÛÀ»bA…51©St°ë}ØéĞ«Vj­w¶È™"*€bEä QE QE QE QE QE QE QE QE QE QE Ts[Çp»dEqèÃ5%Ÿı¦ïİö7zìr(#q€T”S»b²9‰Ş;ƒáÿ †æÔgeP¶îî@¯Ï»­[Äÿ µÇŒQí´h¥h${w!x8ä¥~„üGğ=—<7q§ŞD%Sì³Å|àëÍKöSø±“v²&öáçfE; -ONõîeüªp_¼èxØînx©¿s©öoÁZ?ÂıÚàk•M­3§Ì~¦º?‰_ì>$èSi—˜Dcv:q[ñ]—Œ4k}FÊTxæ€VÎ+n¼™T©í9äıãÔ:|œ±ZO‚şh4ÕŠÚŞØ¸2 Ÿzùçö³ø·£i–²ÛiÚ“X1n§¾€øÁ¥ë:Ÿ…oF¸û=À„àã½|·ğWöYÔ|IâA¯xà¦¦I ‡=k¿ìîëÖ–İ;œ8}(Rı{§ìÃñ¯UÔm¾Åâ8>ÆÒam·™}VkÉ¼Oğÿ Ã··ÕLPÛÇ§.äÀ+3á·í#¤øûÅóh–¾cMşvr§¯Â°­nİZQÓ©µ){©Õ–½m¢‘[r‚:šZà;Œ/x7Mñ~%¥ı´S+õ.€×Ã¿gü#ñ ñ„$»ºˆËæÉlB(±_ÔÖPê6²[Î›âme=Åvañ3 ôÕv9+á¡]k£î|Áğ+ö²´ÖâƒKñD‘iš˜ùLG¯¥}=c}£mÅ»‰"nVÅ|·ñÓöB·×šmWÂ‘Å§jƒ‘1Æ}}«È|ûAx¿à¸º'‹’óQ·yI"DÛ~kºXjx¥Ï‡ßª8ãˆ©†|˜»Ÿ¡TWà‹:'ôÈ®í.¡¤ÿ –- Ü?
+íA ÷ãÊ.ÒG«)+¦-QRPTsAÂ•E=˜dT”P–|Nø |B´dû<6ScX£Ãg×5ò‡Šÿ g¯|Ô^óÃ7ú¼q#26Üjı¦KÌ…eHÁİGR»ºìÎ*ØJuuÙ÷GÄşı°¼Cá™âÓ¼a¦¦–‹ò—Œàw¯£|-ñÇÁ>;¶‰bÔ`¹•¿€€hñßì÷àïE#_éI5É;cÒ¾rñìqâoÜIwàíB25;•F3øŠëÿ dÄqş7ûUï/Äû:ÖÖÊ[M°EùÚ«Á¯—ş2şÅö2Õ&Õ´íF}>êVŞßfÊ’
+ò8~$|QøI8]jâ÷U‚#ÊÁôÍz‚ÿ n}:ãË·Ô´{è%8¦”gñá†Äáß=BgˆÃ×\••½JbôğÏ‹a×ukû‹é£ãmÉ-‘ŸzØı²>ŞxËGÒo´¨^Ytˆ‹Gt'æÿ â«Úü)ñ¿Ã~($[ëkrßÁ$Àë·4}Nˆ_ÛL’²ƒšÁâ±ªªOto=IÓ†ÌüøğWí'ã¯‡ş·ğëh ^ÆHÚHİĞ
+ö÷Ş3ñÿ €|D¾ °–ÒKƒ˜läÚ½êãàïƒµ[ß¶>ŸÓ“àŠëôİ×I¶[F#ˆ`UÖÅÒ’|³z‘GR/ßÒ?7>øº/€?´>¹>¾«ki"–i{“¸ZõOÚÓö”ğß‹¾^xwA¾†şêö*‹×;úõîÿ f?üMv¹ŸOïY·Mpıˆ¼9¥k0ŞßØÃ?–xÁ+¯ë8Z’z—æ]=_«biÆTanWúŒıˆ<yá¿	ÁuFn!èzW¯|pøk/Ä¿ÜipŞÏdÒù1?*î´MÓÃút6VQˆ­âU…_¯&¦"S¬ë-ÏVÂ’¤ö8O„ş“ÀšVr]ËvR0›¥bMx§íÉğ¾ûÆ¾ó4èZ{ˆæl_@A¯©ª½õ„:»C:o†¥J¼©ÖUz…J©IÒè|	ğKö¦ øJ÷JÕR;{»EGõ8®·à'Å_üUø§©Ë=›¦$9Eo”ğßıj÷wöTğ³¨›¹4X‹»rqÉü«¶ğÃÿ ü:·XôÈ"²Uå€â½
+¸¬;Œœ!ïHá§†®œTåî£äÚà¶¹ÿ ïÃºî¦µÕ´0æB ü½*÷ß|$_‰¿´û+Ø>Ïp±œ€9½WQ×4>mÎ¡h½2Šàü[ûDxgÁğœOŞßá†@Çô¬=½jªŠÖ&¾Â•'7'¤Œ‚ß³üøwuá«×k›y¦28g×ük·ğ§ÃİáŒwÒ§—7.6àcğ¯œ<mûtÇp^DÔZNâ‰Ø~‚¸u/‹¿ç+c©\iÖ²xÊà©®—†¯Rò­.T÷¹‡Ö(BÑ¥f¨ücñóáç`Áwgêÿ  @|íãÚwÇ_n›ámíV²|'Zì<û\Í,w>2–VCË}àßƒ¾ğ<1®—§-»¨äŒu¨sÂáş~_\˜šÿ º¿äo‡Ÿ²Gˆ<y¥âNúÍ˜‡h$v*1Î1_\øá…à{‚+y$P?zc«·éK\U±uké'§c²–½Æ¢,j@P;
+uWÖQE TSÜÅj…æ‘"AÕœàW|]ı¦|=ğÎÎQ½u	ù@–Ï¹³ÛZÓ¥:²å‚¹œêFšæ“±êºçˆôÿ Z=Î¡p¶ğ Ë1í_$|lı¬îµ‰t?Fš¬î|²c<¨<f¼ºçÅ_ÿ i}pÁ¤Ïs¦i.å;˜˜?WÓ_ÿ emÀQEw©ZEqªãçHä×¬¨ÑÁûÕåØòİjØ·ËEZ=Ïø+û-ë>5Õbñ'ŒçºI·-'bÊTœô¯´¼7á}?Âú|V¶VÑB¨»sšÕ5Š5EU íN¯>¾&x‡ïmØî¡‡…hïÜ*+©+wt˜Yş"ñŸ†ô÷º¼™"{»_?Ÿø“Æ0[i×{-m²sEgNŒª]­‘¥J±§dÏ/ı¡~;ü@ğ.á°Ñm<0&x<šó¿‰:¿ÄMO·×¼9oi€˜ ${×Şş#ğ>ã==šå"–VÉXu¯³øMoiãk{Û3q¹
+Bğ{q4T-Éf&¶«ù®™Æ|ıšntÿ >¿g¨İ-„Ä„ØWÙöp}ÒÉ$¢Éö¤Ûèz|Vv¨#†1…QÚ¯W•_*ò¼N…Ğ¢#(u*Àzƒ_9şÓ?³}¯Ä=&âÿ NÍ¶¦9 Ãqî+èÚàş-üWÒ¾xnãP¾‘$ey*ÿ 7OJš©N¢t÷xS6ªl|û8~Ğ‡€üE/ƒüTM±YEµ«NÙ2cükî‹k˜îâDÛô5ù»ğëÀWÿ ´ÅÁâXíä¶³Óï<åóĞÃã?ZıÓ¬Å…ªB:-wæ1„fšøèãÀJrƒOe±jŠ(¯ õŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ­xßíğ6Ëâ¯…¯"Æ SlmáºzkÙ(­)Ô•))Çtg8F¤\e±ùóğ+ã.«ğ/Æ’ø?ÅMö]:[<¹˜9Í}õ¥jjöQ\Û¶øİCõ¯ı¥ÿ g?ˆÚIÔ4ØÒÓS¶ÌŞj™˜r+Å¿gú¿Ã¯Gàßƒ4‡mİ×ÊAÀı¯Z­8ã!í©|Ktyt§,$ıO…ìÏ»ÙC‚±ŸªNºM„’Á)PN€*m3S·Õ¬â¹¶•fŠA¹YA<Ğ%Äl’(e#ñ¶z¾ûŸŸ~/ø»âß‹£ğ–
+½œ’›yÚ&*Ê?^åğCöuÒ~
+øe5Kë‹…Ô#‹ù¤‹êMz¬ß<9áÛ‰õ›m*!r­æ’£’kÍüKâSâ-ö«¥ÃÖEnòo#‚6?JökN’åŠÜòUg7R«æ—CsáŸí¢øãZ›J‚í^h¦0… v8¯l¯Ì_ƒz„~ñİà…Ä—Kvÿ *õ'u}×ğ×ÅÚ•Ä²ê$È2Œ
+Ï…T¥xli„Äº±´÷=>Š‚Ööä/o*Ê à•9©ëÊ=1
+† èkƒøğwBø§Éoyo,Ë·ÌŠ óâ»Ú*ã9AóEÙ“(©«I øÇà>k2j~	çQ¶B ¾İ óÇ=«Ğ¾~Ù°¬ñi^4š->ùO– 9ÇÕõ­İ”7Ğ˜§A$g‚¦¼KâŸìµáÿ G$ºu¤}ñ,àr­z±ÅS®¹q+^ıO.XZ”6éØõ¿ø»Lñ]¢\é³ùĞ¸È5³_z¯‚ş#| ÕZxu;İ^ÅbW ^·ğÏöÑ·ÔdŠÃ]ÓI—î™.Şœg­gS+sÑ|ÈÒ1_–ªågÖ4W=áÿ h~$·K-JŞrã;c|×@FkÌiÅÙŠiê…¢Š))C÷¥¢€(^h:uòšÆÚL÷xTÿ JòşË~ñ“Èòî´fçı6ÿ "+Ùè­aVtİâìg:p¨­%sâ¿~ÂiÓ5Ö‰©ê’J>êyîş…\kü'ø¿à©·iZ}ÅÔQ³9ãò5úMt)V¨®øæV“÷½N€¥{ÇOCà«o_üâ9¼=la_âv$ÿ è¹iûeø¾ÃşC6vÖÄ}ìcüv¾Å»ğ®—|Ñ$Ï­`Ş|ğ~ OÚ4Ky3×"«ëXy|t—ÈŸ«WÁQüÏœôÿ Û¯K/¶îêÈë€+ ³ı¸<!$y›S[Ğÿ õ;¿ÙÏÀòørÑ[×…yû,x6y7G£Û ôÅÓ/²Ğrbãö“9ømßĞU?%ÿ í»à£ÿ 1Tü—ük¦ÿ †Qğ‡ı­*_øe/Ğ*×ò¢ø.Ì-Œî*ÿ öãğœñï©FßP¿ã\ıçíÕg#±¸†Vìì6?²ç‚­Éót[Y>¢·-?g Z€G‡-wø£Ú`ãö[g‹—ÚHùëöÂñö¤Jèºu­É?w8çÿ 5‹{ñ#ã×ÎÁáø6ïD¯³,¾øON ÛèĞDGL
+Ş´ğşŸc"Ù#Ç¥[£‚’ù‡ÕkKã¨şGÁÖ¿>(øÊQı»mugŸxÃ;Œ~‚»ÿ 	~ÁšA‘nuMSS2J<ÎÃ?‹WØ@` :RÔK0¬Õ£§¡qÀRNò×Ôòï~Ï^ğR ‚º+Şxƒ<×¢ÛiVj6EîD«ü…\¢¸%Rsw“¹Ûq‚´P)h¢³4
+(¢€
+*›ÈlĞ¼ò¬J;±¯;ñßÇŸø.ÒG:µÄëÿ ,Còjá	MÚ*äJq‚¼™é,ÁT“ĞW|Føëáo†Ö²¾«~-İ;:şuò¯ÿ j¯üCºm3Ãz-í°'gÚa\¯Z>~Ê,ñõÜz§ŠµÉ.íÜå­n@úúW©i®|D­åÔóeŒ•GË‡üúŞ:ı¨|mñjşM#ÀÖ°ßÙÈÆ6‘NÖğº„_±}Ö¹¨Ç­øÖ[Øo_ğ4Œèç¡#ùWÔø)áÛD,t¸!¸P7Hƒ’}k¿Š˜ÕòaãÊ»õ0noŸîût0ü3àÍ/Â¶QÛYZÂ(aâ·h¢¼–ÜÙé¤’²
+ÎÖõÛMÍî.äòãQ’jM_P:]‹Ü2mş_şÑş9ñ~»©¬ºlW‘XY9yãEá×Óõ®¬6×•¯dsb+ª½®Ïzø¡ccñëÁ³ØéW“1bH01S‘ô5ğÍÍÏŒ>øÎ;b×ÈÓ¦›jÍ#Å}yÕö7ìŸñc@ñ†a‰Ö>ÿ v.Ø®+Ñ¾-üÒ>)Ú¦øb3mÂJ{{×§J¿Õ&èÔºyÕh}j
+µ7ï'àˆZÇŠÍ´~ÿ Lƒp;™LóëÚ¾²Ó-°µyáAp#]ÇhÈ8®àÿ ÁÛ/†·²	·1Œ—¿é `W™‰©	ÊĞZœ¡Íê-Wñ_âî‘ğ³Ã÷…äñ<ñ‹rØfâ¹£6£©Ñ)(.i=|Yø¯¤ü,ğü÷š…À†shA×Ã6«âÚïÇÂyÑÇ†\àË‘È>ƒ–ÏMñWíSñç’K›-Şpê’’Dô}×ğÓá~‘ğãD†ÏO´ PwÅ{o“-j?Àò=ìt»A~$ß>éş ğı­¤(­a¶ Çêk¯¢Šñ%''ÌÏ^1QVAET”QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE #(`A±¯œ?i¯Ù‰VSêºLkŠ›cÙòßA_HRµµ*²£58neV”kG’kCàï‚Ÿ´~¯ğ·^ñ¬†ãqmmŒş¤ş5÷‹­Úë¶QİZÈ7 ‚x·í	û6é¿ôÓ{b±éú²™H—ævÿ &¾pøYñÄÿ  |Nñ-½ÄÚtgş?îˆÛ×µêÎ•<d}¥%Õd*Ï/gWXôgè$ğ­ÄMŒ«ço|'mig%¬`O4qê¤Z—ÁŞ7Òük¥Ãw§]Åq¹0ŒıÚè`ô¯Şƒ³=_vjèøëàÏì úw/µın"²·’<0[5Ó~Ô?ôÿ …ú¾Ÿ¦Ì«y#ù@.:“Ò¾€ñ”Òx~él·G1lëšüóñÁmgÄŸµ	üM{<6ÃBn9\ç·íaä±U=¥w¢èyâğÔı«êz¯ìıñÃÄZF˜ïâe’Rù\“´’Gé_cèz´ZÖ•m{ıÜË¹s^ğsàş”<<#ûLwÈˆ¬Ï_´·Áù4M7JT¾•ŸË0ÆpAçÕ…xG[–’ÔŞŒŞ—5W¡ôÅä¿	¾8ÛøæÒ(õÓMÔXôg?6={×¬+PÊrC^lá*o–G¡	Ækš#¨¢ŠÌ²µæoÅ4)"¸ îPkÂ~)~È^ñòKrÑËá_+å¥{ıµ:Ó¤ïc*”¡UrÍ\øÿ à·Äï‚÷FçÂéºÊ3‘æ³”WAá?ÛKUğİÚZxÛ÷2¯å©Å}³ugìe'eCÆ¸/|ğ¯Ší]H´fÿ –»9¯Ec)ÕÒ¼/æ·<çƒ'z·“ØËğ'íá/Æ‚Æäï=w9¯P·½‚åG*0>Œ+ã¯~Ä×ö’=ö…âY¬JüÂ~?•ç1İ|RøE{òÚêzì1÷b0•?ªQ­­ü˜,UZZV‡Í¢ æ–¾2ğŸí³¬Ûì·×¼2únß”¼Ä~z½·Â?´×ƒ¼A›fÒÒFu˜×%Lj{Äë†*M™ìVã½W ÙêpÎM¦·"•&PÈÁ”÷ÆÓ[£©4öERQE QE QE QE QE QE QL–d»QÜÖ©ñÃº(&÷U‚Ü»É¦¢å²inÎŠ°^¤­xojßxm\iú…®¢ëÑU5àş*ı¯¼iâ©šÏFğ”òÇ'Ê³Á=şõvÓÁV©­¬¼ÎIâèÃ­ß‘ö¾±âKØÏs:* Iù…x_Ä?Û'ÁşŠXb¹İ¯hÈ¯tÏ„?ş.^Ô5=OB‰È%XŒ}:÷o‡ß±®áæŠ}bõ5§êDêNA]N†‡ñgwÙŞß[øQ²îÏÕ¾8üOøÁpm¼0¨öNp‚ÓøV÷‚?bıOÅZ„z‡Âf9aœ`×ØZ€4Æ«c¥ÛÛïâº 0 D±Ü«–„yWâTpJOš´¹Ÿàp^ ø1áÿ ‡¶ËŸnŒfE×x‘¤c¡G §Q^l§)»ÉÜôcÁZ*ÁEGVÖm4KG¸»`A9j”¯±[I©ÅfxT:F“qxË
+'Ø
+ùãÆ?µ­×ˆ“@ÒÊOs1*¾Yæ½“ÃòÜë>–+èYdxX?Òº%BTÒ”úœñ­ÆcÌ<ûZxGÅZ”º%ÔïöÃ# Î àâ½U<#¡kº=ÚÆ±ËôeXğN|ñö~¸Ö|föú=ûé×²³2ù7'é^©û3øcÇz¹sa­\_ËmlÁRIÏ8¯J®”aí)NŞGŸGVSä©ù™?²ö½ábûÃ0ÒñœG9¯´¼9k=iÏ¬`?Ö¯%¼{–BƒÌÇŞïR×[*é)t;èááBüB“¥Á±8 dšğßß´~•ğëK)¢¾ÔÊü–ê~f>••:R«.X#J•#J<ÒgEñŸãğ£Dyï'Û;‚± üİ«ãM+Ã0ı¬üo¥©«?†ƒ4NTqœĞ¹ğãá_‰ÿ i?6¹â	nôí0²Ì–órœsõ÷ƒ|¦x+JŠÏOµŠUPLc u¯YÊ<°Ö}ûZŒñ²¼ô‡nå†ÿ 4ß‡š­…Œ!I³%Fk°¢Šñ¥''Ì÷=xÅEYQRPQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE W•|jø¡üYÒföÔMpÜ†8ëÚ½VŠ¸NTåÍfDá‘å’º?8íoü}û*ø¤Gs37‡¥—>\ÇÜé_gü#øç¡üRÒ ¹´˜E$ƒ;&p§¡Åu3ğ•ãm&{+ÛX\Ê»DŒ€•úWÃÿ gÏüñ$ºÿ „$¼¿„0fW!AäãèkØS¥VŸ»>ıÏ'–®	Ş>ô?#ôÀrq\·Œ~é^2…ú3iÈ¯ø)û[Úki•ây"Ó5"!ÆN85ôÖŸ¨AªZ%Í³‰!~U‡zójR©‡•¥¡èÓ«OÇSË|]-¯ÁOİİiĞH«İ¶!“ßĞWçGŠï5ïøîç_Õ·µªOç@#ó¯Ö]WI¶Ö-Şêš&ê®2+Âş2~ÏÖšıŠ:ÙQÔ¶%ÆkĞÁb¡I¾u«êpã0Óª—+Ñt>zøáŸx÷â¥·‰á˜F#Úàç#ñ¯¾íÙtûÄò*_˜±À¯ø1§Z|$ø}åë–R#œ3ŒñïÚö‹ÕN‰¨A¦ÄY£88õ¢´gŒ­Ë¢Ğ)J8:W›Õê}g«Û_¾Ø%I=Ñ«µò¯ìGªê!ğm£{<³4‰É‘‰í^éã¿ŠZG€n#MNé-Õ†rÕÁVƒ§UÒZ´vÒ®§ITz&vÔW5á?ˆ7ŒmRm6ñ.üµÒ×3N.ÌèMI]QHaP^YE}UÜ¦§¢€<ÇÅŸ³·‚üfXêZwœOÓü+Äü[û	xy§yt·|åKøW×TW]<UjZ˜Z5>(ŸŞ~Îß¼æ]R¶‚Õ:.Fª£â—Æ¯£~ÓGEŸë_~ÉJ»]CB*„şÒîI2éöògûÑƒ]kÍüH'ò9^—øskæ|e£~Û·ZXµÛMFiR°>?•z‹ûtxJê1çÙß#ï!û-{v¯ğ³Ãzº‘&“f	ïäŠóŸşÊ>×leµÏüóLbiƒ©ñA¯˜½.I&ZÑ¿jß	kXòüÈóıöÇô®×Køµ j ¼…3ıùTW„ßşÂÚ[©0k·QDb+•Ôÿ a›•'ìŞ)Ô×ıÙXQì°røgaûL\~(\úşéS·Pµ?öÙÆ¬®·§?İ¿¶?I—ükáÉd¿èù[m{Uœ/LÌÜÕ>|BÓ½¼úŒ¬½šÜÒú¥&ıÚˆZª¾*gŞÚÖ?óùoÿ WühşÖ±ÿ ŸËûú¿ã_ÿ Â½ø¦<‹ÿ ûøhÿ …}ñSşx_ÿ ßÃOê0ÿ Ÿˆ_\ŸüûgßÚÖ?óùoÿ Wüi­­ié÷¯í—ë2ÿ |ÿ 
+ûâ™ãÈ¿ÿ ¿†¦ƒà—Ä=[æ}FõV£êTÖõ,dßü»gÜW^2Ò-³êÇ“/ø×®|}ğÖ…»ÍdÇ÷$¾^¶ı<C­8{¿j°²&jê4ØQµø—P÷äcG°ÂÇâ©{|LşvùŞ³ûkø;MWQou#î¯7×ÿ nˆ5&h4k-F9OŒ/ı½@ı4Ty/^ë¤æ½CCø5áF—i)ÄĞŒÑÏƒ§ğÅ°äÅÔŞIKñ[ã/œÅ¤ß¼IĞKê*İŸìÓñcÆÎ²ø‹P¶¹¶“’¸ÁÇâÕ÷·†t«Ly:}¼Xşì`VŠF±¨UP v</ğ ,7ñfÙòÇ‚ÿ aZH’ëZjÍ ä•#¯å^éá_„>ğj"é–H^?Â»Z+Š¦&­_Ge<=*_DU0-W1ĞQE WŸ|JøÅ¢ü9Š!}vÍ/­Ü×„x‹öÀÖt‹Åº‹N‰ôv`‚çŒdšê¥…«U^(æ©ˆ§IÚLöÏ‹¿t¿…Vaï¢™‹®C 8¥sö:¬´Ã»+í:Uh§l”vÇ§üHğd?~›’ \İZMƒO¥|¯û4üE½ø%ñ:ãÀºÔ¤aQån¬r? ®êT#*NTş8œu«JTgğH¿ûBü»øM«ÛxßÃ‘s`d…FIldôúWÑ³gÇH>)x:ÖÖåfmSÊ&gp@<{Šõx~Ãâ7„¥³—l]Fìg‚+šø]ğCMøgpóYÉ»zíÛŒYÏÔ9jüKbá‡•*ÜÔ¾¸‘|-h¾ Zëèª G¿Qşé¨»G½:Šó¥7;\ïŒ/n¡P]ŞCeK4‹(É,ÀV?‹¼o¤x'M’÷Uº[hP˜ú×Å?i_üWÕ[ÃŞ¶ûe¬Œa’x
+Zè¡†w¦İÌ+â!A]ïØôŸÚöµ¶ğëÉáÿ ™ŸVİå´°åÔçÓñ¯;ø1û3ëuèüQã—˜“Ì‹Œ¤û“Ú½ö}ı’¡ĞŒ:ÿ ˆ¦–óRuÃÁw—Áõçë_TÙXÁ§ÀÁÄŠ wÔÄÓÃGÙa÷êÎ8P"J¥}º"¯‡ô?éqiöùVÑ}Õ­*(¯¶İÙëlQE 
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+¯{c¡C:o{±E |±ñÛöF´×Ìš·…b‹NÔnYN3»Ö¼_Á¼eğZ]ÅkyªZÆÂ%xâm£¶sÍ~‡0@#Ğ×ñá.‡ñOk{Ëh£bó#‰w~uêÑÆ'g]sGñ<Ú¸O{ÚQ|²ü>übĞş é‘ÜÛİC„å<ƒv~•Ş+PÊCĞŠøÇŸ³g‹~jÍ«ønµãË„WÛ“ÏNEvŸ?l‡Ó'GñÌé×HDaWîüqN¦	M{L;æ_‰4ñ/’º³ü©|gàû_é¦Öâ0êNH5óÇíğ5'ğ³A£[yoäá¶ä×Ññ—âû$ºÓgóân†¶e‚9Æ$$Œ ×:Ó¡%ävT¥
+Ñ~gÏŸ²O†eğÂ;5åO31q·¢ğ¯˜j?‹1øÇâök3iqæ9Âò¼zšıñ/†âÕ´‰¬â_%]qÛÔcµ|{âŸØìé~×®í–{‹Ù¤i#2HÉ'ƒÚ½,%jn´«Tz¿Ôó±Tj*1¥Mh¿C‚ğ7Ä}JÇÅ6š_†cšt™ŒjJ•Ï=+î/üK´øwáHµmK”i89+“_:~È^ŸÃZÍÔZ½¢†,“"î àúŠåÿ mˆ¯â'Ãı2MÍ{v¡Ãp ãïVµ©ÇˆTâ´[³:S–ê7«Ù\ü=ø¡añ
+È\Ù¡HÊîÉ<W^—pÊÛRTfô¼á—† øOğ-o^W‘Ø–`ç8#ë^[û;ühñoÄO–åÒ°2îô?JóŸTß»¹by9#SyhÑ^káŠ'YÖ/,¤*ÚMŒ8®¯ş}#ûM¬>Ñş’½V¸İ9EÙ£®5#%tÍú)¨âD¼ƒÈ§VfEPEPEPEPEPEPEPEPEPE„àPÔ_[Û¸I'6=0¾løáûOß|&ñ*ÚÌ°ÇbÓ$BFÆylÕµ¨x¦Ïâ¡¥jeÛÈ­
+³„l=v,4ÒR–ÌäúÌœcº:Ï‹Ÿ´ÿ …¶qKsm$âfØ¬yvñ£Sñ¶±îåÙt6ùÉ&»_	 ñÏÃg23ÚBò®;3_şÍúüşñÇØuI7YÜ*È =zxz4ªQ”¢½äpb+Ô…hÅü,û;ãïÂ8>#|>şÒdS{ineV=wgÿ ¯_ iÇ_ñ.•ÿ “ÎştR™60ç ú~ú;ğßÇ7>;ƒVÒæD6ñ®ÄÀê8®[@ı•´»‰âwYÊãËÇÉ×Ó8£‰ú´e
+5Db0Ï(ÎŸ]ÉşÍÿ u_"_i÷ŸèÀ@²<Lı+ÔuÏÙËBñ7çñå”r\JA,qœ‚Oõ¯SÓ|3§ij¾E¤Ãø–%µkÍ©ˆ¼Üé.[•:‚G{tİ>-2Êx—jF¡@úUª+›ñ—´X5Ö«qäF â¹rv[M¨«³¡–dÈêˆ:³
+ñŸŒ¿´¦…ğÒÁÕ]o®HT·}ÌĞWƒüSı­5¯]Ë¡|=Xu?3*	 ÃÀÓ>~Ç×Ş-ÕÄ4’ò–a0‡ÌfLú`?Jõiá!I{LK·—SË*U_&_Ï¡Ç[7jmwO=†‰)ÿ QuQ×Ş¾µø=û:xá’<vQA€2Ê¸ù›Ö½Ã>Ó¼+`–¶Vñ" á–0¦¶ëøÇQrS\±ìmG
+©¾yë ¢Š+Î;ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ®m¢»„Å2CÔñ¯Š¿³7‡|slÒYXÁg‚Dàs»Ö½ªŠÖYÒ|Ğv38TVš¹ùß®øâ?ÀM§µÔ¯u{|ˆ ×±ü)ı± ÕL:~½§¶“2á—GnO¯Zú÷N·¿‰£š$p¼ ×„|Rı‘|-ã”–éb‘/FY<¿”gğ¯OëT±—{£Íxj´5	iÙÍ¢xËFñJö:Œ!ºymš×šîb)"‡Fê~}ê~+|¸ó´KŒáLŒÄàuı+¿ø{ûnZØO‡‹¥xîÁÚv¯VsÀÉ®j/™~%Ãùk.WøXÿ Â1cl“µ¤	ò¡Rã­|÷ªşÊSj?¬¼]u~³‹pG–G8$OjößüRĞ¼un“i·*U†FæºÕtq•`ßCšäZ´KFuÊ:É7ª>~ı§mõ+‡ÑXi‘ÊÈĞ”qÏæ³´ğÁ÷‘ãQ«ÏÉüx9¯°um"ßY´’ŞåÆë´äf¸[?€ş²»óâG9ÛÚº)âb¨ºR]nsÔÃÉÕU#ÚÆoÃÅ§ÚjzµÄ{æå‡=«ã?Ş3×ü?ñ’]VÖş[]5åE }ß¿ÿ ×¯½|kg¨ZxjKM!W"-£5òÆšïüeT[…’Lt¡®¬HûG9ìô9±”åìÔaºÔé>/~ÔgÀŞÒMšµäòY£3DrsŠõÙ³Ç÷ÿ <c«]Å,BtÎ$úWÅ?|1â_xod$ğªH$d
+ûëàN€¾øk¥X*ò—Ç°§Š§J•ò­[Ü0Õ*Ô®ù‰åÄŞDEÈÎ+™±ø— İêrX6£n—Hv˜ËüÙô­İjæ;M>I%8AÔ×æWÄÍGUğÆÄÕÒG[«å$î8Û\X\2Äó+Ù£¯ˆú½®Ó›NÖÑwM:D½rÆŸì	¾9U×®A¯€?hïÚ?\x!ÿ „r`m¼´±ï_Kü6Ôu˜>lßö—²©Ï|Ó©ƒ•:qœâ§‹IÊ[Ô.¢n’)üj@AWÂşı£|S«xêm!¥ŒÄŠHïÏøWÒß¼WâoK¿“SÛ¾3û¢=*+a'E^EÒÄÂ·ÂzògˆkÁàÏ‰W:¯7—
+ºÆ˜ÉÅ{¯ÄéõOé–Ö’+ÛİD¯ÁÏPõ©–¤mhÊ&œÛIìzã¾(ê~†y-È%;
+ó~Òºÿ .¿Ñ^ÛOóN8Z“:Ø%‰§r½Ï¬è¯øÉñSUğ„,õ+vU‘¡2HO®M'À?‹wÿ | ºåÃ«’¬r=†j=„ıŸ´é±^ŞşÏ©ìs^Ánq$ª‡ÜÔ‘Ê“ t`Êz_]şÒ7ç‰5=2Y¶Oí@ğ8¯¦şê÷zŸ†íMÓ«Évœö««†ŞDRÄF¬­»¬}KÅzf“:Euw.íµC¶	5±_şÙ+Ö,5ë%ÛıäI.	àíKCë9/aâkı^Ÿ=®}á5ÀÆXşpFF;×Æş4ı¦õ/øN.<>–óÙÈgòcsüG«Õ?eßß<'Ï6ëÕ",aé_?~Ø^ÿ „3âgƒõ»xñ»óf*;|Õİ… ¡^Tj­N<Mg**­'¡Óxö–Õ|	ñPxw]ŠyaÚŸ7É¯²ôE5}2Úò?¹:|ñE?¼I¡¢ÄZrPîÛ÷?ôù4¯i6sKº£}k<l £%iu/)¹J-İt8ÏŒ¿ôo‰ºÉ=¤FéUea“»¨¯şø3Æ_~4Xh×¯uy¦M;Å~D\ğ?#_¢k6ãÃöw7ñŞ4)çGÑ‚ŒÖT1r¥Mê™µ\,jMTZ4My§¥Ö—5¦Ù#)ù×†i?²ÖcâåÖO”@bJc®NkßºR×,*Îšj/s¢t¡Q§%±¡xOMğú±Ú¤.Ãæeï[4ŒÁz>¦¹ïxóIğ•£\_\*¢õÃÔZS}ÙwP]‘ÑVN³â­+@‰ŞşúP ŸŞ6+åÿ ‰_¶Ö“o#Xxjg{ó•\®Fêò»oü\øıx³jˆ£I”†ÊŞ½x[š³å^gŸ<loËIs3Ø~,~Ø–úRÍ¦è:{j·²ZØ?y†¾|Aøù«ı³RÔîôİ=È³\1ÜWĞŸ
+dx'É¼š)øa›Ìù†îıkŞìôø,!Xá‰GMªhñ4°ë—µîÌÖ­wÍ]éÙ_ğ·özğçÃë$'O‚[ñƒçÎ{×«GÂmQĞ
+}åÎ¤ª>i»”!jÑV
+(¢³4
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€*ßé–ºœF;¨xÏğ¸â¼£â'ìÕáŸA ·²¶ÓçaÄÈœƒ^ÃEi
+’¦ïc9ÓEi+Ÿø¿ö[ñÃ™ÚóAñõÒ)È·„ñÛ¥Eá?ÚkâÃyE·á[ÉbCÌó‘Èğ*ûî¹ü9Ñ<kGªÛyêÃq^”qÊk–¼ó<é`œ5	Xò¿şÖñ2¢ê7–Úlç¬nÜƒ^¿¤x×D×‘ZÃP†ä…|çãÏØkÂw®×:š^»{c¯å^Wğgã'ÂÙº¥QôEŸÑª½†¶´§gÙ‡¶ÄRÒ¤.»£ï’©2r)¨NlAJ~Uğ‹ûVøÓÁ7»µŒá¼¨_Ÿç^ÇáÛ{Â:ú$r[]Á)ëç)_æµÏ<zz¥uämmèİŸ™ëzçÂ]]Ôá¿¸³îbû’2ä­uÚe‚i–qÛ§İN˜®oÃ_´/B$·¼†0{<ªtÑêV“«º…ÿ İë\“çøeĞë&ñ9ÿ ‰v—7Ş¼†Ğ1‡Ê¯C_3|GıŸ¯<i£™#{y­Ü3¾9?Zû]\eX7ĞÒ‘‘ŠÖ"T~*´#[â?7¾0|&Ö4«ÔÑ­´ùo#ÂŸ<¥}‡ —Fı¾Ïåq›·Ëïİ+Ò¯|3a7›4[ŸÖ¤¾Ğ,õ9ì¦u»®Â¾Õ½\_µŒ–ÌÆ–Rriî~g|$ğ•Ö­ãfÕo'}8c$7±'÷§üOg¨x^á-Ñ[(F‘ˆúšŸş/„ã_İØàşá[zWÃ}@Òî¬ì-ü´¸ûãkLV*8‹3<6T.•¾)|Ó¾*êŒö“$z…²5Æô3‡ò®OöDÖ¼@<fºn¹áá¸x£yÏ;U°1ø_dx_á‡u[›Èâ
+Ó¡G#¸ ëRØü)ĞôÍz=RÚÛmÂ’Û¸êM_×W³•'ªèOÕ:ª´}JŸô»ğ.µ#ÛÆÒW ‘Îq_"~Åw]x‰­'X—á¿Ş5÷‰ôñ›-œ£tR©G ×ğïàğóUºm †@ÅóÇRséXQ¯P9nÍªÑ”ëBkd`~ÕÚl3|;¾à/—lv¯ã^û	^)øMok'†Ê¥}1âßé¾4°k=N:]¬¾¢±üğ‡ÃŸàò4[O³E‚6ñş£^é=ïqÊ„!U[XùãÂ‹O\ê·š}ÒéĞ»mH†CëĞ×¦~Ç¶>"ÑáKXÜMqM1á+Ü®>ørêñ®d´Ì¬Û‰ã¯å].•¢ZèĞ¬V©±AZTÆsÒö[™ÓÂrÕöƒõY$ŠÆF‰K¸è|õ¦ü.›Æ$ñÖ,O‘:L2#µ}#EpÓªé§ËÔì©ITµÏ•~şËWüu«iªÈ,Õ‹UáNN}+Ú¼iğ–ÃÇog& Snrƒ>¿ã^Li£O½"¯ÔZOR¤¹ÛÔˆaéÓ"Z×†~hşRŞÊeş%ZéÕB€ Àª¬šµŒ?~òİ?Ş•Gõ®WÄßô!k‹¸dÀÎ#•MciÔ}Ù­áMv;Z+æï~Û¾ĞQÑmo'p*[ù-y·û^ø£Åó4~[ÛPÜ)’ÿ ]ÀW­Yyœ“ÆÑ‰İùnj'ÒôT-{yº¥Íywÿ iß	xf'û.«ky2ÿ Ë0Ç&¾dµøñ¿â³ï¿Õa{)9ØêAÇâÕè^ı…tfš9üSf—“—hÈü}k«áè«ÕßdcõŠõt¥.ìä¼gû]xÃÆs5ák‰#'`9¿z±¼1û?x÷âİòŞkZŞ£¤Ã'&ŞCÀı}—àÿ ƒ>ğ4jšU™„/Lãü+¸<li«P…¼Á`åQŞ¼ïäxÃŸÙkÃşú5YÇ>d«“šöM;G²ÒbÙÛGnƒ¢ À«´W›R¬ê»ÍÜô!JÕ¢‚Š(¬BŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ¢Ö•Û,k"ú0ÍKE s:ÇÃ¯ë1²Í¥ZÃï†kÈ<gûxÅïÉÓ‰ä}vãò¯¡h­á^¥=c#Ñ§SâGÃ ıŒµS&‘¯êrã«3XKøÁğı¶Øiwz”qÿ ²‘ø×è56HÖT*Ã ğk¹f6šR8X6…tÏÚ§âo†±£á…GRøÿ 
+í´?Û]N?¶¢‚Ç×¥}ªü4ğö´I»±Ys×5Èjÿ ³Ãı]O¡Æäúãü*½¾;zØbağÎş§?£~×ŞÔùšÔOÒºë?Ú#Àw¡|½r&'°¯4×b¯Í¸éšd6Äôé\F¡ûjjùÓ®à·§#ühöx9í&ƒÚbã¼S>´ø¯á‹ìy:’>zb¶m¼U¦]ãÊ¹VÏJøÖ_Ùâ6siâc¦1ş5B€_,6Ş+DÛÓÿ ²¤ğ´ÃUÖk/Š›>ç[ø£ŠÚ#şğ¯‚[áŸÇ«½¼]½}ÿ öTãv1ÿ 	¹}Óş4¾£•ş¹%½6}íö˜ÿ ¼(ûDŞğGöÆßú¥ÿ ¾OøÒÿ a|nq´xŠPOr‡ühúŠÿ Ÿˆ>ºÿ çÛ>ò}F´€c­g\øÃJ´ÍºUÅ|BŸ><Şßğ— Î
+ÿ öUn/Ùëã¡´x©=r?úô}N’øª¡}n£Ú“>½»øµá{LÚš&=kãö…ğ%®|Ín%Å|Õì…ñPCö¿C'±ÇøÕÛ/Ø‹Y.õôı?Æ«ØaVõÛâ^ÔÏfÕ?k Ø†+®@q\n­ûjøq:ö—¸ªÚOìM¡!Ú6ÜüŠí´ŸÙáÖœ"ıÏáKıŠØ¶O²<{Rıµ¼M#‘¥hÑ]Çk™Ô>>|]ñ[âÏÂ­‡î‡ÿ ­_Ziÿ |¥ãìÚBG?Âº7Â:^‘²ÛñÓ}g‚ŸŞW¯?§Ü|"|ñ[Ç’¨Û_iúùrŠéôØ£QÖÊ¾«âI7u+û‚Š—˜Uµ ’)`)ŞómŸ=xCö;ğÿ †Y×M¨mÿ ë»?zŞ‰ğÓÃÚ$8´«BGñyC5ÕQ\S¯V§Å#®iÓøQ^ŞÂŞÑBÃ
+De\UŠ(¬ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š(  £4Ó¨§ğ§Ñ@h[¬H~ª)¿a¶ÿ Ÿx¿ïSÑ@}†Ûş}âÿ ¾a¶ÿ Ÿx¿ïSÑNâ±·ˆt‰üS„h:"ÂE!ˆ )h¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€?ÿÙ
+endstream
+endobj
+32 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+33 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 34
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000189 00000 n 
+0000000354 00000 n 
+0000001469 00000 n 
+0000001634 00000 n 
+0000002757 00000 n 
+0000002922 00000 n 
+0000012163 00000 n 
+0000012329 00000 n 
+0000021324 00000 n 
+0000021491 00000 n 
+0000030753 00000 n 
+0000030920 00000 n 
+0000038084 00000 n 
+0000038251 00000 n 
+0000041523 00000 n 
+0000041690 00000 n 
+0000044610 00000 n 
+0000044777 00000 n 
+0000047017 00000 n 
+0000047222 00000 n 
+0000052349 00000 n 
+0000052540 00000 n 
+0000058720 00000 n 
+0000058922 00000 n 
+0000059132 00000 n 
+0000059347 00000 n 
+0000059562 00000 n 
+0000059743 00000 n 
+0000059937 00000 n 
+0000117416 00000 n 
+0000117514 00000 n 
+trailer
+<< /Size 34 /Root 1 0 R >>
+startxref
+117617
+%%EOF
