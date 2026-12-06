@@ -38,7 +38,7 @@ Desarrollar una plataforma web centrada en las personas mayores que facilite su 
 
 ## Planificación
 
-El seguimiento de tareas y avances del equipo se organiza en [ClickUp](https://sharing.clickup.com/90171523485/b/h/2kza8gcx-757/280b9bf1c0e3544).
+El seguimiento de tareas y avances del equipo se organiza en [ClickUp](https://sharing.clickup.com/90171523485/b/h/2kza8gcx-757/280b9bf1c0e3544) y la planificación temporal se consulta en la [Carta Gantt del proyecto](https://docs.google.com/spreadsheets/d/1j8F1AY9ADk7CSWXXZ-1m2yxGsdhvE7RNEiQ_CLiTb1I/edit?gid=0#gid=0).
 
 ## Estado del proyecto
 
