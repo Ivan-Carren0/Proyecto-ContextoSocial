@@ -18,6 +18,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.OffsetDateTime;
+import java.math.BigDecimal;
 import java.util.Set;
 import java.util.UUID;
 
@@ -250,6 +251,96 @@ class PersonProfileTest {
         mockMvc.perform(get("/admin/personas/revision"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")));
+    }
+
+    @Test
+    @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
+    void disablingLocationClearsCoordinatesAndKeepsManualCommune() throws Exception {
+        Account person = saveActivePerson("persona@ejemplo.cl", "Ana Ejemplo", null);
+        person.getPersonProfile().updateLocationPreference(true,
+                new cl.entrenos.account.domain.LocationCoordinates(
+                        new BigDecimal("-38.735"), new BigDecimal("-72.586")));
+        accountRepository.saveAndFlush(person);
+
+        mockMvc.perform(post("/perfil").with(csrf())
+                        .param("displayName", "Ana Ejemplo")
+                        .param("birthYear", "1940")
+                        .param("personalGoal", "Conocer personas nuevas")
+                        .param("commune", "Temuco")
+                        .param("interests", "Lectura")
+                        .param("textSize", "STANDARD")
+                        .param("locationEnabled", "false"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/perfil"));
+
+        PersonProfile updated = profileRepository.findById(person.getId()).orElseThrow();
+        assertThat(updated.isLocationEnabled()).isFalse();
+        assertThat(updated.getApproximateLatitude()).isNull();
+        assertThat(updated.getApproximateLongitude()).isNull();
+        assertThat(updated.getCommune()).isEqualTo("Temuco");
+    }
+
+    @Test
+    @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
+    void profileRejectsIncompleteAndOutOfRangeLocationPairs() throws Exception {
+        saveActivePerson("persona@ejemplo.cl", "Ana Ejemplo", null);
+
+        mockMvc.perform(post("/perfil").with(csrf())
+                        .param("displayName", "Ana Ejemplo")
+                        .param("birthYear", "1940")
+                        .param("personalGoal", "Conocer personas nuevas")
+                        .param("commune", "Temuco")
+                        .param("interests", "Lectura")
+                        .param("textSize", "STANDARD")
+                        .param("locationEnabled", "true")
+                        .param("approximateLatitude", "-38.735"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("form", "locationEnabled"));
+
+        mockMvc.perform(post("/perfil").with(csrf())
+                        .param("displayName", "Ana Ejemplo")
+                        .param("birthYear", "1940")
+                        .param("personalGoal", "Conocer personas nuevas")
+                        .param("commune", "Temuco")
+                        .param("interests", "Lectura")
+                        .param("textSize", "STANDARD")
+                        .param("locationEnabled", "true")
+                        .param("approximateLatitude", "-91")
+                        .param("approximateLongitude", "-72.5"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("form", "locationEnabled"));
+    }
+
+    @Test
+    @WithMockUser(username = "admin@ejemplo.cl", roles = "ADMIN")
+    void storedCoordinatesAreAbsentFromPublicAndAdministrativeViews() throws Exception {
+        Account publicPerson = saveActivePerson("publica@ejemplo.cl", "Persona Pública", SUPPORT_NEEDS);
+        publicPerson.getPersonProfile().updateLocationPreference(true,
+                new cl.entrenos.account.domain.LocationCoordinates(
+                        new BigDecimal("-38.735"), new BigDecimal("-72.586")));
+        accountRepository.saveAndFlush(publicPerson);
+
+        OffsetDateTime now = OffsetDateTime.now();
+        Account pendingPerson = Account.pendingPerson("pendiente@ejemplo.cl",
+                passwordEncoder.encode("clave-segura-prueba"), now);
+        PersonProfile pendingProfile = new PersonProfile("Persona Pendiente", 1940,
+                "Conocer personas nuevas", "Temuco", Set.of("Lectura"));
+        pendingProfile.updateLocationPreference(true,
+                new cl.entrenos.account.domain.LocationCoordinates(
+                        new BigDecimal("-38.735"), new BigDecimal("-72.586")));
+        pendingPerson.attachPersonProfile(pendingProfile);
+        accountRepository.saveAndFlush(pendingPerson);
+        accountRepository.saveAndFlush(Account.initialAdmin("admin@ejemplo.cl",
+                passwordEncoder.encode("clave-segura-prueba"), now));
+
+        mockMvc.perform(get("/personas/" + publicPerson.getId() + "/perfil"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.74"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.59"))));
+        mockMvc.perform(get("/admin/personas/revision"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.74"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.59"))));
     }
 
     private Account saveActivePerson(String email, String displayName, String supportNeeds) {

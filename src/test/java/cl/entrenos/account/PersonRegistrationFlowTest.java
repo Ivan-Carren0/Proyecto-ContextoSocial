@@ -41,6 +41,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.security.test.context.support.WithMockUser;
 
 import java.sql.SQLException;
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -137,6 +138,9 @@ class PersonRegistrationFlowTest {
         assertThat(account.getPersonProfile().getPersonalGoal()).isNull();
         assertThat(account.getPersonProfile().getCommune()).isNull();
         assertThat(account.getPersonProfile().getInterests()).containsExactlyInAnyOrder("Caminatas", "Lectura");
+        assertThat(account.getPersonProfile().isLocationEnabled()).isFalse();
+        assertThat(account.getPersonProfile().getApproximateLatitude()).isNull();
+        assertThat(account.getPersonProfile().getApproximateLongitude()).isNull();
 
         SimpleMailMessage message = captureVerificationMessage();
         String rawToken = rawTokenFrom(message.getText());
@@ -147,6 +151,46 @@ class PersonRegistrationFlowTest {
         assertThat(storedToken.getExpiresAt()).isEqualTo(storedToken.getCreatedAt().plusHours(24));
         assertThatThrownBy(() -> userDetailsService.loadUserByUsername("ada@ejemplo.cl"))
                 .isInstanceOf(UsernameNotFoundException.class);
+    }
+
+    @Test
+    void registrationCanStoreOnlyAnExplicitlyRequestedApproximateLocation() {
+        RegistrationForm form = form("ubicacion@ejemplo.cl");
+        form.setCommune("Temuco");
+        form.setLocationEnabled(true);
+        form.setApproximateLatitude(new BigDecimal("-38.735"));
+        form.setApproximateLongitude(new BigDecimal("-72.586"));
+
+        registrationService.register(form);
+
+        PersonProfile profile = accountRepository.findByEmailNormalized("ubicacion@ejemplo.cl")
+                .orElseThrow().getPersonProfile();
+        assertThat(profile.isLocationEnabled()).isTrue();
+        assertThat(profile.getApproximateLatitude()).isEqualByComparingTo("-38.74");
+        assertThat(profile.getApproximateLongitude()).isEqualByComparingTo("-72.59");
+        assertThat(profile.getCommune()).isEqualTo("Temuco");
+    }
+
+    @Test
+    void registrationRejectsIncompleteOrOutOfRangeRequestedLocationWithoutCreatingAccount() {
+        RegistrationForm incomplete = form("ubicacion-incompleta@ejemplo.cl");
+        incomplete.setLocationEnabled(true);
+        incomplete.setApproximateLatitude(new BigDecimal("-38.735"));
+
+        assertThatThrownBy(() -> registrationService.register(incomplete))
+                .isInstanceOf(InvalidRegistrationDataException.class)
+                .hasMessageContaining("ubicación no es válida");
+
+        RegistrationForm outOfRange = form("ubicacion-fuera-rango@ejemplo.cl");
+        outOfRange.setLocationEnabled(true);
+        outOfRange.setApproximateLatitude(new BigDecimal("-91"));
+        outOfRange.setApproximateLongitude(new BigDecimal("-72.5"));
+
+        assertThatThrownBy(() -> registrationService.register(outOfRange))
+                .isInstanceOf(InvalidRegistrationDataException.class)
+                .hasMessageContaining("ubicación no es válida");
+        assertThat(accountRepository.findByEmailNormalized("ubicacion-incompleta@ejemplo.cl")).isEmpty();
+        assertThat(accountRepository.findByEmailNormalized("ubicacion-fuera-rango@ejemplo.cl")).isEmpty();
     }
 
     @Test

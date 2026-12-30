@@ -115,6 +115,30 @@
                    th:errors="*{supportNeeds}" role="alert"></p>
             </div>
 
+            <fieldset class="field">
+                <legend>Ubicación cercana (opcional)</legend>
+                <p class="field-help">La comuna manual permanece disponible. Si apagas la ubicación, borraremos la ubicación aproximada guardada.</p>
+                <label class="choice">
+                    <input id="locationEnabled" type="checkbox" th:field="*{locationEnabled}"
+                           th:disabled="${!form.locationEnabled}">
+                    <span>Usar mi ubicación aproximada</span>
+                </label>
+                <input id="approximateLatitude" type="hidden" th:field="*{approximateLatitude}">
+                <input id="approximateLongitude" type="hidden" th:field="*{approximateLongitude}">
+                <button class="button button-secondary" type="button" data-location-request>
+                    Solicitar o actualizar ubicación
+                </button>
+                <p class="field-help" role="status" aria-live="polite" data-location-status>
+                    Las coordenadas no se muestran en esta página.
+                </p>
+                <p class="field-error" th:if="${#fields.hasErrors('locationEnabled')}"
+                   th:errors="*{locationEnabled}" role="alert"></p>
+                <p class="field-error" th:if="${#fields.hasErrors('approximateLatitude')}"
+                   th:errors="*{approximateLatitude}" role="alert"></p>
+                <p class="field-error" th:if="${#fields.hasErrors('approximateLongitude')}"
+                   th:errors="*{approximateLongitude}" role="alert"></p>
+            </fieldset>
+
             <button class="button button-primary button-wide" type="submit">Guardar cambios</button>
         </form>
 
@@ -123,5 +147,6 @@
         </p>
     </section>
 </main>
+<script th:src="@{/js/location-preference.js}" defer></script>
 </body>
 </html>

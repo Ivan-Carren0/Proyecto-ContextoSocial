@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -45,6 +46,15 @@ public class PersonProfile {
 
     @Column(name = "support_needs", length = 2000)
     private String supportNeeds;
+
+    @Column(name = "location_enabled", nullable = false)
+    private boolean locationEnabled;
+
+    @Column(name = "approximate_latitude", precision = 4, scale = 2)
+    private BigDecimal approximateLatitude;
+
+    @Column(name = "approximate_longitude", precision = 5, scale = 2)
+    private BigDecimal approximateLongitude;
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "person_profile_interest", joinColumns = @JoinColumn(name = "account_id"))
@@ -104,6 +114,27 @@ public class PersonProfile {
 
     public String getSupportNeeds() {
         return supportNeeds;
+    }
+
+    public boolean isLocationEnabled() {
+        return locationEnabled;
+    }
+
+    public BigDecimal getApproximateLatitude() {
+        return approximateLatitude;
+    }
+
+    public BigDecimal getApproximateLongitude() {
+        return approximateLongitude;
+    }
+
+    public void updateLocationPreference(boolean enabled, LocationCoordinates coordinates) {
+        if (enabled && coordinates == null) {
+            throw new IllegalArgumentException("Solicita la ubicación o continúa con la comuna manual.");
+        }
+        locationEnabled = enabled;
+        approximateLatitude = enabled ? coordinates.latitude() : null;
+        approximateLongitude = enabled ? coordinates.longitude() : null;
     }
 
     public void updateProfile(String displayName, int birthYear, String personalGoal, String commune,

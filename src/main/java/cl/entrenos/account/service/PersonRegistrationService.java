@@ -2,6 +2,7 @@ package cl.entrenos.account.service;
 
 import cl.entrenos.account.domain.Account;
 import cl.entrenos.account.domain.AccountToken;
+import cl.entrenos.account.domain.LocationCoordinates;
 import cl.entrenos.account.domain.PersonProfile;
 import cl.entrenos.account.domain.TokenPurpose;
 import cl.entrenos.account.persistence.AccountRepository;
@@ -83,6 +84,7 @@ public class PersonRegistrationService {
         if (commune != null && !registrationOptions.getCommuneOptions().contains(commune)) {
             throw new InvalidRegistrationDataException("commune", "Selecciona una comuna disponible en el formulario.");
         }
+        LocationCoordinates coordinates = locationCoordinates(form);
 
         OffsetDateTime now = OffsetDateTime.now(clock);
         Account account = Account.pendingPerson(normalizedEmail,
@@ -93,6 +95,7 @@ public class PersonRegistrationService {
                 personalGoal,
                 commune,
                 new LinkedHashSet<>(selectedInterests));
+        profile.updateLocationPreference(form.isLocationEnabled(), coordinates);
         account.attachPersonProfile(profile);
 
         try {
@@ -114,6 +117,18 @@ public class PersonRegistrationService {
 
     private static String normalizeOptional(String value) {
         return value == null || value.isBlank() ? null : value.strip();
+    }
+
+    private static LocationCoordinates locationCoordinates(RegistrationForm form) {
+        if (!form.isLocationEnabled()) {
+            return null;
+        }
+        try {
+            return new LocationCoordinates(form.getApproximateLatitude(), form.getApproximateLongitude());
+        } catch (IllegalArgumentException exception) {
+            throw new InvalidRegistrationDataException("locationEnabled",
+                    "La ubicación no es válida. Solicítala nuevamente o continúa con la comuna manual.");
+        }
     }
 
     static boolean isEmailUniqueConstraintViolation(Throwable failure) {
