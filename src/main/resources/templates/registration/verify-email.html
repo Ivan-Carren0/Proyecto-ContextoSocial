@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirmar correo | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="form-card result-card" aria-labelledby="page-title">
+        <p class="eyebrow">Verificación de correo</p>
+        <h1 id="page-title" th:if="${usable}">Confirma tu correo</h1>
+        <h1 id="page-title" th:unless="${usable}">Enlace no disponible</h1>
+        <p th:if="${usable}">Confirma que esta dirección de correo te pertenece para completar un paso del registro.</p>
+        <p th:unless="${usable}">El enlace puede haber vencido, haberse usado o no ser válido. Puedes solicitar que se envíe otro enlace.</p>
+        <form th:if="${usable}" th:action="@{/registro/verificar}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" name="token" th:value="${token}">
+            <button class="button button-primary button-wide" type="submit">Confirmar correo</button>
+        </form>
+        <a class="button button-secondary button-wide" th:href="@{/registro/pendiente}">Volver</a>
+    </section>
+</main>
+</body>
+</html>

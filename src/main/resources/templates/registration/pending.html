@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro recibido | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="form-card result-card" aria-labelledby="page-title">
+        <p class="eyebrow">Registro recibido</p>
+        <h1 id="page-title">Revisa tu correo</h1>
+        <p th:if="${emailDeliveryUnconfirmed}" role="status">Tu solicitud quedó guardada. No pudimos confirmar el envío del correo. Puedes solicitar un reenvío desde esta página.</p>
+        <p th:unless="${emailDeliveryUnconfirmed}">Tu solicitud quedó registrada. Revisa el correo ingresado para encontrar el enlace de verificación. Si no aparece, puedes solicitar un reenvío desde esta página.</p>
+        <p>La cuenta seguirá pendiente hasta completar ambos pasos. Mientras tanto, no podrás acceder a las funciones protegidas.</p>
+        <p class="alert alert-success" role="status" th:if="${resendRequested}">
+            Recibimos la solicitud. Si la cuenta está pendiente y se cumplió el tiempo mínimo, se procesó el reenvío. Esta página no confirma la entrega del correo.
+        </p>
+        <form th:action="@{/registro/reenvio}" method="post" class="resend-form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="field">
+                <label for="resend-email">Reenviar enlace de verificación</label>
+                <input id="resend-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <button class="button button-secondary button-wide" type="submit">Enviar enlace</button>
+        </form>
+        <a class="button button-primary button-wide" th:href="@{/}">Volver al inicio</a>
+    </section>
+</main>
+</body>
+</html>

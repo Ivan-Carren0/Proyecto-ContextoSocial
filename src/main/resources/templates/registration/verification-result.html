@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verificación de correo | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="form-card result-card" aria-labelledby="page-title">
+        <p class="eyebrow">Verificación de correo</p>
+        <h1 id="page-title" th:if="${verified}">Correo verificado</h1>
+        <h1 id="page-title" th:unless="${verified}">No pudimos verificar el correo</h1>
+        <p th:if="${verified}">La verificación quedó registrada. La cuenta estará activa cuando también cuente con autorización de administración.</p>
+        <p th:unless="${verified}">El enlace puede haber vencido, haberse usado o no ser válido. Solicita ayuda si necesitas continuar con el registro.</p>
+        <a class="button button-primary button-wide" th:href="@{/}">Volver al inicio</a>
+    </section>
+</main>
+</body>
+</html>
