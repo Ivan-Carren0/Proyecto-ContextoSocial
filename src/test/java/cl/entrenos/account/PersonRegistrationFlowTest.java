@@ -227,8 +227,9 @@ class PersonRegistrationFlowTest {
             assertThat(review.getReason()).isEqualTo("Datos revisados");
             assertThat(review.getReviewedAt()).isNotNull();
         });
-        assertThatThrownBy(() -> userDetailsService.loadUserByUsername("persona@ejemplo.cl"))
-                .isInstanceOf(UsernameNotFoundException.class);
+        assertThat(userDetailsService.loadUserByUsername("persona@ejemplo.cl").getAuthorities())
+                .extracting(org.springframework.security.core.GrantedAuthority::getAuthority)
+                .containsExactly("ROLE_PERSON");
     }
 
     @Test
