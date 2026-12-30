@@ -51,7 +51,10 @@ public class Activity {
     private String location;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "activity_accessibility_option", joinColumns = @JoinColumn(name = "activity_id"))
+    @CollectionTable(
+            name = "activity_accessibility_option",
+            joinColumns = @JoinColumn(name = "activity_id")
+    )
     @Column(name = "option_text", nullable = false, length = 200)
     private Set<String> accessibilityOptions = new LinkedHashSet<>();
 
@@ -65,9 +68,18 @@ public class Activity {
     protected Activity() {
     }
 
-    public Activity(Account creator, String title, String category, String description,
-                    OffsetDateTime startsAt, int durationMinutes, int capacity, String location,
-                    Set<String> accessibilityOptions, OffsetDateTime createdAt) {
+    public Activity(
+            Account creator,
+            String title,
+            String category,
+            String description,
+            OffsetDateTime startsAt,
+            int durationMinutes,
+            int capacity,
+            String location,
+            Set<String> accessibilityOptions,
+            OffsetDateTime createdAt) {
+
         this.id = UUID.randomUUID();
         this.creator = creator;
         this.title = title;
@@ -77,10 +89,28 @@ public class Activity {
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
         this.location = location;
+
         this.accessibilityOptions = accessibilityOptions == null
-                ? new LinkedHashSet<>() : new LinkedHashSet<>(accessibilityOptions);
+                ? new LinkedHashSet<>()
+                : new LinkedHashSet<>(accessibilityOptions);
+
         this.status = ActivityStatus.PUBLISHED;
         this.createdAt = createdAt;
+    }
+
+    public boolean cancelForOrganizationRevocation(OffsetDateTime now) {
+
+        if (status != ActivityStatus.PUBLISHED) {
+            return false;
+        }
+
+        if (!startsAt.plusMinutes(durationMinutes).isAfter(now)) {
+            return false;
+        }
+
+        status = ActivityStatus.CANCELLED;
+
+        return true;
     }
 
     public UUID getId() {
