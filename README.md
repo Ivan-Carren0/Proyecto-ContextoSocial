@@ -42,7 +42,11 @@ El seguimiento de tareas y avances del equipo se organiza en [ClickUp](https://s
 
 ## Estado del proyecto
 
-En esta etapa, el repositorio reúne la documentación de requerimientos, las actas de trabajo con el stakeholder y los enlaces al prototipo. La implementación funcional está planificada como una etapa posterior.
+El backend incluye registro personal, acceso y recuperación de contraseña, además de creación de actividades. La creación de actividades corresponde a RF-10 en la especificación backend v1.15 y a RF-07 en el PDF anterior de requerimientos. RF-03 de la especificación v1.15 corresponde al borrado lógico de cuentas y sigue pendiente.
+
+La creación admite personas activas con correo verificado. El servicio también valida organizaciones activas y verificadas, pero el registro organizacional y su revisión administrativa (RF-04 y RF-05) aún no están disponibles de punta a punta. Por eso, el escenario organizacional no se declara operativo.
+
+Neon Free aparece como proveedor seleccionado en la especificación backend v1.15. La aplicación y sus migraciones todavía no se han validado contra PostgreSQL o Neon.
 
 ## Integrantes
 
