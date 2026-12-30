@@ -1,0 +1,133 @@
+package cl.entrenos.activity.domain;
+
+import cl.entrenos.account.domain.Account;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+import java.time.OffsetDateTime;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.UUID;
+
+@Entity
+@Table(name = "activity")
+public class Activity {
+
+    @Id
+    private UUID id;
+
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "creator_account_id", nullable = false)
+    private Account creator;
+
+    @Column(nullable = false, length = 120)
+    private String title;
+
+    @Column(nullable = false, length = 80)
+    private String category;
+
+    @Column(length = 2000)
+    private String description;
+
+    @Column(name = "starts_at", nullable = false)
+    private OffsetDateTime startsAt;
+
+    @Column(name = "duration_minutes", nullable = false)
+    private int durationMinutes;
+
+    @Column(nullable = false)
+    private int capacity;
+
+    @Column(name = "location_text", nullable = false, length = 200)
+    private String location;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "activity_accessibility_option", joinColumns = @JoinColumn(name = "activity_id"))
+    @Column(name = "option_text", nullable = false, length = 200)
+    private Set<String> accessibilityOptions = new LinkedHashSet<>();
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private ActivityStatus status;
+
+    @Column(name = "created_at", nullable = false)
+    private OffsetDateTime createdAt;
+
+    protected Activity() {
+    }
+
+    public Activity(Account creator, String title, String category, String description,
+                    OffsetDateTime startsAt, int durationMinutes, int capacity, String location,
+                    Set<String> accessibilityOptions, OffsetDateTime createdAt) {
+        this.id = UUID.randomUUID();
+        this.creator = creator;
+        this.title = title;
+        this.category = category;
+        this.description = description;
+        this.startsAt = startsAt;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
+        this.location = location;
+        this.accessibilityOptions = accessibilityOptions == null
+                ? new LinkedHashSet<>() : new LinkedHashSet<>(accessibilityOptions);
+        this.status = ActivityStatus.PUBLISHED;
+        this.createdAt = createdAt;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public Account getCreator() {
+        return creator;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public OffsetDateTime getStartsAt() {
+        return startsAt;
+    }
+
+    public int getDurationMinutes() {
+        return durationMinutes;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public Set<String> getAccessibilityOptions() {
+        return Set.copyOf(accessibilityOptions);
+    }
+
+    public ActivityStatus getStatus() {
+        return status;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+}
