@@ -127,6 +127,16 @@ public class Account {
         return passwordHash;
     }
 
+    public void replacePasswordHash(String passwordHash) {
+        if (status != AccountStatus.ACTIVE) {
+            throw new IllegalStateException("Solo una cuenta activa puede cambiar su contraseña.");
+        }
+        if (passwordHash == null || passwordHash.isBlank()) {
+            throw new IllegalArgumentException("El hash de contraseña no puede estar vacío.");
+        }
+        this.passwordHash = passwordHash;
+    }
+
     public AccountStatus getStatus() {
         return status;
     }
