@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:class="${textSizeClass}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a51b5b">
+    <title>Mi perfil | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <header class="site-header">
+        <a class="brand" th:href="@{/cuenta/acceso}" aria-label="EntreNos, cuenta">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+        <a class="text-link" th:href="@{/cuenta/acceso}">Volver a mi cuenta</a>
+    </header>
+
+    <section class="form-card" aria-labelledby="page-title">
+        <p class="eyebrow">Perfil y preferencias</p>
+        <h1 id="page-title">Mi perfil</h1>
+        <p class="intro">Revisa y actualiza la información de tu perfil.</p>
+
+        <div class="alert alert-success" role="status" th:if="${profileSaved}">
+            <p>Guardamos los cambios de tu perfil.</p>
+        </div>
+        <dl class="profile-details">
+            <div>
+                <dt>Correo electrónico</dt>
+                <dd id="registered-email" th:text="${profile.email}"></dd>
+            </div>
+        </dl>
+
+        <form th:action="@{/perfil}" th:object="${form}" method="post" novalidate>
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <div class="alert alert-error" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+            </div>
+
+            <div class="field">
+                <label for="displayName">Nombre</label>
+                <input id="displayName" type="text" th:field="*{displayName}" autocomplete="name"
+                       maxlength="100" required aria-describedby="displayName-error">
+                <p id="displayName-error" class="field-error" th:if="${#fields.hasErrors('displayName')}"
+                   th:errors="*{displayName}" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="birthYear">Año de nacimiento</label>
+                <input id="birthYear" type="number" th:field="*{birthYear}" inputmode="numeric"
+                       min="1" th:attr="max=${currentYear}" required aria-describedby="birthYear-help birthYear-error">
+                <p id="birthYear-help" class="field-help">Este dato no establece una edad mínima para usar EntreNos.</p>
+                <p id="birthYear-error" class="field-error" th:if="${#fields.hasErrors('birthYear')}"
+                   th:errors="*{birthYear}" role="alert"></p>
+            </div>
+
+            <fieldset class="field choices">
+                <legend>Me interesa</legend>
+                <div class="choice-grid">
+                    <label class="choice" th:each="interest : ${interestOptions}">
+                        <input type="checkbox" th:field="*{interests}" th:value="${interest}">
+                        <span th:text="${interest}"></span>
+                    </label>
+                </div>
+                <p class="field-error" th:if="${#fields.hasErrors('interests')}"
+                   th:errors="*{interests}" role="alert"></p>
+            </fieldset>
+
+            <div class="field">
+                <label for="personalGoal">Mi objetivo</label>
+                <select id="personalGoal" th:field="*{personalGoal}"
+                        th:disabled="${#lists.isEmpty(personalGoalOptions)}"
+                        aria-describedby="personalGoal-help personalGoal-error">
+                    <option value="">Selecciona una opción</option>
+                    <option th:each="goal : ${personalGoalOptions}" th:value="${goal}" th:text="${goal}"></option>
+                </select>
+                <p id="personalGoal-help" class="field-help"
+                   th:text="${#lists.isEmpty(personalGoalOptions) ? 'El catálogo de objetivos está pendiente de configuración.' : 'Selecciona una opción disponible.'}"></p>
+                <p id="personalGoal-error" class="field-error" th:if="${#fields.hasErrors('personalGoal')}"
+                   th:errors="*{personalGoal}" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="commune">Comuna</label>
+                <select id="commune" th:field="*{commune}"
+                        th:disabled="${#lists.isEmpty(communeOptions)}"
+                        aria-describedby="commune-help commune-error">
+                    <option value="">Selecciona una opción</option>
+                    <option th:each="communeOption : ${communeOptions}"
+                            th:value="${communeOption}" th:text="${communeOption}"></option>
+                </select>
+                <p id="commune-help" class="field-help"
+                   th:text="${#lists.isEmpty(communeOptions) ? 'El catálogo de comunas está pendiente de configuración.' : 'Selecciona una opción disponible.'}"></p>
+                <p id="commune-error" class="field-error" th:if="${#fields.hasErrors('commune')}"
+                   th:errors="*{commune}" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="textSize">Tamaño de texto</label>
+                <select id="textSize" th:field="*{textSize}" required aria-describedby="textSize-error">
+                    <option th:each="size : ${textSizeOptions}" th:value="${size}" th:text="${size.label}"></option>
+                </select>
+                <p id="textSize-error" class="field-error" th:if="${#fields.hasErrors('textSize')}"
+                   th:errors="*{textSize}" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="supportNeeds">Necesidades de apoyo</label>
+                <textarea id="supportNeeds" th:field="*{supportNeeds}" rows="4" maxlength="2000"
+                          aria-describedby="supportNeeds-help supportNeeds-error"></textarea>
+                <p id="supportNeeds-help" class="field-help">Este dato se mantiene fuera de tu perfil público.</p>
+                <p id="supportNeeds-error" class="field-error" th:if="${#fields.hasErrors('supportNeeds')}"
+                   th:errors="*{supportNeeds}" role="alert"></p>
+            </div>
+
+            <button class="button button-primary button-wide" type="submit">Guardar cambios</button>
+        </form>
+
+        <p class="profile-public-link">
+            <a class="text-link" th:href="@{/personas/{accountId}/perfil(accountId=${profile.accountId})}">Ver mi perfil público</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>
