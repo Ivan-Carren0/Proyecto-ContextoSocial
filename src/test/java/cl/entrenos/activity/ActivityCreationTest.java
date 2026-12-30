@@ -28,6 +28,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -217,6 +218,40 @@ class ActivityCreationTest {
                 .andExpect(model().attributeHasFieldErrors("form", "category"));
 
         assertThat(activityRepository.count()).isZero();
+    }
+
+    @Test
+    @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
+    void allProductAgreedCategoriesAreAvailableAndAccepted() throws Exception {
+        List<String> categories = List.of(
+                "Socialización",
+                "Actividad física y bienestar",
+                "Cultura y aprendizaje",
+                "Recreación y tiempo libre",
+                "Tecnología y vida digital",
+                "Participación comunitaria y voluntariado"
+        );
+        saveActivePerson("persona@ejemplo.cl");
+
+        assertThat(activityCreationService.getCategoryOptions()).containsExactlyElementsOf(categories);
+
+        LocalDate date = LocalDate.now(SANTIAGO).plusDays(2);
+        for (int index = 0; index < categories.size(); index++) {
+            mockMvc.perform(post("/actividades").with(csrf())
+                            .param("title", "Actividad de categoría " + index)
+                            .param("category", categories.get(index))
+                            .param("date", date.toString())
+                            .param("time", "11:00")
+                            .param("location", "Centro comunitario")
+                            .param("durationMinutes", "60")
+                            .param("capacity", "10"))
+                    .andExpect(status().is3xxRedirection())
+                    .andExpect(redirectedUrl("/actividades/crear"));
+        }
+
+        assertThat(activityRepository.findAll())
+                .extracting(Activity::getCategory)
+                .containsExactlyElementsOf(categories);
     }
 
     @Test
