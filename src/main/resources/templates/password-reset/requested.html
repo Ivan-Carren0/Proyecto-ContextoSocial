@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solicitud recibida | EntreNos</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><main class="page-shell"><section class="form-card result-card" aria-labelledby="page-title">
+    <p class="eyebrow">Recuperación de acceso</p><h1 id="page-title">Solicitud recibida</h1>
+    <p role="status">Si la cuenta puede restablecer su contraseña, enviaremos un enlace al correo asociado. Esta página no confirma la entrega del correo.</p>
+    <p>Por seguridad, el enlace es de un solo uso y vence en 30 minutos.</p>
+    <a class="button button-primary button-wide" th:href="@{/login}">Volver al acceso</a>
+</section></main></body>
+</html>
