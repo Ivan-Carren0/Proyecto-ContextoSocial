@@ -81,6 +81,10 @@ entrenos:
       - Victoria
       - Vilcún
       - Villarrica
+  activities:
+    # Solo se conoce esta categoría visible en el prototipo. El catálogo queda configurable.
+    category-options:
+      - Socialización
   access:
     password-reset-token-ttl: PT30M
     # Duración técnica configurable. No habilita el comportamiento de Recordar mis datos.

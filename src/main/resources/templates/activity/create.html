@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a51b5b">
+    <title>Crear actividad | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <header class="site-header">
+        <a class="brand" th:href="@{/cuenta/acceso}" aria-label="EntreNos, cuenta">
+            <span class="brand-mark" aria-hidden="true">●</span><span>EntreNos</span>
+        </a>
+        <form th:action="@{/logout}" method="post">
+            <button class="text-button" type="submit">Cerrar sesión</button>
+        </form>
+    </header>
+
+    <section class="form-card activity-card" aria-labelledby="page-title">
+        <p class="eyebrow">Comparte una idea con tu comunidad</p>
+        <h1 id="page-title">Crear una actividad</h1>
+        <p class="intro">Completa los datos para publicarla. Todas las actividades son gratuitas.</p>
+
+        <p class="alert alert-success" role="status" th:if="${createdTitle}">
+            La actividad «<span th:text="${createdTitle}">Actividad</span>» quedó publicada.
+        </p>
+        <form th:action="@{/actividades}" th:object="${form}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="alert alert-error" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+            </div>
+
+            <div class="field">
+                <label for="title">Título</label>
+                <input id="title" type="text" th:field="*{title}" maxlength="120" required
+                       aria-describedby="title-error">
+                <p id="title-error" class="field-error" th:if="${#fields.hasErrors('title')}"
+                   th:errors="*{title}" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="category">Categoría</label>
+                <select id="category" th:field="*{category}" required aria-describedby="category-help category-error">
+                    <option value="">Selecciona una categoría</option>
+                    <option th:each="categoryOption : ${categoryOptions}"
+                            th:value="${categoryOption}" th:text="${categoryOption}"></option>
+                </select>
+                <p id="category-help" class="field-help"
+                   th:if="${#lists.isEmpty(categoryOptions)}">Las categorías todavía no están configuradas.</p>
+                <p id="category-error" class="field-error" th:if="${#fields.hasErrors('category')}"
+                   th:errors="*{category}" role="alert"></p>
+            </div>
+
+            <div class="activity-field-row">
+                <div class="field">
+                    <label for="date">Fecha</label>
+                    <input id="date" type="date" th:field="*{date}" required aria-describedby="date-error">
+                    <p id="date-error" class="field-error" th:if="${#fields.hasErrors('date')}"
+                       th:errors="*{date}" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="time">Hora</label>
+                    <input id="time" type="time" th:field="*{time}" required aria-describedby="time-error">
+                    <p id="time-error" class="field-error" th:if="${#fields.hasErrors('time')}"
+                       th:errors="*{time}" role="alert"></p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="location">Lugar</label>
+                <input id="location" type="text" th:field="*{location}" maxlength="200" required
+                       autocomplete="street-address" aria-describedby="location-help location-error">
+                <p id="location-help" class="field-help">Indica el nombre o dirección del lugar.</p>
+                <p id="location-error" class="field-error" th:if="${#fields.hasErrors('location')}"
+                   th:errors="*{location}" role="alert"></p>
+            </div>
+
+            <div class="activity-field-row">
+                <div class="field">
+                    <label for="durationMinutes">Duración (minutos)</label>
+                    <input id="durationMinutes" type="number" th:field="*{durationMinutes}" min="1" step="1" required
+                           aria-describedby="durationMinutes-error">
+                    <p id="durationMinutes-error" class="field-error" th:if="${#fields.hasErrors('durationMinutes')}"
+                       th:errors="*{durationMinutes}" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="capacity">Cupos</label>
+                    <input id="capacity" type="number" th:field="*{capacity}" min="1" step="1" required
+                           aria-describedby="capacity-error">
+                    <p id="capacity-error" class="field-error" th:if="${#fields.hasErrors('capacity')}"
+                       th:errors="*{capacity}" role="alert"></p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="description">Descripción</label>
+                <textarea id="description" th:field="*{description}" rows="4" maxlength="2000"
+                          aria-describedby="description-help description-error"></textarea>
+                <p id="description-help" class="field-help">Campo opcional.</p>
+                <p id="description-error" class="field-error" th:if="${#fields.hasErrors('description')}"
+                   th:errors="*{description}" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="accessibilityOptions">Opciones de accesibilidad</label>
+                <textarea id="accessibilityOptions" th:field="*{accessibilityOptions}" rows="3" maxlength="1000"
+                          aria-describedby="accessibility-help accessibility-error"></textarea>
+                <p id="accessibility-help" class="field-help">Puedes escribir una opción por línea.</p>
+                <p id="accessibility-error" class="field-error" th:if="${#fields.hasErrors('accessibilityOptions')}"
+                   th:errors="*{accessibilityOptions}" role="alert"></p>
+            </div>
+
+            <button class="button button-primary button-wide" type="submit">Publicar actividad</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
