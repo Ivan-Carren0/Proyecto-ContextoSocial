@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitud recibida | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<main class="page-shell">
+
+    <section class="form-card result-card"
+             aria-labelledby="page-title">
+
+        <p class="eyebrow">Registro recibido</p>
+
+        <h1 id="page-title">
+            Solicitud enviada correctamente
+        </h1>
+
+        <p class="alert alert-success" role="status">
+            Los datos de tu organización se han registrado.
+        </p>
+
+        <p>
+            Tu solicitud se encuentra pendiente de revisión administrativa.
+        </p>
+
+        <p>
+            El plazo informado de revisión es de hasta 2 días hábiles.
+        </p>
+
+        <p>
+            Una vez aprobada la cuenta, podrás acceder a las
+            funcionalidades disponibles para organizaciones verificadas.
+        </p>
+
+        <a class="button button-primary button-wide"
+           th:href="@{/login}">
+            Volver al inicio de sesión
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

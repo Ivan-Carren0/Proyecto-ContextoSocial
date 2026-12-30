@@ -71,6 +71,11 @@ public class Account {
                 AccountStatus.PENDING_REVIEW, false, false, now);
     }
 
+    public static Account pendingOrganization(String normalizedEmail, String passwordHash, OffsetDateTime now) {
+        return new Account(UUID.randomUUID(), AccountType.ORGANIZATION, normalizedEmail, passwordHash,
+                AccountStatus.PENDING_REVIEW, false, false, now);
+    }
+
     public static Account initialAdmin(String normalizedEmail, String passwordHash, OffsetDateTime now) {
         return new Account(UUID.randomUUID(), AccountType.ADMIN, normalizedEmail, passwordHash,
                 AccountStatus.ACTIVE, true, true, now);
