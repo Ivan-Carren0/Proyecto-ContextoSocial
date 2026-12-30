@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: entrenos
+  datasource:
+    url: ${ENTRENOS_DATABASE_URL:jdbc:postgresql://localhost:5432/entrenos}
+    username: ${ENTRENOS_DATABASE_USERNAME:entrenos}
+    password: ${ENTRENOS_DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${ENTRENOS_DATABASE_POOL_SIZE:5}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${ENTRENOS_MAIL_USERNAME:}
+    password: ${ENTRENOS_MAIL_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  thymeleaf:
+    cache: ${ENTRENOS_THYMELEAF_CACHE:false}
+
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+entrenos:
+  app:
+    base-url: ${ENTRENOS_APP_BASE_URL:http://localhost:8080}
+  mail:
+    from: ${ENTRENOS_MAIL_USERNAME:}
+  registration:
+    verification-token-ttl: PT24H
+    verification-resend-cooldown: PT1M
+    # Solo se conoce este valor visible. El catálogo completo y la obligatoriedad siguen pendientes de confirmación.
+    personal-goal-options:
+      - Conocer personas nuevas
+    # Lista limitada a las comunas solicitadas de La Araucanía. La comuna es opcional.
+    commune-options:
+      - Angol
+      - Carahue
+      - Cholchol
+      - Collipulli
+      - Cunco
+      - Curacautín
+      - Curarrehue
+      - Ercilla
+      - Freire
+      - Galvarino
+      - Gorbea
+      - Lautaro
+      - Loncoche
+      - Lonquimay
+      - Los Sauces
+      - Lumaco
+      - Melipeuco
+      - Nueva Imperial
+      - Padre Las Casas
+      - Perquenco
+      - Pitrufquén
+      - Pucón
+      - Purén
+      - Renaico
+      - Saavedra
+      - Temuco
+      - Teodoro Schmidt
+      - Toltén
+      - Traiguén
+      - Victoria
+      - Vilcún
+      - Villarrica
+  admin:
+    bootstrap:
+      email: "${ENTRENOS_ADMIN_EMAIL:}"
+      password: "${ENTRENOS_ADMIN_PASSWORD:}"
