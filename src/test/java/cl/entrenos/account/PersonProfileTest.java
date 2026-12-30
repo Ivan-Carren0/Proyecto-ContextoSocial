@@ -293,15 +293,15 @@ class PersonProfileTest {
                         .param("interests", "Lectura")
                         .param("textSize", "LARGE")
                         .param("locationEnabled", "true")
-                        .param("approximateLatitude", "-38.735")
-                        .param("approximateLongitude", "-72.586"))
+                        .param("approximateLatitude", "-38.73504")
+                        .param("approximateLongitude", "-72.58606"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/perfil"));
 
         PersonProfile updated = profileRepository.findById(person.getId()).orElseThrow();
         assertThat(updated.isLocationEnabled()).isTrue();
-        assertThat(updated.getApproximateLatitude()).isEqualByComparingTo("-38.74");
-        assertThat(updated.getApproximateLongitude()).isEqualByComparingTo("-72.59");
+        assertThat(updated.getApproximateLatitude()).isEqualByComparingTo("-38.7350");
+        assertThat(updated.getApproximateLongitude()).isEqualByComparingTo("-72.5861");
         assertThat(updated.getCommune()).isEqualTo("Temuco");
         assertThat(updated.getTextSize()).isEqualTo(TextSize.LARGE);
     }
@@ -361,12 +361,12 @@ class PersonProfileTest {
 
         mockMvc.perform(get("/personas/" + publicPerson.getId() + "/perfil"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.74"))))
-                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.59"))));
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.7350"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.5861"))));
         mockMvc.perform(get("/admin/personas/revision"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.74"))))
-                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.59"))));
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.7350"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.5861"))));
     }
 
     private Account saveActivePerson(String email, String displayName, String supportNeeds) {

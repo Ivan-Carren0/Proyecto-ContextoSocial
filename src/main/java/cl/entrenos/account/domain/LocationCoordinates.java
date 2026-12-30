@@ -3,7 +3,7 @@ package cl.entrenos.account.domain;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Approximate coordinates rounded to two decimals, pending product confirmation before integration. */
+/** Approximate coordinates rounded to the product-confirmed four decimal places. */
 public record LocationCoordinates(BigDecimal latitude, BigDecimal longitude) {
 
     private static final BigDecimal MIN_LATITUDE = new BigDecimal("-90");
@@ -19,8 +19,8 @@ public record LocationCoordinates(BigDecimal latitude, BigDecimal longitude) {
                 || longitude.compareTo(MIN_LONGITUDE) < 0 || longitude.compareTo(MAX_LONGITUDE) > 0) {
             throw new IllegalArgumentException("La ubicación indicada no es válida.");
         }
-        latitude = latitude.setScale(2, RoundingMode.HALF_UP);
-        longitude = longitude.setScale(2, RoundingMode.HALF_UP);
+        latitude = latitude.setScale(4, RoundingMode.HALF_UP);
+        longitude = longitude.setScale(4, RoundingMode.HALF_UP);
     }
 
     @Override
