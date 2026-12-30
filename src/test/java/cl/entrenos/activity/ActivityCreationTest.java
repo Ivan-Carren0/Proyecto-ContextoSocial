@@ -87,6 +87,7 @@ class ActivityCreationTest {
         mockMvc.perform(get("/actividades/crear"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("activity/create"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Crear una actividad")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Socialización")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Duración (minutos)")));
@@ -223,6 +224,10 @@ class ActivityCreationTest {
     @WithMockUser(username = "organizacion@ejemplo.cl", roles = "ORGANIZATION")
     void verifiedOrganizationCanCreateAnActivity() throws Exception {
         Account creator = saveOrganization("organizacion@ejemplo.cl", OrganizationVerificationState.VERIFIED);
+
+        mockMvc.perform(get("/actividades/crear"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")));
 
         mockMvc.perform(post("/actividades").with(csrf())
                         .param("title", "Taller comunitario")

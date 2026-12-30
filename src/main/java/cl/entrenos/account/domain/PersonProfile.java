@@ -39,6 +39,13 @@ public class PersonProfile {
     @Column(length = 100)
     private String commune;
 
+    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+    @Column(name = "text_size", nullable = false, length = 16)
+    private TextSize textSize = TextSize.STANDARD;
+
+    @Column(name = "support_needs", length = 2000)
+    private String supportNeeds;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "person_profile_interest", joinColumns = @JoinColumn(name = "account_id"))
     @Column(name = "interest", nullable = false, length = 40)
@@ -49,11 +56,18 @@ public class PersonProfile {
 
     public PersonProfile(String displayName, int birthYear, String personalGoal,
                          String commune, Set<String> interests) {
+        this(displayName, birthYear, personalGoal, commune, interests, TextSize.STANDARD, null);
+    }
+
+    public PersonProfile(String displayName, int birthYear, String personalGoal,
+                         String commune, Set<String> interests, TextSize textSize, String supportNeeds) {
         this.displayName = displayName;
         this.birthYear = birthYear;
         this.personalGoal = personalGoal;
         this.commune = commune;
         this.interests = interests == null ? new LinkedHashSet<>() : new LinkedHashSet<>(interests);
+        this.textSize = textSize == null ? TextSize.STANDARD : textSize;
+        this.supportNeeds = supportNeeds;
     }
 
     void attachTo(Account account) {
@@ -82,5 +96,24 @@ public class PersonProfile {
 
     public Set<String> getInterests() {
         return Set.copyOf(interests);
+    }
+
+    public TextSize getTextSize() {
+        return textSize;
+    }
+
+    public String getSupportNeeds() {
+        return supportNeeds;
+    }
+
+    public void updateProfile(String displayName, int birthYear, String personalGoal, String commune,
+                              Set<String> interests, TextSize textSize, String supportNeeds) {
+        this.displayName = displayName;
+        this.birthYear = birthYear;
+        this.personalGoal = personalGoal;
+        this.commune = commune;
+        this.interests = interests == null ? new LinkedHashSet<>() : new LinkedHashSet<>(interests);
+        this.textSize = textSize;
+        this.supportNeeds = supportNeeds;
     }
 }
