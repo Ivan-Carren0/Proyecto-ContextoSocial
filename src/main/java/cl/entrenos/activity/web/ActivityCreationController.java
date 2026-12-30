@@ -36,6 +36,7 @@ public class ActivityCreationController {
     public String createActivity(@Valid @ModelAttribute("form") ActivityCreationForm form,
                                  BindingResult bindingResult, Authentication authentication,
                                  Model model, RedirectAttributes redirectAttributes) {
+        activityCreationService.requireAuthorizedCreator(authentication.getName());
         if (bindingResult.hasErrors()) {
             model.addAttribute("categoryOptions", activityCreationService.getCategoryOptions());
             return "activity/create";
