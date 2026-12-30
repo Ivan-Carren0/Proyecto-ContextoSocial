@@ -79,7 +79,7 @@ test("permission denial or geolocation failure leaves registration usable withou
 test("successful explicit request enables the preference and sends coordinates for server rounding", () => {
     const harness = createHarness({
         getCurrentPosition(success) {
-            success({ coords: { latitude: -38.735, longitude: -72.586 } });
+            success({ coords: { latitude: -38.73504, longitude: -72.58606 } });
         },
     });
 
@@ -87,9 +87,9 @@ test("successful explicit request enables the preference and sends coordinates f
 
     assert.equal(harness.enabledInput.disabled, false);
     assert.equal(harness.enabledInput.checked, true);
-    assert.equal(harness.latitudeInput.value, "-38.735");
-    assert.equal(harness.longitudeInput.value, "-72.586");
-    assert.doesNotMatch(harness.status.textContent, /-38\.735|-72\.586/);
+    assert.equal(harness.latitudeInput.value, "-38.73504");
+    assert.equal(harness.longitudeInput.value, "-72.58606");
+    assert.doesNotMatch(harness.status.textContent, /-38\.73504|-72\.58606/);
 });
 
 test("turning location off clears coordinate inputs while keeping the commune field outside this script", () => {

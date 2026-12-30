@@ -158,16 +158,16 @@ class PersonRegistrationFlowTest {
         RegistrationForm form = form("ubicacion@ejemplo.cl");
         form.setCommune("Temuco");
         form.setLocationEnabled(true);
-        form.setApproximateLatitude(new BigDecimal("-38.735"));
-        form.setApproximateLongitude(new BigDecimal("-72.586"));
+        form.setApproximateLatitude(new BigDecimal("-38.73504"));
+        form.setApproximateLongitude(new BigDecimal("-72.58606"));
 
         registrationService.register(form);
 
         PersonProfile profile = accountRepository.findByEmailNormalized("ubicacion@ejemplo.cl")
                 .orElseThrow().getPersonProfile();
         assertThat(profile.isLocationEnabled()).isTrue();
-        assertThat(profile.getApproximateLatitude()).isEqualByComparingTo("-38.74");
-        assertThat(profile.getApproximateLongitude()).isEqualByComparingTo("-72.59");
+        assertThat(profile.getApproximateLatitude()).isEqualByComparingTo("-38.7350");
+        assertThat(profile.getApproximateLongitude()).isEqualByComparingTo("-72.5861");
         assertThat(profile.getCommune()).isEqualTo("Temuco");
     }
 
