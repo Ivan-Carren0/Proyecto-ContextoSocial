@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Revisión de organizaciones | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell admin-shell">
+
+    <header class="site-header">
+
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+            <button class="text-button" type="submit">
+                Cerrar sesión
+            </button>
+        </form>
+
+    </header>
+
+    <nav class="button-row" aria-label="Administración">
+
+        <a class="button button-secondary"
+           th:href="@{/admin/personas/revision}">
+            Cuentas personales
+        </a>
+
+        <a class="button button-primary"
+           th:href="@{/admin/organizaciones/revision}"
+           aria-current="page">
+            Organizaciones
+        </a>
+
+    </nav>
+
+    <section aria-labelledby="page-title">
+
+        <p class="eyebrow">Panel de administración</p>
+
+        <h1 id="page-title">Verificación de organizaciones</h1>
+
+        <p class="intro">
+            Revisa las solicitudes de registro y administra
+            las verificaciones organizacionales.
+        </p>
+
+        <p class="alert alert-error"
+           role="alert"
+           th:if="${reviewError}"
+           th:text="${reviewError}">
+        </p>
+
+        <p class="alert alert-success"
+           role="status"
+           th:if="${reviewSuccess}"
+           th:text="${reviewSuccess}">
+        </p>
+
+        <section aria-labelledby="pending-title">
+
+            <h2 id="pending-title">Organizaciones pendientes</h2>
+
+            <div class="empty-state"
+                 th:if="${#lists.isEmpty(pendingOrganizations)}">
+
+                <p>No hay solicitudes pendientes.</p>
+
+            </div>
+
+            <article class="review-card"
+                     th:each="organization : ${pendingOrganizations}">
+
+                <h2 th:text="${organization.legalName}">
+                    Nombre de la organización
+                </h2>
+
+                <dl class="review-details">
+
+                    <div>
+                        <dt>RUT</dt>
+                        <dd th:text="${organization.rutNormalized}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Correo electrónico</dt>
+                        <dd th:text="${organization.contactEmail}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Tipo</dt>
+                        <dd th:text="${organization.orgType}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Persona responsable</dt>
+                        <dd th:text="${organization.responsibleName}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Estado</dt>
+                        <dd>Pendiente de revisión</dd>
+                    </div>
+
+                </dl>
+
+                <form class="review-form"
+                      th:action="@{/admin/organizaciones/{id}/decision(id=${organization.accountId})}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <div class="field">
+
+                        <label th:for="${'reason-' + organization.accountId}">
+                            Motivo de la decisión
+                        </label>
+
+                        <textarea
+                                th:id="${'reason-' + organization.accountId}"
+                                name="reason"
+                                rows="3"
+                                maxlength="500"
+                                required>
+                        </textarea>
+
+                    </div>
+
+                    <div class="button-row">
+
+                        <button class="button button-primary"
+                                type="submit"
+                                name="decision"
+                                value="APPROVE">
+                            Aprobar
+                        </button>
+
+                        <button class="button button-secondary"
+                                type="submit"
+                                name="decision"
+                                value="REJECT">
+                            Rechazar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </article>
+
+        </section>
+
+        <section aria-labelledby="verified-title">
+
+            <h2 id="verified-title">Organizaciones verificadas</h2>
+
+            <div class="empty-state"
+                 th:if="${#lists.isEmpty(verifiedOrganizations)}">
+                <p>No hay organizaciones verificadas.</p>
+            </div>
+
+            <article class="review-card"
+                     th:each="organization : ${verifiedOrganizations}">
+
+                <h2 th:text="${organization.legalName}"></h2>
+
+                <dl class="review-details">
+
+                    <div>
+                        <dt>RUT</dt>
+                        <dd th:text="${organization.rutNormalized}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Correo electrónico</dt>
+                        <dd th:text="${organization.contactEmail}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Tipo</dt>
+                        <dd th:text="${organization.orgType}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Estado</dt>
+                        <dd>Verificada</dd>
+                    </div>
+
+                </dl>
+
+                <form class="review-form"
+                      th:action="@{/admin/organizaciones/{id}/revocar(id=${organization.accountId})}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <p class="field-help">
+                        Revocar la verificación impedirá que la organización
+                        publique contenido y cancelará sus actividades activas.
+                    </p>
+
+                    <div class="field">
+
+                        <label th:for="${'revoke-' + organization.accountId}">
+                            Motivo de revocación
+                        </label>
+
+                        <textarea
+                                th:id="${'revoke-' + organization.accountId}"
+                                name="reason"
+                                rows="3"
+                                maxlength="500"
+                                required>
+                        </textarea>
+
+                    </div>
+
+                    <button class="button button-secondary" type="submit">
+                        Revocar verificación
+                    </button>
+
+                </form>
+
+            </article>
+
+        </section>
+
+        <section aria-labelledby="rejected-title">
+
+            <h2 id="rejected-title">Organizaciones rechazadas</h2>
+
+            <div class="empty-state"
+                 th:if="${#lists.isEmpty(rejectedOrganizations)}">
+                <p>No hay organizaciones rechazadas.</p>
+            </div>
+
+            <article class="review-card"
+                     th:each="organization : ${rejectedOrganizations}">
+
+                <h2 th:text="${organization.legalName}"></h2>
+
+                <dl class="review-details">
+
+                    <div>
+                        <dt>RUT</dt>
+                        <dd th:text="${organization.rutNormalized}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Estado</dt>
+                        <dd>Rechazada</dd>
+                    </div>
+
+                </dl>
+
+            </article>
+
+        </section>
+
+        <section aria-labelledby="revoked-title">
+
+            <h2 id="revoked-title">Verificaciones revocadas</h2>
+
+            <div class="empty-state"
+                 th:if="${#lists.isEmpty(revokedOrganizations)}">
+                <p>No hay verificaciones revocadas.</p>
+            </div>
+
+            <article class="review-card"
+                     th:each="organization : ${revokedOrganizations}">
+
+                <h2 th:text="${organization.legalName}"></h2>
+
+                <dl class="review-details">
+
+                    <div>
+                        <dt>RUT</dt>
+                        <dd th:text="${organization.rutNormalized}"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Estado</dt>
+                        <dd>Verificación revocada</dd>
+                    </div>
+                </dl>
+            </article>
+        </section>
+    </section>
+</main>
+</body>
+</html>

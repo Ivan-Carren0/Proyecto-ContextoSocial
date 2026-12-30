@@ -283,7 +283,15 @@ class ActivityCreationTest {
 
     private Account saveOrganization(String email, OrganizationVerificationState verificationState) {
         Account account = saveOrganizationAccount(email);
-        organizationProfileRepository.saveAndFlush(new OrganizationProfile(account.getId(), verificationState));
+        organizationProfileRepository.saveAndFlush(
+                new OrganizationProfile(
+                        account.getId(),
+                        "Organización de prueba",
+                        "12345678-5",
+                        email,
+                        "Comunitaria",
+                        "Responsable de prueba",
+                        verificationState));
         return account;
     }
 

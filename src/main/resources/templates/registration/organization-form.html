@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a51b5b">
+    <title>Registro organizacional | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<main class="page-shell">
+
+    <header class="site-header">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+
+        <a class="text-link" th:href="@{/login}">
+            Iniciar sesión
+        </a>
+    </header>
+
+    <section class="form-card" aria-labelledby="page-title">
+
+        <p class="eyebrow">Registro organizacional</p>
+
+        <h1 id="page-title">Registra tu organización</h1>
+
+        <p class="intro">
+            Completa los datos de tu organización para solicitar su
+            revisión y autorización administrativa.
+        </p>
+
+        <form th:action="@{/registro/organizacion}"
+              th:object="${form}"
+              method="post">
+
+            <div class="field">
+                <label for="legalName">Nombre de la organización</label>
+
+                <input id="legalName"
+                       type="text"
+                       th:field="*{legalName}"
+                       autocomplete="organization"
+                       maxlength="150"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('legalName')}"
+                   th:errors="*{legalName}"
+                   role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="rut">RUT de la organización</label>
+
+                <input id="rut"
+                       type="text"
+                       th:field="*{rut}"
+                       placeholder="12.345.678-5"
+                       maxlength="20"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('rut')}"
+                   th:errors="*{rut}"
+                   role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="email">Correo electrónico</label>
+
+                <input id="email"
+                       type="email"
+                       th:field="*{email}"
+                       autocomplete="email"
+                       maxlength="254"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"
+                   role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="password">Contraseña</label>
+
+                <input id="password"
+                       name="password"
+                       type="password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       maxlength="64"
+                       required>
+
+                <p class="field-help">
+                    Utiliza al menos 8 caracteres.
+                </p>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('password')}"
+                   th:errors="*{password}"
+                   role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="orgType">Tipo de organización</label>
+
+                <select id="orgType"
+                        th:field="*{orgType}"
+                        required>
+
+                    <option value="">Selecciona una opción</option>
+
+                    <option th:each="type : ${organizationTypes}"
+                            th:value="${type}"
+                            th:text="${type}">
+                    </option>
+
+                </select>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('orgType')}"
+                   th:errors="*{orgType}"
+                   role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="responsibleName">Persona responsable</label>
+
+                <input id="responsibleName"
+                       type="text"
+                       th:field="*{responsibleName}"
+                       autocomplete="name"
+                       maxlength="150"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('responsibleName')}"
+                   th:errors="*{responsibleName}"
+                   role="alert"></p>
+            </div>
+
+            <button class="button button-primary button-wide"
+                    type="submit">
+                Enviar solicitud
+            </button>
+
+        </form>
+
+        <p>
+            <a class="text-link" th:href="@{/registro}">
+                Crear una cuenta personal
+            </a>
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>
