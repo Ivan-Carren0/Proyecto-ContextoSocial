@@ -13,6 +13,9 @@
     --success: #145d38;
 }
 
+html.text-size-medium { font-size: 1.125rem; }
+html.text-size-large { font-size: 1.25rem; }
+
 * { box-sizing: border-box; }
 
 body { margin: 0; min-width: 320px; }
@@ -61,6 +64,11 @@ input[type="checkbox"] { width: 1.25rem; min-height: 1.25rem; margin: 0; accent-
 .empty-state { margin-top: 1.25rem; }
 .activity-field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
 .activity-card textarea { resize: vertical; }
+.profile-details { display: grid; gap: .7rem; margin: 0 0 1rem; }
+.profile-details div { display: grid; grid-template-columns: minmax(8rem, .7fr) 1fr; gap: .75rem; }
+.profile-details dt { color: var(--muted); font-weight: 650; }
+.profile-details dd { margin: 0; overflow-wrap: anywhere; }
+.profile-public-link { margin-top: 1rem; text-align: center; }
 
 @media (min-width: 42rem) {
     .page-shell { padding-top: 1.5rem; }

@@ -5,6 +5,7 @@ import cl.entrenos.account.domain.AccountStatus;
 import cl.entrenos.account.domain.AccountType;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.account.security.AccountUserDetailsService;
+import cl.entrenos.account.service.OrganizationRegistrationOptionsProperties;
 import cl.entrenos.activity.domain.OrganizationProfile;
 import cl.entrenos.activity.domain.OrganizationVerificationState;
 import cl.entrenos.activity.persistence.OrganizationProfileRepository;
@@ -25,6 +26,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -42,6 +45,13 @@ class OrganizationRegistrationTest {
     private static final String EMAIL = "rf04@ejemplo.cl";
     private static final String SECOND_EMAIL = "rf04-second@ejemplo.cl";
     private static final String PASSWORD = "PruebaSegura123";
+    private static final List<String> EXPECTED_ORGANIZATION_TYPES = List.of(
+            "Salud",
+            "Municipal y servicios públicos",
+            "Comunitarias, culturales, educativas y deportivas",
+            "Fundaciones, ONG y clubes de personas mayores",
+            "Otros servicios comunitarios"
+    );
 
     @Autowired
     private MockMvc mockMvc;
@@ -57,6 +67,9 @@ class OrganizationRegistrationTest {
 
     @Autowired
     private AccountUserDetailsService userDetailsService;
+
+    @Autowired
+    private OrganizationRegistrationOptionsProperties registrationOptions;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -82,7 +95,14 @@ class OrganizationRegistrationTest {
 
         mockMvc.perform(get("/registro/organizacion"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("registration/organization-form"));
+                .andExpect(view().name("registration/organization-form"))
+                .andExpect(model().attribute("organizationTypes", EXPECTED_ORGANIZATION_TYPES))
+                .andExpect(result -> assertThat(result.getResponse().getContentAsString())
+                        .contains("Persona responsable", "id=\"responsibleName\"", "name=\"responsibleName\"")
+                        .containsPattern("(?s)<input(?=[^>]*id=\"responsibleName\")(?=[^>]*\\brequired(?:\\s|=|>))[^>]*>"));
+
+        assertThat(registrationOptions.getOrganizationTypes())
+                .containsExactlyElementsOf(EXPECTED_ORGANIZATION_TYPES);
     }
 
     @Test
@@ -116,6 +136,10 @@ class OrganizationRegistrationTest {
 
         assertThat(profile.getRutNormalized())
                 .isEqualTo("12345678-5");
+        assertThat(profile.getOrgType())
+                .isEqualTo("Salud");
+        assertThat(profile.getResponsibleName())
+                .isEqualTo("Responsable de prueba");
 
         assertThat(profile.getVerificationState())
                 .isEqualTo(OrganizationVerificationState.PENDING);
@@ -124,11 +148,38 @@ class OrganizationRegistrationTest {
                 .filteredOn(submission ->
                         submission.getOrganizationId().equals(account.getId()))
                 .singleElement()
-                .satisfies(submission ->
-                        assertThat(submission.getSubmittedFields())
-                                .doesNotContain(PASSWORD));
+                .satisfies(submission -> {
+                    assertThat(submission.getSubmittedFields())
+                            .doesNotContain(PASSWORD)
+                            .contains("\"responsibleName\":\"Responsable de prueba\"");
+                });
 
         verify(mailSender).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldAcceptAndPersistEveryConfiguredOrganizationType() throws Exception {
+
+        for (String organizationType : EXPECTED_ORGANIZATION_TYPES) {
+            mockMvc.perform(registration(EMAIL, "12345678-5", organizationType))
+                    .andExpect(status().is3xxRedirection());
+
+            Account account = accountRepository.findByEmailNormalized(EMAIL).orElseThrow();
+            OrganizationProfile profile = profileRepository.findById(account.getId()).orElseThrow();
+            assertThat(profile.getOrgType()).isEqualTo(organizationType);
+
+            jdbcTemplate.update("DELETE FROM account WHERE email_normalized = ?", EMAIL);
+        }
+    }
+
+    @Test
+    void shouldRequireResponsibleName() throws Exception {
+
+        mockMvc.perform(registration(EMAIL, "12345678-5", "Salud", null))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("form", "responsibleName"));
+
+        assertThat(accountRepository.existsByEmailNormalized(EMAIL)).isFalse();
     }
 
     @Test
@@ -199,13 +250,24 @@ class OrganizationRegistrationTest {
     private MockHttpServletRequestBuilder registration(
             String email, String rut, String orgType) {
 
-        return post("/registro/organizacion")
+        return registration(email, rut, orgType, "Responsable de prueba");
+    }
+
+    private MockHttpServletRequestBuilder registration(
+            String email, String rut, String orgType, String responsibleName) {
+
+        MockHttpServletRequestBuilder request = post("/registro/organizacion")
                 .with(csrf())
                 .param("legalName", "Organización de prueba")
                 .param("rut", rut)
                 .param("email", email)
                 .param("password", PASSWORD)
-                .param("orgType", orgType)
-                .param("responsibleName", "Responsable de prueba");
+                .param("orgType", orgType);
+
+        if (responsibleName != null) {
+            request.param("responsibleName", responsibleName);
+        }
+
+        return request;
     }
 }

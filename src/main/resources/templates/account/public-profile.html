@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:class="${textSizeClass}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a51b5b">
+    <title>Perfil público | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <header class="site-header">
+        <a class="brand" th:href="@{/}" aria-label="EntreNos, inicio">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+    </header>
+    <section class="form-card" aria-labelledby="page-title">
+        <p class="eyebrow">Perfil público</p>
+        <h1 id="page-title" th:text="${publicProfile.displayName}"></h1>
+        <dl class="profile-details">
+            <div>
+                <dt>Correo electrónico</dt>
+                <dd><a th:href="|mailto:${publicProfile.email}|" th:text="${publicProfile.email}"></a></dd>
+            </div>
+            <div th:if="${publicProfile.personalGoal != null and !#strings.isEmpty(publicProfile.personalGoal)}">
+                <dt>Objetivo personal</dt>
+                <dd th:text="${publicProfile.personalGoal}"></dd>
+            </div>
+            <div th:if="${publicProfile.commune != null and !#strings.isEmpty(publicProfile.commune)}">
+                <dt>Comuna</dt>
+                <dd th:text="${publicProfile.commune}"></dd>
+            </div>
+            <div th:if="${!#sets.isEmpty(publicProfile.interests)}">
+                <dt>Intereses</dt>
+                <dd>
+                    <span th:each="interest, iter : ${publicProfile.interests}">
+                        <span th:text="${interest}"></span><span th:if="${!iter.last}">, </span>
+                    </span>
+                </dd>
+            </div>
+        </dl>
+    </section>
+</main>
+</body>
+</html>
