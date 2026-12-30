@@ -8,47 +8,157 @@
 </head>
 <body>
 <main class="page-shell admin-shell">
-    <header class="site-header">
-        <a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true">●</span><span>EntreNos</span></a>
-        <form th:action="@{/logout}" method="post">
-            <button class="text-button" type="submit">Cerrar sesión</button>
-        </form>
-    </header>
-    <section aria-labelledby="page-title">
-        <p class="eyebrow">Panel de administración</p>
-        <h1 id="page-title">Cuentas personales pendientes</h1>
-        <p class="intro">Revisa los datos enviados y registra una decisión con su motivo.</p>
-        <p class="alert alert-error" role="alert" th:if="${reviewError}" th:text="${reviewError}"></p>
-        <p class="alert alert-success" role="status" th:if="${reviewSuccess}" th:text="${reviewSuccess}"></p>
 
-        <div class="empty-state" th:if="${#lists.isEmpty(pendingPeople)}">
+    <header class="site-header">
+
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="text-button" type="submit">
+                Cerrar sesión
+            </button>
+        </form>
+
+    </header>
+
+    <nav class="button-row" aria-label="Administración">
+
+        <a class="button button-primary"
+           th:href="@{/admin/personas/revision}"
+           aria-current="page">
+            Cuentas personales
+        </a>
+
+        <a class="button button-secondary"
+           th:href="@{/admin/organizaciones/revision}">
+            Organizaciones
+        </a>
+
+    </nav>
+
+    <section aria-labelledby="page-title">
+
+        <p class="eyebrow">Panel de administración</p>
+
+        <h1 id="page-title">Cuentas personales pendientes</h1>
+
+        <p class="intro">
+            Revisa los datos enviados y registra una decisión con su motivo.
+        </p>
+
+        <p class="alert alert-error"
+           role="alert"
+           th:if="${reviewError}"
+           th:text="${reviewError}">
+        </p>
+
+        <p class="alert alert-success"
+           role="status"
+           th:if="${reviewSuccess}"
+           th:text="${reviewSuccess}">
+        </p>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(pendingPeople)}">
+
             <h2>No hay solicitudes pendientes</h2>
+
             <p>Las nuevas solicitudes aparecerán aquí.</p>
+
         </div>
 
-        <article class="review-card" th:each="account : ${pendingPeople}">
-            <h2 th:text="${account.personProfile.displayName}">Nombre</h2>
+        <article class="review-card"
+                 th:each="account : ${pendingPeople}">
+
+            <h2 th:text="${account.personProfile.displayName}">
+                Nombre
+            </h2>
+
             <dl class="review-details">
-                <div><dt>Correo</dt><dd th:text="${account.emailNormalized}">persona@example.cl</dd></div>
-                <div><dt>Año de nacimiento</dt><dd th:text="${account.personProfile.birthYear}">1958</dd></div>
-                <div><dt>Intereses</dt><dd th:text="${#strings.setJoin(account.personProfile.interests, ', ')}">Caminatas</dd></div>
-                <div><dt>Objetivo</dt><dd th:text="${account.personProfile.personalGoal ?: 'Sin indicar'}">Conocer personas nuevas</dd></div>
-                <div><dt>Comuna</dt><dd th:text="${account.personProfile.commune ?: 'Sin indicar'}">Comuna</dd></div>
-                <div><dt>Correo verificado</dt><dd th:text="${account.emailVerified ? 'Sí' : 'No'}">No</dd></div>
+
+                <div>
+                    <dt>Correo</dt>
+                    <dd th:text="${account.emailNormalized}"></dd>
+                </div>
+
+                <div>
+                    <dt>Año de nacimiento</dt>
+                    <dd th:text="${account.personProfile.birthYear}"></dd>
+                </div>
+
+                <div>
+                    <dt>Intereses</dt>
+                    <dd th:text="${#strings.setJoin(account.personProfile.interests, ', ')}"></dd>
+                </div>
+
+                <div>
+                    <dt>Objetivo</dt>
+                    <dd th:text="${account.personProfile.personalGoal ?: 'Sin indicar'}"></dd>
+                </div>
+
+                <div>
+                    <dt>Comuna</dt>
+                    <dd th:text="${account.personProfile.commune ?: 'Sin indicar'}"></dd>
+                </div>
+
+                <div>
+                    <dt>Correo verificado</dt>
+                    <dd th:text="${account.emailVerified ? 'Sí' : 'No'}"></dd>
+                </div>
+
             </dl>
-            <form class="review-form" th:action="@{/admin/personas/{id}/decision(id=${account.id})}" method="post">
-                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <form class="review-form"
+                  th:action="@{/admin/personas/{id}/decision(id=${account.id})}"
+                  method="post">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
                 <div class="field">
-                    <label th:for="${'reason-' + account.id}">Motivo de la decisión</label>
-                    <textarea th:id="${'reason-' + account.id}" name="reason" rows="3" maxlength="500" required></textarea>
+
+                    <label th:for="${'reason-' + account.id}">
+                        Motivo de la decisión
+                    </label>
+
+                    <textarea
+                            th:id="${'reason-' + account.id}"
+                            name="reason"
+                            rows="3"
+                            maxlength="500"
+                            required>
+                    </textarea>
+
                 </div>
+
                 <div class="button-row">
-                    <button class="button button-primary" type="submit" name="decision" value="APPROVE">Aprobar</button>
-                    <button class="button button-secondary" type="submit" name="decision" value="REJECT">Rechazar</button>
+
+                    <button class="button button-primary"
+                            type="submit"
+                            name="decision"
+                            value="APPROVE">
+                        Aprobar
+                    </button>
+
+                    <button class="button button-secondary"
+                            type="submit"
+                            name="decision"
+                            value="REJECT">
+                        Rechazar
+                    </button>
+
                 </div>
+
             </form>
+
         </article>
+
     </section>
+
 </main>
 </body>
 </html>

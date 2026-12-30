@@ -9,7 +9,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
-
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -53,9 +52,11 @@ public class Account {
     protected Account() {
     }
 
-    private Account(UUID id, AccountType accountType, String emailNormalized, String passwordHash,
-                    AccountStatus status, boolean emailVerified, boolean adminApproved,
+    private Account(UUID id, AccountType accountType, String emailNormalized,
+                    String passwordHash, AccountStatus status,
+                    boolean emailVerified, boolean adminApproved,
                     OffsetDateTime createdAt) {
+
         this.id = id;
         this.accountType = accountType;
         this.emailNormalized = emailNormalized;
@@ -66,19 +67,29 @@ public class Account {
         this.createdAt = createdAt;
     }
 
-    public static Account pendingPerson(String normalizedEmail, String passwordHash, OffsetDateTime now) {
-        return new Account(UUID.randomUUID(), AccountType.PERSON, normalizedEmail, passwordHash,
-                AccountStatus.PENDING_REVIEW, false, false, now);
+    public static Account pendingPerson(String normalizedEmail, String passwordHash,
+                                        OffsetDateTime now) {
+
+        return new Account(UUID.randomUUID(), AccountType.PERSON,
+                normalizedEmail, passwordHash, AccountStatus.PENDING_REVIEW,
+                false, false, now);
     }
 
-    public static Account pendingOrganization(String normalizedEmail, String passwordHash, OffsetDateTime now) {
-        return new Account(UUID.randomUUID(), AccountType.ORGANIZATION, normalizedEmail, passwordHash,
-                AccountStatus.PENDING_REVIEW, false, false, now);
+    public static Account pendingOrganization(String normalizedEmail,
+                                              String passwordHash,
+                                              OffsetDateTime now) {
+
+        return new Account(UUID.randomUUID(), AccountType.ORGANIZATION,
+                normalizedEmail, passwordHash, AccountStatus.PENDING_REVIEW,
+                false, false, now);
     }
 
-    public static Account initialAdmin(String normalizedEmail, String passwordHash, OffsetDateTime now) {
-        return new Account(UUID.randomUUID(), AccountType.ADMIN, normalizedEmail, passwordHash,
-                AccountStatus.ACTIVE, true, true, now);
+    public static Account initialAdmin(String normalizedEmail, String passwordHash,
+                                       OffsetDateTime now) {
+
+        return new Account(UUID.randomUUID(), AccountType.ADMIN,
+                normalizedEmail, passwordHash, AccountStatus.ACTIVE,
+                true, true, now);
     }
 
     public void attachPersonProfile(PersonProfile profile) {
@@ -87,31 +98,82 @@ public class Account {
     }
 
     public void markEmailVerified(OffsetDateTime now) {
+
         if (status != AccountStatus.PENDING_REVIEW) {
-            throw new IllegalStateException("Solo una cuenta pendiente puede verificar su correo.");
+            throw new IllegalStateException(
+                    "Solo una cuenta pendiente puede verificar su correo."
+            );
         }
+
         emailVerified = true;
         activateIfEligible(now);
     }
 
     public void applyAdminDecision(ReviewDecision decision, OffsetDateTime now) {
-        if (accountType != AccountType.PERSON || status != AccountStatus.PENDING_REVIEW) {
-            throw new IllegalStateException("La cuenta no está pendiente de revisión personal.");
+
+        if (accountType != AccountType.PERSON
+                || status != AccountStatus.PENDING_REVIEW) {
+
+            throw new IllegalStateException(
+                    "La cuenta no está pendiente de revisión personal."
+            );
         }
+
         if (adminApproved) {
-            throw new IllegalStateException("La cuenta ya fue aprobada por administración.");
+            throw new IllegalStateException(
+                    "La cuenta ya fue aprobada por administración."
+            );
         }
+
         if (decision == ReviewDecision.REJECT) {
             adminApproved = false;
             status = AccountStatus.REJECTED;
             return;
         }
+
         adminApproved = true;
         activateIfEligible(now);
     }
 
+    public void applyOrganizationDecision(ReviewDecision decision) {
+
+        if (accountType != AccountType.ORGANIZATION
+                || status != AccountStatus.PENDING_REVIEW
+                || adminApproved) {
+
+            throw new IllegalStateException(
+                    "La organización no está pendiente de revisión."
+            );
+        }
+
+        if (decision == null) {
+            throw new IllegalArgumentException(
+                    "La decisión es obligatoria."
+            );
+        }
+
+        if (decision == ReviewDecision.APPROVE) {
+            adminApproved = true;
+            status = AccountStatus.ACTIVE;
+        } else {
+            adminApproved = false;
+            status = AccountStatus.REJECTED;
+        }
+    }
+
+    public boolean isEligibleForAccess() {
+
+        return status == AccountStatus.ACTIVE
+                && adminApproved
+                && (accountType == AccountType.ORGANIZATION || emailVerified);
+    }
+
     private void activateIfEligible(OffsetDateTime now) {
-        if (status == AccountStatus.PENDING_REVIEW && adminApproved && emailVerified) {
+
+        if (status == AccountStatus.PENDING_REVIEW
+                && adminApproved
+                && emailVerified) {
+
             status = AccountStatus.ACTIVE;
         }
     }
@@ -133,12 +195,15 @@ public class Account {
     }
 
     public void replacePasswordHash(String passwordHash) {
+
         if (status != AccountStatus.ACTIVE) {
             throw new IllegalStateException("Solo una cuenta activa puede cambiar su contraseña.");
         }
+
         if (passwordHash == null || passwordHash.isBlank()) {
             throw new IllegalArgumentException("El hash de contraseña no puede estar vacío.");
         }
+
         this.passwordHash = passwordHash;
     }
 

@@ -37,10 +37,18 @@ public class OrganizationProfile {
     @Column(name = "verification_state", nullable = false, length = 16)
     private OrganizationVerificationState verificationState;
 
-    protected OrganizationProfile() {}
+    protected OrganizationProfile() {
+    }
 
-    public OrganizationProfile(UUID accountId, String legalName, String rutNormalized, String contactEmail,
-            String orgType, String responsibleName, OrganizationVerificationState verificationState) {
+    public OrganizationProfile(
+            UUID accountId,
+            String legalName,
+            String rutNormalized,
+            String contactEmail,
+            String orgType,
+            String responsibleName,
+            OrganizationVerificationState verificationState) {
+
         this.accountId = accountId;
         this.legalName = legalName;
         this.rutNormalized = rutNormalized;
@@ -50,18 +58,64 @@ public class OrganizationProfile {
         this.verificationState = verificationState;
     }
 
-    public UUID getAccountId() {return accountId;}
+    public UUID getAccountId() {
+        return accountId;
+    }
 
-    public String getLegalName() {return legalName;}
+    public String getLegalName() {
+        return legalName;
+    }
 
-    public String getRutNormalized() {return rutNormalized;}
+    public String getRutNormalized() {
+        return rutNormalized;
+    }
 
-    public String getContactEmail() {return contactEmail;}
+    public String getContactEmail() {
+        return contactEmail;
+    }
 
-    public String getOrgType() {return orgType;}
+    public String getOrgType() {
+        return orgType;
+    }
 
-    public String getResponsibleName() {return responsibleName;}
+    public String getResponsibleName() {
+        return responsibleName;
+    }
 
-    public OrganizationVerificationState getVerificationState() {return verificationState;}
+    public OrganizationVerificationState getVerificationState() {
+        return verificationState;
+    }
 
+    public void approveVerification() {
+
+        if (verificationState != OrganizationVerificationState.PENDING) {
+            throw new IllegalStateException(
+                    "La organización no está pendiente de verificación."
+            );
+        }
+
+        verificationState = OrganizationVerificationState.VERIFIED;
+    }
+
+    public void rejectVerification() {
+
+        if (verificationState != OrganizationVerificationState.PENDING) {
+            throw new IllegalStateException(
+                    "La organización no está pendiente de verificación."
+            );
+        }
+
+        verificationState = OrganizationVerificationState.REJECTED;
+    }
+
+    public void revokeVerification() {
+
+        if (verificationState != OrganizationVerificationState.VERIFIED) {
+            throw new IllegalStateException(
+                    "La organización no tiene una verificación vigente."
+            );
+        }
+
+        verificationState = OrganizationVerificationState.REVOKED;
+    }
 }
