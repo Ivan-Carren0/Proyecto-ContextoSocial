@@ -14,7 +14,8 @@ public record PersonProfileView(
         String commune,
         Set<String> interests,
         TextSize textSize,
-        String supportNeeds) {
+        String supportNeeds,
+        boolean locationEnabled) {
 
     public PersonProfileView {
         interests = Set.copyOf(interests);

@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -36,6 +37,12 @@ public class PersonProfileForm {
     @Size(max = 2000, message = "Las necesidades de apoyo no pueden superar 2000 caracteres.")
     private String supportNeeds;
 
+    private boolean locationEnabled;
+
+    private BigDecimal approximateLatitude;
+
+    private BigDecimal approximateLongitude;
+
     public static PersonProfileForm from(PersonProfileView profile) {
         PersonProfileForm form = new PersonProfileForm();
         form.setDisplayName(profile.displayName());
@@ -45,12 +52,13 @@ public class PersonProfileForm {
         form.setInterests(profile.interests());
         form.setTextSize(profile.textSize());
         form.setSupportNeeds(profile.supportNeeds());
+        form.setLocationEnabled(profile.locationEnabled());
         return form;
     }
 
     public UpdatePersonProfileCommand toCommand() {
         return new UpdatePersonProfileCommand(displayName, birthYear, personalGoal, commune, interests,
-                textSize, supportNeeds);
+                textSize, supportNeeds, locationEnabled, approximateLatitude, approximateLongitude);
     }
 
     public String getDisplayName() { return displayName; }
@@ -69,4 +77,10 @@ public class PersonProfileForm {
     public void setTextSize(TextSize textSize) { this.textSize = textSize; }
     public String getSupportNeeds() { return supportNeeds; }
     public void setSupportNeeds(String supportNeeds) { this.supportNeeds = supportNeeds; }
+    public boolean isLocationEnabled() { return locationEnabled; }
+    public void setLocationEnabled(boolean locationEnabled) { this.locationEnabled = locationEnabled; }
+    public BigDecimal getApproximateLatitude() { return approximateLatitude; }
+    public void setApproximateLatitude(BigDecimal approximateLatitude) { this.approximateLatitude = approximateLatitude; }
+    public BigDecimal getApproximateLongitude() { return approximateLongitude; }
+    public void setApproximateLongitude(BigDecimal approximateLongitude) { this.approximateLongitude = approximateLongitude; }
 }

@@ -3,6 +3,7 @@ package cl.entrenos.account.service;
 import cl.entrenos.account.domain.Account;
 import cl.entrenos.account.domain.AccountStatus;
 import cl.entrenos.account.domain.AccountType;
+import cl.entrenos.account.domain.LocationCoordinates;
 import cl.entrenos.account.domain.PersonProfile;
 import cl.entrenos.account.domain.TextSize;
 import cl.entrenos.account.persistence.AccountRepository;
@@ -63,9 +64,10 @@ public class PersonProfileService {
     public PersonProfileView updateOwnProfile(String authenticatedEmail, UpdatePersonProfileCommand command) {
         Account account = requireOwnPerson(authenticatedEmail);
         PersonProfile profile = requireProfile(account);
-        ValidatedProfile validated = validate(command);
+        ValidatedProfile validated = validate(command, profile);
         profile.updateProfile(validated.displayName(), validated.birthYear(), validated.personalGoal(),
                 validated.commune(), validated.interests(), validated.textSize(), validated.supportNeeds());
+        profile.updateLocationPreference(validated.locationEnabled(), validated.locationCoordinates());
         profileRepository.saveAndFlush(profile);
         return ownView(account, profile);
     }
@@ -111,10 +113,10 @@ public class PersonProfileService {
     private static PersonProfileView ownView(Account account, PersonProfile profile) {
         return new PersonProfileView(account.getId(), account.getEmailNormalized(), profile.getDisplayName(),
                 profile.getBirthYear(), profile.getPersonalGoal(), profile.getCommune(), profile.getInterests(),
-                profile.getTextSize(), profile.getSupportNeeds());
+                profile.getTextSize(), profile.getSupportNeeds(), profile.isLocationEnabled());
     }
 
-    private ValidatedProfile validate(UpdatePersonProfileCommand command) {
+    private ValidatedProfile validate(UpdatePersonProfileCommand command, PersonProfile profile) {
         if (command == null) {
             throw invalid("displayName", "Completa los datos del perfil.");
         }
@@ -143,8 +145,32 @@ public class PersonProfileService {
         }
         String supportNeeds = optional(command.supportNeeds(), "supportNeeds", SUPPORT_NEEDS_MAX_LENGTH,
                 "Las necesidades de apoyo no pueden superar 2000 caracteres.");
+        LocationCoordinates locationCoordinates = locationCoordinates(command, profile);
         return new ValidatedProfile(displayName, command.birthYear(), personalGoal, commune,
-                Set.copyOf(interests), command.textSize(), supportNeeds);
+                Set.copyOf(interests), command.textSize(), supportNeeds, command.locationEnabled(),
+                locationCoordinates);
+    }
+
+    private static LocationCoordinates locationCoordinates(UpdatePersonProfileCommand command,
+                                                           PersonProfile profile) {
+        if (!command.locationEnabled()) {
+            return null;
+        }
+        if (command.approximateLatitude() == null && command.approximateLongitude() == null
+                && profile.isLocationEnabled()) {
+            try {
+                return new LocationCoordinates(profile.getApproximateLatitude(), profile.getApproximateLongitude());
+            } catch (IllegalArgumentException exception) {
+                throw invalid("locationEnabled",
+                        "La ubicación guardada no es válida. Solicítala nuevamente o desactívala.");
+            }
+        }
+        try {
+            return new LocationCoordinates(command.approximateLatitude(), command.approximateLongitude());
+        } catch (IllegalArgumentException exception) {
+            throw invalid("locationEnabled",
+                    "La ubicación no es válida. Solicítala nuevamente o desactívala para usar la comuna manual.");
+        }
     }
 
     private static String required(String value, String field, String requiredMessage,
@@ -175,6 +201,7 @@ public class PersonProfileService {
     }
 
     private record ValidatedProfile(String displayName, int birthYear, String personalGoal, String commune,
-                                    Set<String> interests, TextSize textSize, String supportNeeds) {
+                                    Set<String> interests, TextSize textSize, String supportNeeds,
+                                    boolean locationEnabled, LocationCoordinates locationCoordinates) {
     }
 }

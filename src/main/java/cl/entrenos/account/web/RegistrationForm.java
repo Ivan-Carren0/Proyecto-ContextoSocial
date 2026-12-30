@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -34,6 +35,12 @@ public class RegistrationForm {
 
     @Size(max = 100, message = "La comuna no puede superar 100 caracteres.")
     private String commune;
+
+    private boolean locationEnabled;
+
+    private BigDecimal approximateLatitude;
+
+    private BigDecimal approximateLongitude;
 
     public String getDisplayName() {
         return displayName;
@@ -89,5 +96,29 @@ public class RegistrationForm {
 
     public void setCommune(String commune) {
         this.commune = commune;
+    }
+
+    public boolean isLocationEnabled() {
+        return locationEnabled;
+    }
+
+    public void setLocationEnabled(boolean locationEnabled) {
+        this.locationEnabled = locationEnabled;
+    }
+
+    public BigDecimal getApproximateLatitude() {
+        return approximateLatitude;
+    }
+
+    public void setApproximateLatitude(BigDecimal approximateLatitude) {
+        this.approximateLatitude = approximateLatitude;
+    }
+
+    public BigDecimal getApproximateLongitude() {
+        return approximateLongitude;
+    }
+
+    public void setApproximateLongitude(BigDecimal approximateLongitude) {
+        this.approximateLongitude = approximateLongitude;
     }
 }
