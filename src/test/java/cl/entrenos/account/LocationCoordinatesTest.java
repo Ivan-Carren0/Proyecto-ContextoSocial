@@ -13,15 +13,24 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 class LocationCoordinatesTest {
 
     @Test
-    void approximateCoordinatesRoundToTwoDecimalPlaces() {
+    void approximateCoordinatesRoundToFourDecimalPlaces() {
         LocationCoordinates coordinates = new LocationCoordinates(
-                new BigDecimal("-38.735"), new BigDecimal("-72.586"));
+                new BigDecimal("-38.73504"), new BigDecimal("-72.58606"));
 
-        assertThat(coordinates.latitude()).isEqualByComparingTo("-38.74");
-        assertThat(coordinates.longitude()).isEqualByComparingTo("-72.59");
-        assertThat(coordinates.latitude().scale()).isEqualTo(2);
-        assertThat(coordinates.longitude().scale()).isEqualTo(2);
+        assertThat(coordinates.latitude()).isEqualByComparingTo("-38.7350");
+        assertThat(coordinates.longitude()).isEqualByComparingTo("-72.5861");
+        assertThat(coordinates.latitude().scale()).isEqualTo(4);
+        assertThat(coordinates.longitude().scale()).isEqualTo(4);
         assertThat(coordinates.toString()).isEqualTo("LocationCoordinates[redacted]");
+    }
+
+    @Test
+    void acceptsGeographicBoundariesAtFourDecimalPlaces() {
+        LocationCoordinates northEast = new LocationCoordinates(
+                new BigDecimal("90"), new BigDecimal("180"));
+
+        assertThat(northEast.latitude()).isEqualByComparingTo("90.0000");
+        assertThat(northEast.longitude()).isEqualByComparingTo("180.0000");
     }
 
     @Test
