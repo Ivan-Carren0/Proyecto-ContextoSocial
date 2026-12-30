@@ -1,15 +1,28 @@
 package cl.entrenos.config;
 
 import cl.entrenos.account.security.AccountUserDetailsService;
+import cl.entrenos.account.security.AccountTypeAuthenticationProvider;
+import cl.entrenos.account.security.AuthRateLimitService;
+import cl.entrenos.account.security.DatabaseSecurityContextRepository;
+import cl.entrenos.account.security.LoginAccountTypeDetails;
+import cl.entrenos.account.security.LoginAttemptLimitFilter;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.savedrequest.NullRequestCache;
 
 @Configuration
+@EnableConfigurationProperties(cl.entrenos.account.security.AuthRateLimitProperties.class)
 public class SecurityConfiguration {
 
     @Bean
@@ -18,26 +31,51 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    DaoAuthenticationProvider authenticationProvider(AccountUserDetailsService userDetailsService,
-                                                       PasswordEncoder passwordEncoder) {
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
-        provider.setPasswordEncoder(passwordEncoder);
-        return provider;
+    AuthenticationProvider authenticationProvider(AccountUserDetailsService userDetailsService,
+                                                    PasswordEncoder passwordEncoder) {
+        DaoAuthenticationProvider delegate = new DaoAuthenticationProvider(userDetailsService);
+        delegate.setPasswordEncoder(passwordEncoder);
+        return new AccountTypeAuthenticationProvider(delegate);
+    }
+
+    @Bean
+    CookieCsrfTokenRepository csrfTokenRepository(
+            @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookie) {
+        CookieCsrfTokenRepository repository = new CookieCsrfTokenRepository();
+        repository.setCookieCustomizer(cookie -> cookie.httpOnly(true).secure(secureCookie).sameSite("Lax").path("/"));
+        return repository;
     }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                            DaoAuthenticationProvider authenticationProvider) throws Exception {
+                                            AuthenticationProvider authenticationProvider,
+                                            AuthRateLimitService rateLimitService,
+                                            DatabaseSecurityContextRepository contextRepository,
+                                            CookieCsrfTokenRepository csrfTokenRepository) throws Exception {
         http.authenticationProvider(authenticationProvider)
+                .securityContext(context -> context.securityContextRepository(contextRepository))
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .requestCache(cache -> cache.requestCache(new NullRequestCache()))
+                .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/registro", "/registro/**", "/login", "/css/**", "/error").permitAll()
+                        .requestMatchers("/", "/registro", "/registro/**", "/login", "/recuperar-contrasena",
+                                "/restablecer-contrasena", "/css/**", "/error").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .defaultSuccessUrl("/admin/personas/revision", true)
+                        .authenticationDetailsSource(LoginAccountTypeDetails::new)
+                        .securityContextRepository(contextRepository)
+                        .successHandler((request, response, authentication) -> {
+                            rateLimitService.clearSuccessfulLogin(authentication.getName());
+                            String destination = authentication.getAuthorities().stream()
+                                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"))
+                                    ? "/admin/personas/revision" : "/cuenta/acceso";
+                            response.sendRedirect(request.getContextPath() + destination);
+                        })
                         .permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll())
+                .addFilterBefore(new LoginAttemptLimitFilter(rateLimitService), UsernamePasswordAuthenticationFilter.class)
                 .headers(headers -> headers
                         .contentSecurityPolicy(policy -> policy.policyDirectives(
                                 "default-src 'self'; style-src 'self'; img-src 'self' data:; "

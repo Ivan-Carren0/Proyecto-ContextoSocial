@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Actualización de contraseña | EntreNos</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><main class="page-shell"><section class="form-card result-card" aria-labelledby="page-title">
+    <p class="eyebrow">Recuperación de acceso</p>
+    <h1 id="page-title" th:if="${reset}">Contraseña actualizada</h1><h1 id="page-title" th:unless="${reset}">No se pudo actualizar la contraseña</h1>
+    <p th:if="${reset}">Ya puedes ingresar con tu contraseña nueva.</p><p th:unless="${reset}">El enlace puede haber vencido, haberse usado o no ser válido. Solicita uno nuevo para continuar.</p>
+    <a class="button button-primary button-wide" th:href="@{/login}">Volver al acceso</a>
+</section></main></body>
+</html>

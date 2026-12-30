@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crear contraseña nueva | EntreNos</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><main class="page-shell"><section class="form-card" aria-labelledby="page-title">
+    <p class="eyebrow">Recuperación de acceso</p><h1 id="page-title">Crea una contraseña nueva</h1>
+    <p class="intro">Usa al menos 8 caracteres y vuelve a escribir la contraseña para confirmarla.</p>
+    <form th:action="@{/restablecer-contrasena}" th:object="${form}" method="post" novalidate>
+        <input type="hidden" th:field="*{token}">
+        <div class="field"><label for="newPassword">Contraseña nueva</label><input id="newPassword" type="password" th:field="*{newPassword}" autocomplete="new-password" minlength="8" maxlength="64" required aria-describedby="password-help password-error"><p id="password-help" class="field-help">Usa entre 8 y 64 caracteres.</p><p id="password-error" class="field-error" th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}" role="alert"></p></div>
+        <div class="field"><label for="confirmPassword">Repite la contraseña nueva</label><input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password" maxlength="64" required aria-describedby="confirmPassword-error"><p id="confirmPassword-error" class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" role="alert"></p></div>
+        <button class="button button-primary button-wide" type="submit">Guardar contraseña</button>
+    </form>
+</section></main></body>
+</html>
