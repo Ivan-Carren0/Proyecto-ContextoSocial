@@ -203,6 +203,7 @@ class PersonProfileTest {
         mockMvc.perform(get("/personas/" + person.getId() + "/perfil"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("account/public-profile"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("publica@ejemplo.cl")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Persona Pública")))
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString(SUPPORT_NEEDS))))
@@ -210,11 +211,56 @@ class PersonProfileTest {
                         org.hamcrest.Matchers.not(org.hamcrest.Matchers.hasProperty("supportNeeds"))));
     }
 
+    @Test
+    @WithMockUser(username = "visitante@ejemplo.cl", roles = "PERSON")
+    void personalTextSizeAppliesAcrossViewsAndPublicProfileUsesViewersPreference() throws Exception {
+        saveActivePerson("visitante@ejemplo.cl", "Persona Visitante", null, TextSize.MEDIUM);
+        Account viewedPerson = saveActivePerson("perfil@ejemplo.cl", "Persona Perfil", null, TextSize.LARGE);
+
+        mockMvc.perform(get("/actividades/crear"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-medium\"")));
+
+        mockMvc.perform(get("/personas/" + viewedPerson.getId() + "/perfil"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-medium\"")));
+    }
+
+    @Test
+    @WithMockUser(username = "persona-sin-perfil@ejemplo.cl", roles = "PERSON")
+    void accountWithoutPersonalProfileUsesStandardTextSize() throws Exception {
+        OffsetDateTime now = OffsetDateTime.now();
+        Account personWithoutProfile = Account.pendingPerson("persona-sin-perfil@ejemplo.cl",
+                passwordEncoder.encode("clave-segura-prueba"), now);
+        personWithoutProfile.applyAdminDecision(ReviewDecision.APPROVE, now);
+        personWithoutProfile.markEmailVerified(now);
+        accountRepository.saveAndFlush(personWithoutProfile);
+
+        mockMvc.perform(get("/cuenta/acceso"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")));
+    }
+
+    @Test
+    @WithMockUser(username = "admin@ejemplo.cl", roles = "ADMIN")
+    void administrationViewUsesStandardTextSize() throws Exception {
+        accountRepository.saveAndFlush(Account.initialAdmin("admin@ejemplo.cl",
+                passwordEncoder.encode("clave-segura-prueba"), OffsetDateTime.now()));
+
+        mockMvc.perform(get("/admin/personas/revision"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")));
+    }
+
     private Account saveActivePerson(String email, String displayName, String supportNeeds) {
+        return saveActivePerson(email, displayName, supportNeeds, TextSize.STANDARD);
+    }
+
+    private Account saveActivePerson(String email, String displayName, String supportNeeds, TextSize textSize) {
         OffsetDateTime now = OffsetDateTime.now();
         Account account = Account.pendingPerson(email, passwordEncoder.encode("clave-segura-prueba"), now);
         account.attachPersonProfile(new PersonProfile(displayName, 1940, "Conocer personas nuevas", "Temuco",
-                Set.of("Lectura"), TextSize.STANDARD, supportNeeds));
+                Set.of("Lectura"), textSize, supportNeeds));
         account.applyAdminDecision(ReviewDecision.APPROVE, now);
         account.markEmailVerified(now);
         return accountRepository.saveAndFlush(account);

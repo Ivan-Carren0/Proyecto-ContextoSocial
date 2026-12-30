@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.Year;
-import java.util.Locale;
 import java.util.UUID;
 
 @Controller
@@ -67,19 +66,13 @@ public class PersonProfileController {
     private void addOwnProfileModel(Authentication authentication, Model model) {
         PersonProfileView profile = profileService.getOwnProfile(authentication.getName());
         model.addAttribute("profile", profile);
-        PersonProfileForm form;
         if (!model.containsAttribute("form")) {
-            form = PersonProfileForm.from(profile);
-            model.addAttribute("form", form);
-        } else {
-            form = (PersonProfileForm) model.asMap().get("form");
+            model.addAttribute("form", PersonProfileForm.from(profile));
         }
         model.addAttribute("interestOptions", InterestCatalog.options());
         model.addAttribute("personalGoalOptions", registrationOptions.getPersonalGoalOptions());
         model.addAttribute("communeOptions", registrationOptions.getCommuneOptions());
         model.addAttribute("textSizeOptions", TextSize.values());
         model.addAttribute("currentYear", Year.now().getValue());
-        TextSize textSize = form.getTextSize() == null ? profile.textSize() : form.getTextSize();
-        model.addAttribute("textSizeClass", "text-size-" + textSize.name().toLowerCase(Locale.ROOT));
     }
 }

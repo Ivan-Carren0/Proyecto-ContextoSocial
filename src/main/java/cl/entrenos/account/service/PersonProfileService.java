@@ -47,6 +47,18 @@ public class PersonProfileService {
         return ownView(account, requireProfile(account));
     }
 
+    @Transactional(readOnly = true)
+    public TextSize textSizeForViewer(String authenticatedEmail) {
+        if (authenticatedEmail == null || authenticatedEmail.isBlank()) {
+            return TextSize.STANDARD;
+        }
+        return accountRepository.findByEmailNormalized(EmailAddressNormalizer.normalize(authenticatedEmail))
+                .filter(PersonProfileService::isActivePerson)
+                .map(Account::getPersonProfile)
+                .map(PersonProfile::getTextSize)
+                .orElse(TextSize.STANDARD);
+    }
+
     @Transactional
     public PersonProfileView updateOwnProfile(String authenticatedEmail, UpdatePersonProfileCommand command) {
         Account account = requireOwnPerson(authenticatedEmail);
