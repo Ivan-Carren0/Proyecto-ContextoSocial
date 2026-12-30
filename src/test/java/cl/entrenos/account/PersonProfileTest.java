@@ -282,6 +282,32 @@ class PersonProfileTest {
 
     @Test
     @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
+    void personCanEnableAndSaveApproximateLocationFromOwnProfile() throws Exception {
+        Account person = saveActivePerson("persona@ejemplo.cl", "Ana Ejemplo", null);
+
+        mockMvc.perform(post("/perfil").with(csrf())
+                        .param("displayName", "Ana Ejemplo")
+                        .param("birthYear", "1940")
+                        .param("personalGoal", "Conocer personas nuevas")
+                        .param("commune", "Temuco")
+                        .param("interests", "Lectura")
+                        .param("textSize", "LARGE")
+                        .param("locationEnabled", "true")
+                        .param("approximateLatitude", "-38.735")
+                        .param("approximateLongitude", "-72.586"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/perfil"));
+
+        PersonProfile updated = profileRepository.findById(person.getId()).orElseThrow();
+        assertThat(updated.isLocationEnabled()).isTrue();
+        assertThat(updated.getApproximateLatitude()).isEqualByComparingTo("-38.74");
+        assertThat(updated.getApproximateLongitude()).isEqualByComparingTo("-72.59");
+        assertThat(updated.getCommune()).isEqualTo("Temuco");
+        assertThat(updated.getTextSize()).isEqualTo(TextSize.LARGE);
+    }
+
+    @Test
+    @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
     void profileRejectsIncompleteAndOutOfRangeLocationPairs() throws Exception {
         saveActivePerson("persona@ejemplo.cl", "Ana Ejemplo", null);
 
