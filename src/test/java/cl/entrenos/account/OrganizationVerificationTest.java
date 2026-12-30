@@ -16,6 +16,7 @@ import cl.entrenos.activity.persistence.ActivityRepository;
 import cl.entrenos.activity.persistence.OrganizationProfileRepository;
 import cl.entrenos.activity.service.ActivityCreationService;
 import cl.entrenos.activity.service.CreateActivityCommand;
+import cl.entrenos.activity.service.OrganizationActivitiesCancelledEvent;
 
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.AfterEach;
@@ -32,6 +33,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.event.ApplicationEvents;
+import org.springframework.test.context.event.RecordApplicationEvents;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -39,8 +42,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.regex.MatchResult;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -52,6 +58,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@RecordApplicationEvents
 class OrganizationVerificationTest {
 
     private static final String ADMIN_EMAIL = "admin-rf05@ejemplo.cl";
@@ -90,6 +97,9 @@ class OrganizationVerificationTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private ApplicationEvents applicationEvents;
 
     @MockitoBean
     private JavaMailSender mailSender;
@@ -149,6 +159,24 @@ class OrganizationVerificationTest {
                 .andExpect(view().name("admin/organization-review-queue"))
                 .andExpect(model().attributeExists("pendingOrganizations"))
                 .andExpect(model().attributeExists("verifiedOrganizations"));
+    }
+
+    @Test
+    @WithMockUser(username = ADMIN_EMAIL, roles = "ADMIN")
+    void organizationReviewQueueRendersCsrfTokenInEveryPostForm() throws Exception {
+
+        UUID organizationId = registerOrganization();
+
+        assertQueuePostFormsContainCsrfTokens(2);
+
+        verificationService.reviewOrganization(
+                organizationId,
+                ADMIN_EMAIL,
+                ReviewDecision.APPROVE,
+                "Antecedentes correctos"
+        );
+
+        assertQueuePostFormsContainCsrfTokens(2);
     }
 
     @Test
@@ -379,6 +407,16 @@ class OrganizationVerificationTest {
 
         assertThat(cancelledActivities).isEqualTo(1);
 
+        List<OrganizationActivitiesCancelledEvent> cancellationEvents =
+                applicationEvents.stream(OrganizationActivitiesCancelledEvent.class).toList();
+
+        assertThat(cancellationEvents)
+                .singleElement()
+                .satisfies(event -> {
+                    assertThat(event.organizationId()).isEqualTo(organizationId);
+                    assertThat(event.activityIds()).containsExactly(activity.getId());
+                });
+
         assertThat(profileRepository.findById(organizationId)
                 .orElseThrow()
                 .getVerificationState())
@@ -456,5 +494,26 @@ class OrganizationVerificationTest {
         form.setResponsibleName("Responsable de prueba");
 
         return registrationService.register(form);
+    }
+
+    private void assertQueuePostFormsContainCsrfTokens(int expectedFormCount) throws Exception {
+
+        String html = mockMvc.perform(get("/admin/organizaciones/revision"))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        List<String> forms = Pattern.compile("(?is)<form\\b.*?</form>")
+                .matcher(html)
+                .results()
+                .map(MatchResult::group)
+                .toList();
+
+        assertThat(forms).hasSize(expectedFormCount);
+        assertThat(forms).allSatisfy(form -> {
+            assertThat(form).contains("type=\"hidden\"");
+            assertThat(form).contains("name=\"_csrf\"");
+        });
     }
 }
