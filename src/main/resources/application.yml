@@ -82,9 +82,14 @@ entrenos:
       - Vilcún
       - Villarrica
   activities:
-    # Solo se conoce esta categoría visible en el prototipo. El catálogo queda configurable.
+    # Catálogo de producto acordado para esta entrega, configurable y validado en servidor.
     category-options:
       - Socialización
+      - Actividad física y bienestar
+      - Cultura y aprendizaje
+      - Recreación y tiempo libre
+      - Tecnología y vida digital
+      - Participación comunitaria y voluntariado
   access:
     password-reset-token-ttl: PT30M
     # Duración técnica configurable. No habilita el comportamiento de Recordar mis datos.

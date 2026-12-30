@@ -28,6 +28,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -90,6 +91,7 @@ class ActivityCreationTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Crear una actividad")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Socialización")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"_csrf\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Duración (minutos)")));
     }
 
@@ -105,6 +107,7 @@ class ActivityCreationTest {
     @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
     void validActivityIsPublishedWithConfiguredCapacityAndAccessibilityOptions() throws Exception {
         Account creator = saveActivePerson("persona@ejemplo.cl");
+        Account otherPerson = saveActivePerson("otra-persona@ejemplo.cl");
         LocalDate date = LocalDate.now(SANTIAGO).plusDays(2);
         LocalTime time = LocalTime.of(11, 0);
 
@@ -117,12 +120,14 @@ class ActivityCreationTest {
                         .param("durationMinutes", "90")
                         .param("capacity", "12")
                         .param("description", "Un encuentro para conversar.")
+                        .param("creatorAccountId", otherPerson.getId().toString())
                         .param("accessibilityOptions", "Acceso universal\nAcompañante"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/actividades/crear"));
 
         Activity activity = activityRepository.findAll().stream().findFirst().orElseThrow();
         assertThat(activity.getCreator().getId()).isEqualTo(creator.getId());
+        assertThat(activity.getCreator().getId()).isNotEqualTo(otherPerson.getId());
         assertThat(activity.getTitle()).isEqualTo("Conversación y café");
         assertThat(activity.getCategory()).isEqualTo("Socialización");
         assertThat(activity.getStatus()).isEqualTo(ActivityStatus.PUBLISHED);
@@ -179,6 +184,24 @@ class ActivityCreationTest {
 
     @Test
     @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
+    void activityCreationRequiresCsrfToken() throws Exception {
+        saveActivePerson("persona@ejemplo.cl");
+
+        mockMvc.perform(post("/actividades")
+                        .param("title", "Actividad")
+                        .param("category", "Socialización")
+                        .param("date", LocalDate.now(SANTIAGO).plusDays(2).toString())
+                        .param("time", "11:00")
+                        .param("location", "Centro comunitario")
+                        .param("durationMinutes", "60")
+                        .param("capacity", "10"))
+                .andExpect(status().isForbidden());
+
+        assertThat(activityRepository.count()).isZero();
+    }
+
+    @Test
+    @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
     void categoryOutsideConfiguredOptionsIsRejected() throws Exception {
         saveActivePerson("persona@ejemplo.cl");
 
@@ -198,18 +221,55 @@ class ActivityCreationTest {
     }
 
     @Test
+    @WithMockUser(username = "persona@ejemplo.cl", roles = "PERSON")
+    void allProductAgreedCategoriesAreAvailableAndAccepted() throws Exception {
+        List<String> categories = List.of(
+                "Socialización",
+                "Actividad física y bienestar",
+                "Cultura y aprendizaje",
+                "Recreación y tiempo libre",
+                "Tecnología y vida digital",
+                "Participación comunitaria y voluntariado"
+        );
+        saveActivePerson("persona@ejemplo.cl");
+
+        assertThat(activityCreationService.getCategoryOptions()).containsExactlyElementsOf(categories);
+
+        LocalDate date = LocalDate.now(SANTIAGO).plusDays(2);
+        for (int index = 0; index < categories.size(); index++) {
+            mockMvc.perform(post("/actividades").with(csrf())
+                            .param("title", "Actividad de categoría " + index)
+                            .param("category", categories.get(index))
+                            .param("date", date.toString())
+                            .param("time", "11:00")
+                            .param("location", "Centro comunitario")
+                            .param("durationMinutes", "60")
+                            .param("capacity", "10"))
+                    .andExpect(status().is3xxRedirection())
+                    .andExpect(redirectedUrl("/actividades/crear"));
+        }
+
+        assertThat(activityRepository.findAll())
+                .extracting(Activity::getCategory)
+                .containsExactlyElementsOf(categories);
+    }
+
+    @Test
     @WithMockUser(username = "pendiente@ejemplo.cl", roles = "PERSON")
     void pendingOrUnverifiedPersonCannotOpenTheCreationForm() throws Exception {
         accountRepository.saveAndFlush(Account.pendingPerson("pendiente@ejemplo.cl",
                 passwordEncoder.encode("clave-segura-prueba"), OffsetDateTime.now()));
 
         mockMvc.perform(get("/actividades/crear")).andExpect(status().isForbidden());
+        mockMvc.perform(post("/actividades").with(csrf())
+                        .param("capacity", "0"))
+                .andExpect(status().isForbidden());
         assertThat(activityRepository.count()).isZero();
     }
 
     @Test
     @WithMockUser(username = "admin@ejemplo.cl", roles = "ADMIN")
-    void administratorCannotCreateCommunityActivity() {
+    void administratorCannotCreateCommunityActivity() throws Exception {
         Account admin = Account.initialAdmin("admin@ejemplo.cl", passwordEncoder.encode("clave-segura-prueba"),
                 OffsetDateTime.now());
         accountRepository.saveAndFlush(admin);
@@ -217,6 +277,9 @@ class ActivityCreationTest {
         assertThatThrownBy(() -> activityCreationService.create(admin.getEmailNormalized(),
                 command(LocalDate.now(SANTIAGO).plusDays(2), LocalTime.NOON, 60, 10)))
                 .isInstanceOf(AccessDeniedException.class);
+        mockMvc.perform(post("/actividades").with(csrf())
+                        .param("capacity", "0"))
+                .andExpect(status().isForbidden());
         assertThat(activityRepository.count()).isZero();
     }
 
@@ -240,7 +303,10 @@ class ActivityCreationTest {
                 .andExpect(status().is3xxRedirection());
 
         assertThat(activityRepository.findAll()).singleElement()
-                .satisfies(activity -> assertThat(activity.getCreator().getId()).isEqualTo(creator.getId()));
+                .satisfies(activity -> {
+                    assertThat(activity.getCreator().getId()).isEqualTo(creator.getId());
+                    assertThat(activity.getCapacity()).isEqualTo(20);
+                });
     }
 
     @Test
@@ -249,6 +315,21 @@ class ActivityCreationTest {
         saveOrganization("organizacion@ejemplo.cl", OrganizationVerificationState.PENDING);
 
         mockMvc.perform(get("/actividades/crear")).andExpect(status().isForbidden());
+        mockMvc.perform(post("/actividades").with(csrf())
+                        .param("capacity", "0"))
+                .andExpect(status().isForbidden());
+        assertThat(activityRepository.count()).isZero();
+    }
+
+    @Test
+    @WithMockUser(username = "organizacion@ejemplo.cl", roles = "ORGANIZATION")
+    void organizationWithRevokedVerificationCannotOpenOrSubmitTheCreationForm() throws Exception {
+        saveOrganization("organizacion@ejemplo.cl", OrganizationVerificationState.REVOKED);
+
+        mockMvc.perform(get("/actividades/crear")).andExpect(status().isForbidden());
+        mockMvc.perform(post("/actividades").with(csrf())
+                        .param("capacity", "0"))
+                .andExpect(status().isForbidden());
         assertThat(activityRepository.count()).isZero();
     }
 

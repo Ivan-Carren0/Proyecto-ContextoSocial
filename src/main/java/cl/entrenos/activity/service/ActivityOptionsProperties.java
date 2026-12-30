@@ -10,7 +10,14 @@ import java.util.Objects;
 @ConfigurationProperties(prefix = "entrenos.activities")
 public class ActivityOptionsProperties {
 
-    private List<String> categoryOptions = List.of("Socialización");
+    private List<String> categoryOptions = List.of(
+            "Socialización",
+            "Actividad física y bienestar",
+            "Cultura y aprendizaje",
+            "Recreación y tiempo libre",
+            "Tecnología y vida digital",
+            "Participación comunitaria y voluntariado"
+    );
 
     public List<String> getCategoryOptions() {
         return categoryOptions;
