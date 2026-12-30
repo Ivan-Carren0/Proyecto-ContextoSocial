@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:entrenos-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  mail:
+    host: localhost
+    port: 2525
+entrenos:
+  app:
+    base-url: http://localhost:8080
+  mail:
+    from: pruebas@entrenos.local
+  registration:
+    verification-token-ttl: PT24H
+  admin:
+    bootstrap:
+      email: ""
+      password: ""
