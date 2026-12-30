@@ -14,6 +14,7 @@ import java.util.UUID;
 public interface OrganizationProfileRepository extends JpaRepository<OrganizationProfile, UUID> {
 
     boolean existsByAccountIdAndVerificationState(UUID accountId, OrganizationVerificationState verificationState);
+    boolean existsByRutNormalized(String rutNormalized);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select profile from OrganizationProfile profile where profile.accountId = :accountId")
