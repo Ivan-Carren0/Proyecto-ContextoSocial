@@ -25,8 +25,11 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.AccountNotEligibleException;
+import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityCancelledException;
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityFullException;
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityNotPublishedException;
+import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.CancellationClosedException;
+import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.EnrollmentNotFoundException;
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.RegistrationClosedException;
 
 @Service
@@ -89,6 +92,40 @@ public class ActivityEnrollmentService {
 
         int occupiedAfter = Math.toIntExact(occupiedBefore + 1);
         return new RegistrationResult(toResponse(enrollment, occupiedAfter, nowInstant), created);
+    }
+
+    @Transactional
+    public ActivityEnrollmentResponse cancelParticipation(String authenticatedEmail, UUID activityId) {
+        Account person = requireEligiblePerson(authenticatedEmail);
+        Activity activity = activityRepository.findByIdForUpdate(activityId)
+                .orElseThrow(ActivityNotFoundException::new);
+        ActivityEnrollment enrollment = enrollmentRepository.findByPerson_IdAndActivity_Id(person.getId(), activityId)
+                .orElseThrow(EnrollmentNotFoundException::new);
+
+        Instant nowInstant = clock.instant();
+        int occupiedSlots = Math.toIntExact(enrollmentRepository.countByActivity_IdAndStatus(
+                activityId, ActivityEnrollmentStatus.CONFIRMED));
+
+        if (enrollment.getStatus() == ActivityEnrollmentStatus.CANCELLED) {
+            return toResponse(enrollment, occupiedSlots, nowInstant);
+        }
+        if (activity.getStatus() == ActivityStatus.CANCELLED) {
+            throw new ActivityCancelledException();
+        }
+        if (activity.getStatus() != ActivityStatus.PUBLISHED) {
+            throw new ActivityNotPublishedException();
+        }
+
+        Instant cancellationDeadline = activity.getStartsAt().toInstant().minus(REGISTRATION_CUTOFF);
+        if (nowInstant.isAfter(cancellationDeadline)) {
+            throw new CancellationClosedException();
+        }
+
+        enrollment.markCancelled(OffsetDateTime.ofInstant(nowInstant, ZoneOffset.UTC));
+        enrollmentRepository.saveAndFlush(enrollment);
+        int occupiedAfter = Math.toIntExact(enrollmentRepository.countByActivity_IdAndStatus(
+                activityId, ActivityEnrollmentStatus.CONFIRMED));
+        return toResponse(enrollment, occupiedAfter, nowInstant);
     }
 
     @Transactional(readOnly = true)

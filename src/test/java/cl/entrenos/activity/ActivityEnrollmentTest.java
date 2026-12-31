@@ -298,6 +298,235 @@ class ActivityEnrollmentTest {
     }
 
     @Test
+    void eligiblePersonCanCancelOwnEnrollmentAndOwnListShowsReleasedCapacity() throws Exception {
+        Account person = saveActivePerson("cancelar-propia@ejemplo.cl");
+        Activity activity = saveActivity(person, BASE.plus(Duration.ofDays(1)), 2, "Participación cancelable");
+        mockMvc.perform(post(registrationUrl(activity))
+                        .with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(post(cancellationUrl(activity))
+                        .with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("CANCELLED"))
+                .andExpect(jsonPath("$.occupiedSlots").value(0))
+                .andExpect(jsonPath("$.availableSlots").value(2));
+
+        mockMvc.perform(get("/api/mi/inscripciones")
+                        .with(user(person.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].status").value("CANCELLED"))
+                .andExpect(jsonPath("$[0].occupiedSlots").value(0))
+                .andExpect(jsonPath("$[0].availableSlots").value(2))
+                .andExpect(jsonPath("$[0].needsSoonIndicator").value(false))
+                .andExpect(jsonPath("$[0].reminderUnread").value(false));
+
+        assertThat(enrollmentRepository.countByActivity_IdAndStatus(
+                activity.getId(), ActivityEnrollmentStatus.CONFIRMED)).isZero();
+        assertThat(activityRepository.findById(activity.getId())).get()
+                .extracting(Activity::getCapacity, Activity::getStatus)
+                .containsExactly(2, ActivityStatus.PUBLISHED);
+    }
+
+    @Test
+    void cancellationRequiresSessionCsrfAndEligiblePersonalOwner() throws Exception {
+        Account person = saveActivePerson("cancelar-dueña@ejemplo.cl");
+        Account other = saveActivePerson("cancelar-ajena@ejemplo.cl");
+        Account organization = saveActiveOrganization("cancelar-org@ejemplo.cl");
+        Account admin = accountRepository.saveAndFlush(
+                Account.initialAdmin("cancelar-admin@ejemplo.cl", "hash", now()));
+        Activity activity = saveActivity(person, BASE.plus(Duration.ofDays(1)), 3, "Autorización de cancelación");
+        enrollmentService.register(person.getEmailNormalized(), activity.getId());
+
+        mockMvc.perform(post(cancellationUrl(activity)).with(csrf()))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.code").value("AUTHENTICATION_REQUIRED"));
+
+        mockMvc.perform(post(cancellationUrl(activity))
+                        .with(user(person.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("REQUEST_FORBIDDEN"));
+
+        for (Account account : List.of(organization, admin)) {
+            mockMvc.perform(post(cancellationUrl(activity))
+                            .with(user(account.getEmailNormalized()).roles(account.getAccountType().name()))
+                            .with(csrf()))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.code").value("ACCOUNT_NOT_ELIGIBLE"));
+        }
+
+        mockMvc.perform(post(cancellationUrl(activity))
+                        .with(user(other.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("ENROLLMENT_NOT_FOUND"));
+
+        assertThat(enrollmentRepository.findByPerson_IdAndActivity_Id(person.getId(), activity.getId()))
+                .get().extracting(ActivityEnrollment::getStatus).isEqualTo(ActivityEnrollmentStatus.CONFIRMED);
+    }
+
+    @Test
+    void cancellationAcceptsExactTwoHourInstantAndRejectsOneSecondAfterAcrossOffsets() throws Exception {
+        Account exactPerson = saveActivePerson("cancelar-exacto@ejemplo.cl");
+        Account latePerson = saveActivePerson("cancelar-tarde@ejemplo.cl");
+        Instant startsAt = BASE.plus(Duration.ofHours(8));
+        Activity exactActivity = saveActivity(exactPerson,
+                OffsetDateTime.ofInstant(startsAt, ZoneOffset.ofHours(5)), 2, "Límite exacto");
+        Activity lateActivity = saveActivity(latePerson,
+                OffsetDateTime.ofInstant(startsAt, ZoneOffset.ofHours(-7)), 2, "Límite vencido");
+        enrollmentService.register(exactPerson.getEmailNormalized(), exactActivity.getId());
+        enrollmentService.register(latePerson.getEmailNormalized(), lateActivity.getId());
+
+        clock.setInstant(startsAt.minus(Duration.ofHours(2)));
+        mockMvc.perform(post(cancellationUrl(exactActivity))
+                        .with(user(exactPerson.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("CANCELLED"));
+
+        clock.setInstant(startsAt.minus(Duration.ofHours(2)).plusSeconds(1));
+        mockMvc.perform(post(cancellationUrl(lateActivity))
+                        .with(user(latePerson.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("CANCELLATION_CLOSED"));
+        assertThat(enrollmentRepository.findByPerson_IdAndActivity_Id(latePerson.getId(), lateActivity.getId()))
+                .get().extracting(ActivityEnrollment::getStatus).isEqualTo(ActivityEnrollmentStatus.CONFIRMED);
+    }
+
+    @Test
+    void missingEnrollmentAndCancelledActivityAreRejectedWithoutChangingConfirmedEnrollment() throws Exception {
+        Account person = saveActivePerson("cancelar-error@ejemplo.cl");
+        Activity withoutEnrollment = saveActivity(person, BASE.plus(Duration.ofDays(1)), 2, "Sin inscripción");
+        mockMvc.perform(post(cancellationUrl(withoutEnrollment))
+                        .with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("ENROLLMENT_NOT_FOUND"));
+
+        Activity cancelled = saveActivity(person, BASE.plus(Duration.ofDays(1)), 2, "Actividad cancelada");
+        enrollmentService.register(person.getEmailNormalized(), cancelled.getId());
+        jdbcTemplate.update("update activity set status = ? where id = ?",
+                ActivityStatus.CANCELLED.name(), cancelled.getId());
+
+        mockMvc.perform(post(cancellationUrl(cancelled))
+                        .with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("ACTIVITY_CANCELLED"));
+        assertThat(enrollmentRepository.findByPerson_IdAndActivity_Id(person.getId(), cancelled.getId()))
+                .get().extracting(ActivityEnrollment::getStatus).isEqualTo(ActivityEnrollmentStatus.CONFIRMED);
+        assertThat(enrollmentRepository.countByActivity_IdAndStatus(
+                cancelled.getId(), ActivityEnrollmentStatus.CONFIRMED)).isEqualTo(1);
+    }
+
+    @Test
+    void repeatedCancellationIsIdempotentAndAnotherPersonCanUseTheReleasedSeat() throws Exception {
+        Account first = saveActivePerson("primer-cupo@ejemplo.cl");
+        Account second = saveActivePerson("segundo-cupo@ejemplo.cl");
+        Activity activity = saveActivity(first, BASE.plus(Duration.ofDays(1)), 1, "Cupo liberado");
+        enrollmentService.register(first.getEmailNormalized(), activity.getId());
+
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mockMvc.perform(post(cancellationUrl(activity))
+                            .with(user(first.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.status").value("CANCELLED"))
+                    .andExpect(jsonPath("$.occupiedSlots").value(0))
+                    .andExpect(jsonPath("$.availableSlots").value(1));
+        }
+
+        mockMvc.perform(post(registrationUrl(activity))
+                        .with(user(second.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.status").value("CONFIRMED"))
+                .andExpect(jsonPath("$.occupiedSlots").value(1))
+                .andExpect(jsonPath("$.availableSlots").value(0));
+
+        assertThat(enrollmentRepository.countByActivity_IdAndStatus(
+                activity.getId(), ActivityEnrollmentStatus.CONFIRMED)).isEqualTo(1);
+        assertThat(enrollmentRepository.findByPerson_IdAndActivity_Id(first.getId(), activity.getId()))
+                .get().extracting(ActivityEnrollment::getStatus).isEqualTo(ActivityEnrollmentStatus.CANCELLED);
+        assertThat(activityRepository.findById(activity.getId())).get()
+                .extracting(Activity::getCapacity, Activity::getStatus)
+                .containsExactly(1, ActivityStatus.PUBLISHED);
+    }
+
+    @Test
+    void concurrentCancellationRequestsReleaseExactlyOneConfirmedSeat() throws Exception {
+        Account first = saveActivePerson("cancelar-paralelo@ejemplo.cl");
+        Account second = saveActivePerson("conservar-cupo@ejemplo.cl");
+        Activity activity = saveActivity(first, BASE.plus(Duration.ofDays(1)), 2, "Cancelación concurrente");
+        enrollmentService.register(first.getEmailNormalized(), activity.getId());
+        enrollmentService.register(second.getEmailNormalized(), activity.getId());
+
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        CountDownLatch ready = new CountDownLatch(2);
+        CountDownLatch start = new CountDownLatch(1);
+        try {
+            List<Future<cl.entrenos.activity.service.ActivityEnrollmentResponse>> results = List.of(
+                    executor.submit(() -> cancelConcurrently(first, activity, ready, start)),
+                    executor.submit(() -> cancelConcurrently(first, activity, ready, start)));
+            assertThat(ready.await(5, TimeUnit.SECONDS)).isTrue();
+            start.countDown();
+
+            List<cl.entrenos.activity.service.ActivityEnrollmentResponse> responses = new ArrayList<>();
+            for (Future<cl.entrenos.activity.service.ActivityEnrollmentResponse> result : results) {
+                responses.add(result.get(10, TimeUnit.SECONDS));
+            }
+            assertThat(responses).allSatisfy(response -> {
+                assertThat(response.status()).isEqualTo(ActivityEnrollmentStatus.CANCELLED);
+                assertThat(response.occupiedSlots()).isEqualTo(1);
+                assertThat(response.availableSlots()).isEqualTo(1);
+            });
+            assertThat(enrollmentRepository.countByActivity_IdAndStatus(
+                    activity.getId(), ActivityEnrollmentStatus.CONFIRMED)).isEqualTo(1);
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    @Test
+    void cancelledParticipationStopsRemindersAndDoesNotSuppressOtherRevocationEmails() throws Exception {
+        Account organization = saveActiveOrganization("org-cancelacion-rf15@ejemplo.cl");
+        Account cancelledPerson = saveActivePerson("persona-cancelada-rf15@ejemplo.cl");
+        Account confirmedPerson = saveActivePerson("persona-confirmada-rf15@ejemplo.cl");
+        Instant startsAt = BASE.plus(Duration.ofHours(3));
+        Activity activity = saveActivity(organization, startsAt, 3, "Avisos tras cancelar participación");
+        enrollmentService.register(cancelledPerson.getEmailNormalized(), activity.getId());
+        enrollmentService.register(confirmedPerson.getEmailNormalized(), activity.getId());
+        clock.setInstant(startsAt.minus(Duration.ofHours(2)));
+
+        mockMvc.perform(get("/api/mi/inscripciones/recordatorios")
+                        .with(user(cancelledPerson.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pendingCount").value(1));
+        mockMvc.perform(post(cancellationUrl(activity))
+                        .with(user(cancelledPerson.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("CANCELLED"));
+        mockMvc.perform(get("/api/mi/inscripciones/recordatorios")
+                        .with(user(cancelledPerson.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pendingCount").value(0));
+        mockMvc.perform(get("/api/mi/inscripciones/recordatorios")
+                        .with(user(confirmedPerson.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pendingCount").value(1));
+
+        TransactionTemplate transactionTemplate = new TransactionTemplate(transactionManager);
+        transactionTemplate.executeWithoutResult(status -> {
+            jdbcTemplate.update("update activity set status = ? where id = ?",
+                    ActivityStatus.CANCELLED.name(), activity.getId());
+            eventPublisher.publishEvent(new OrganizationActivitiesCancelledEvent(
+                    organization.getId(), List.of(activity.getId()), now()));
+        });
+
+        org.mockito.ArgumentCaptor<SimpleMailMessage> messages =
+                org.mockito.ArgumentCaptor.forClass(SimpleMailMessage.class);
+        verify(mailSender).send(messages.capture());
+        assertThat(messages.getValue().getTo()).containsExactly(confirmedPerson.getEmailNormalized());
+        assertThat(messages.getValue().getText()).contains(activity.getTitle());
+        assertThat(messages.getValue().getTo()).doesNotContain(cancelledPerson.getEmailNormalized());
+    }
+
+    @Test
     void reminderStartsAtTwoHoursInclusiveCanBeMarkedSeenAndEndsAtActivityStart() throws Exception {
         Account person = saveActivePerson("recordatorio@ejemplo.cl");
         Instant activityStart = BASE.plus(Duration.ofHours(3));
@@ -469,6 +698,15 @@ class ActivityEnrollmentTest {
         }
     }
 
+    private cl.entrenos.activity.service.ActivityEnrollmentResponse cancelConcurrently(
+            Account person, Activity activity, CountDownLatch ready, CountDownLatch start) throws Exception {
+        ready.countDown();
+        if (!start.await(5, TimeUnit.SECONDS)) {
+            throw new IllegalStateException("No se liberó la barrera de inicio.");
+        }
+        return enrollmentService.cancelParticipation(person.getEmailNormalized(), activity.getId());
+    }
+
     private void assertReminderIsAbsent(Account person) throws Exception {
         mockMvc.perform(get("/api/mi/inscripciones/recordatorios")
                         .with(user(person.getEmailNormalized()).roles("PERSON")))
@@ -509,6 +747,10 @@ class ActivityEnrollmentTest {
 
     private static String registrationUrl(Activity activity) {
         return "/api/actividades/" + activity.getId() + "/inscripcion";
+    }
+
+    private static String cancellationUrl(Activity activity) {
+        return "/api/mi/inscripciones/" + activity.getId() + "/cancelacion";
     }
 
     @TestConfiguration(proxyBeanMethods = false)

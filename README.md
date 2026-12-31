@@ -56,13 +56,14 @@ RF-14 expone operaciones JSON protegidas por la sesión de la aplicación. La id
 | --- | --- |
 | `GET /api/csrf` | Devuelve `headerName`, `parameterName` y `token` para las escrituras protegidas. |
 | `POST /api/actividades/{activityId}/inscripcion` | Confirma la inscripción antes del límite T−2 h si la actividad está publicada y tiene cupos. Una repetición devuelve la inscripción existente. |
-| `GET /api/mi/inscripciones` | Lista las inscripciones de la persona autenticada, incluidas las canceladas si se agregan en el futuro. |
+| `GET /api/mi/inscripciones` | Lista las inscripciones de la persona autenticada, incluidas las canceladas, con estado y cupos calculados en tiempo de consulta. |
+| `POST /api/mi/inscripciones/{activityId}/cancelacion` | Cancela la inscripción propia hasta T−2 h inclusive. Repetir la operación devuelve estado `CANCELLED`; el cupo se libera y puede ocuparlo otra persona. |
 | `GET /api/mi/inscripciones/recordatorios` | Devuelve `{ "pendingCount": n }` para recordatorios vigentes sin ver. |
 | `POST /api/mi/inscripciones/recordatorios/vistos` | Marca como vistos los recordatorios vigentes y devuelve `{ "markedCount": n }`. |
 
-Las escrituras deben enviar el token CSRF en el encabezado indicado por `GET /api/csrf` y conservar la cookie de sesión. Las respuestas de inscripción y de listado incluyen `enrollmentId`, `status`, un resumen de actividad (`id`, `title`, `category`, `startsAt`, `durationMinutes`, `capacity`, `location`, `commune`), `occupiedSlots`, `availableSlots`, `needsSoonIndicator` y `reminderUnread`. Los cupos ocupados cuentan solo inscripciones `CONFIRMED`.
+Las escrituras deben enviar el token CSRF en el encabezado indicado por `GET /api/csrf` y conservar la cookie de sesión. Las respuestas de inscripción, cancelación y listado incluyen `enrollmentId`, `status`, un resumen de actividad (`id`, `title`, `category`, `startsAt`, `durationMinutes`, `capacity`, `location`, `commune`), `occupiedSlots`, `availableSlots`, `needsSoonIndicator` y `reminderUnread`. Los cupos ocupados cuentan solo inscripciones `CONFIRMED`.
 
-Los errores JSON incluyen `code` y `message`. La API responde 401 para una sesión ausente, 403 para una cuenta no elegible o una escritura rechazada por autorización/CSRF, 404 para una actividad inexistente, y 409 para una actividad no publicada, llena o fuera de plazo. Las inscripciones y los recordatorios usan V12. El punto de recordatorio está vigente desde T−2 h, inclusive, hasta el inicio, exclusivo, y solo para inscripciones confirmadas a actividades publicadas.
+Los errores JSON incluyen `code` y `message`. La API responde 401 para una sesión ausente, 403 para una cuenta no elegible o una escritura rechazada por autorización/CSRF, 404 para una actividad o inscripción propia inexistente, y 409 para una actividad no publicada o cancelada, cupos llenos, o un plazo de inscripción/cancelación vencido. Las inscripciones, cancelaciones y recordatorios usan V12. El punto de recordatorio está vigente desde T−2 h, inclusive, hasta el inicio, exclusivo, y solo para inscripciones confirmadas a actividades publicadas.
 
 Después del commit del evento de revocación de verificación organizacional, se agrupan por persona las actividades canceladas con inscripciones confirmadas y se envía un correo por persona. Las actividades guardadas de RF-13 no cuentan como inscripciones.
 
