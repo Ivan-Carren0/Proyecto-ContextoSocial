@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -50,6 +51,15 @@ public class Activity {
     @Column(name = "location_text", nullable = false, length = 200)
     private String location;
 
+    @Column(length = 100)
+    private String commune;
+
+    @Column(name = "location_latitude", precision = 6, scale = 4)
+    private BigDecimal locationLatitude;
+
+    @Column(name = "location_longitude", precision = 7, scale = 4)
+    private BigDecimal locationLongitude;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
             name = "activity_accessibility_option",
@@ -80,6 +90,24 @@ public class Activity {
             Set<String> accessibilityOptions,
             OffsetDateTime createdAt) {
 
+        this(creator, title, category, description, startsAt, durationMinutes, capacity,
+                location, accessibilityOptions, createdAt, null, null);
+    }
+
+    public Activity(
+            Account creator,
+            String title,
+            String category,
+            String description,
+            OffsetDateTime startsAt,
+            int durationMinutes,
+            int capacity,
+            String location,
+            Set<String> accessibilityOptions,
+            OffsetDateTime createdAt,
+            String commune,
+            ActivityCoordinates coordinates) {
+
         this.id = UUID.randomUUID();
         this.creator = creator;
         this.title = title;
@@ -89,6 +117,9 @@ public class Activity {
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
         this.location = location;
+        this.commune = commune;
+        this.locationLatitude = coordinates == null ? null : coordinates.latitude();
+        this.locationLongitude = coordinates == null ? null : coordinates.longitude();
 
         this.accessibilityOptions = accessibilityOptions == null
                 ? new LinkedHashSet<>()
@@ -147,6 +178,18 @@ public class Activity {
 
     public String getLocation() {
         return location;
+    }
+
+    public String getCommune() {
+        return commune;
+    }
+
+    public BigDecimal getLocationLatitude() {
+        return locationLatitude;
+    }
+
+    public BigDecimal getLocationLongitude() {
+        return locationLongitude;
     }
 
     public Set<String> getAccessibilityOptions() {

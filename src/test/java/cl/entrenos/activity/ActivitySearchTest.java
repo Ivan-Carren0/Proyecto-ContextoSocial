@@ -1,0 +1,340 @@
+package cl.entrenos.activity;
+
+import cl.entrenos.account.domain.Account;
+import cl.entrenos.account.domain.LocationCoordinates;
+import cl.entrenos.account.domain.PersonProfile;
+import cl.entrenos.account.domain.ReviewDecision;
+import cl.entrenos.account.persistence.AccountRepository;
+import cl.entrenos.activity.domain.Activity;
+import cl.entrenos.activity.domain.ActivityCoordinates;
+import cl.entrenos.activity.persistence.ActivityRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:entrenos-activity-search-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE")
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class ActivitySearchTest {
+
+    private static final ZoneId SANTIAGO = ZoneId.of("America/Santiago");
+
+    @Autowired private AccountRepository accountRepository;
+    @Autowired private ActivityRepository activityRepository;
+    @Autowired private PasswordEncoder passwordEncoder;
+    @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired private MockMvc mockMvc;
+    @Autowired private Clock clock;
+
+    @BeforeEach
+    @AfterEach
+    void clearData() {
+        jdbcTemplate.update("delete from activity_accessibility_option");
+        jdbcTemplate.update("delete from activity");
+        jdbcTemplate.update("delete from organization_profile");
+        jdbcTemplate.update("delete from account_token");
+        jdbcTemplate.update("delete from account_session");
+        jdbcTemplate.update("delete from admin_account_review");
+        jdbcTemplate.update("delete from person_profile_interest");
+        jdbcTemplate.update("delete from person_profile");
+        jdbcTemplate.update("delete from auth_rate_limit");
+        jdbcTemplate.update("delete from account");
+    }
+
+    @Test
+    void flywayAppliesV1ThroughV9AndCreatesOptionalStructuredActivityLocation() {
+        List<String> versions = jdbcTemplate.queryForList("""
+                select version from flyway_schema_history
+                where success = true and version is not null order by installed_rank
+                """, String.class);
+
+        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9");
+        assertThat(jdbcTemplate.queryForObject("""
+                select count(*) from information_schema.columns
+                where lower(table_name) = 'activity'
+                  and lower(column_name) in ('commune', 'location_latitude', 'location_longitude')
+                """, Integer.class)).isEqualTo(3);
+        assertThat(jdbcTemplate.queryForObject("""
+                select count(*) from information_schema.table_constraints
+                where lower(table_name) = 'activity' and lower(constraint_name) in
+                  ('ck_activity_location_coordinate_pair', 'ck_activity_location_coordinate_ranges')
+                """, Integer.class)).isEqualTo(2);
+        assertThat(jdbcTemplate.queryForObject("""
+                select count(*) from information_schema.indexes
+                where lower(index_name) in ('ix_activity_status_starts_at', 'ix_activity_commune_starts_at')
+                """, Integer.class)).isEqualTo(2);
+    }
+
+    @Test
+    void anonymousVisitorsCanSearchAndThePageRendersAllFiltersWithoutPrices() throws Exception {
+        Activity activity = saveActivity("Encuentro de conversación", "Socialización", "Temuco",
+                LocalDate.now(clock.withZone(SANTIAGO)), null, null);
+
+        mockMvc.perform(get("/actividades"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("activity/search"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Buscar por texto")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Todas")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Hoy")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Esta semana")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Cercanía (km)")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(activity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Precio"))))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")));
+    }
+
+    @Test
+    void textDateCategoryAndCommuneFiltersCombineAndBlankTextIsIgnored() throws Exception {
+        LocalDate today = LocalDate.now(clock.withZone(SANTIAGO));
+        Activity matching = saveActivity("Caminata tranquila", "Actividad física y bienestar", "Temuco",
+                today, null, null);
+        saveActivity("Caminata tranquila", "Actividad física y bienestar", "Villarrica", today, null, null);
+        saveActivity("Caminata tranquila", "Cultura y aprendizaje", "Temuco", today, null, null);
+        saveActivity("Caminata tranquila", "Actividad física y bienestar", "Temuco", today.plusDays(2), null, null);
+
+        var combinedSearch = mockMvc.perform(get("/actividades")
+                        .param("q", "  CAMINATA  ")
+                        .param("category", "Actividad física y bienestar")
+                        .param("date", "today")
+                        .param("commune", "Temuco"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(matching.getTitle())))
+                .andReturn();
+        assertThat((Page<?>) combinedSearch.getModelAndView().getModel().get("results")).hasSize(1);
+
+        mockMvc.perform(get("/actividades").param("q", "   "))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Caminata tranquila")));
+    }
+
+    @Test
+    void todayAndWeekFiltersUseChileDateBoundariesAndExcludeCancelledActivities() throws Exception {
+        LocalDate today = LocalDate.now(clock.withZone(SANTIAGO));
+        Activity todayActivity = saveActivity("Actividad de hoy", "Socialización", null,
+                today, null, null);
+        Activity tomorrowActivity = saveActivity("Actividad de mañana", "Socialización", null,
+                today.plusDays(1), null, null);
+        Activity cancelled = saveActivity("Actividad cancelada", "Socialización", null,
+                today.plusDays(2), null, null);
+        cancelled.cancelForOrganizationRevocation(OffsetDateTime.now(clock));
+        activityRepository.saveAndFlush(cancelled);
+
+        mockMvc.perform(get("/actividades").param("date", "today"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(todayActivity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString(tomorrowActivity.getTitle()))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString(cancelled.getTitle()))));
+
+        LocalDate monday = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
+        Activity mondayActivity = saveActivity("Actividad del lunes", "Socialización", null,
+                monday, null, null);
+        Activity nextMonday = saveActivity("Actividad del lunes siguiente", "Socialización", null,
+                monday.plusWeeks(1), null, null);
+
+        mockMvc.perform(get("/actividades").param("date", "week"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(mondayActivity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString(nextMonday.getTitle()))));
+    }
+
+    @Test
+    void nearbyFilterUsesOnlyTheViewingPersonsLocationAndNeverRendersCoordinates() throws Exception {
+        Account viewer = saveActivePersonWithLocation("persona@ejemplo.cl", "-38.7359", "-72.5904");
+        Activity nearby = saveActivity("Actividad cercana", "Socialización", "Temuco", LocalDate.now(SANTIAGO),
+                new BigDecimal("-38.7360"), new BigDecimal("-72.5904"));
+        saveActivity("Actividad distante", "Socialización", "Temuco", LocalDate.now(SANTIAGO),
+                new BigDecimal("-33.4489"), new BigDecimal("-70.6693"));
+
+        mockMvc.perform(get("/actividades").with(user(viewer.getEmailNormalized()).roles("PERSON"))
+                        .param("nearKm", "1"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(nearby.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Actividad distante"))))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Distancia aproximada")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"_csrf\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.7359"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.5904"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.7360"))));
+    }
+
+    @Test
+    void proximityIsSkippedWhenTheViewerOrActivityHasNoCoordinateData() throws Exception {
+        Account viewerWithoutLocation = saveActivePerson("sin-ubicacion@ejemplo.cl");
+        Activity withoutActivityCoordinates = saveActivity("Lugar sin coordenadas", "Socialización", null,
+                LocalDate.now(SANTIAGO), null, null);
+
+        mockMvc.perform(get("/actividades").with(user(viewerWithoutLocation.getEmailNormalized()).roles("PERSON"))
+                        .param("nearKm", "5"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("no hay una ubicación aproximada activa")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(withoutActivityCoordinates.getTitle())));
+
+        Account viewerWithLocation = saveActivePersonWithLocation("con-ubicacion@ejemplo.cl", "-38.7359", "-72.5904");
+        mockMvc.perform(get("/actividades").with(user(viewerWithLocation.getEmailNormalized()).roles("PERSON"))
+                        .param("nearKm", "5"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString(withoutActivityCoordinates.getTitle()))));
+    }
+
+    @Test
+    void organizationsAndAdministratorsCanSearchWithoutUsingPersonalCoordinates() throws Exception {
+        Account viewer = saveActivePersonWithLocation("persona-privada@ejemplo.cl", "-38.7359", "-72.5904");
+        Activity activity = saveActivity("Actividad pública", "Socialización", "Temuco", LocalDate.now(SANTIAGO),
+                new BigDecimal("-38.7360"), new BigDecimal("-72.5904"));
+
+        mockMvc.perform(get("/actividades").with(user("organizacion@ejemplo.cl").roles("ORGANIZATION"))
+                        .param("nearKm", "5"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(activity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.7359"))));
+        mockMvc.perform(get("/actividades").with(user("admin@ejemplo.cl").roles("ADMIN"))
+                        .param("nearKm", "5"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(activity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.5904"))));
+        assertThat(accountRepository.findById(viewer.getId())).isPresent();
+    }
+
+    @Test
+    void invalidSearchOptionsAreReportedAndUnknownCommuneCannotBeUsedToSearch() throws Exception {
+        mockMvc.perform(get("/actividades").param("date", "month"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("filters", "date"));
+        mockMvc.perform(get("/actividades").param("commune", "Comuna inventada"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("filters", "commune"));
+        mockMvc.perform(get("/actividades").param("nearKm", "-1"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("filters", "nearKm"));
+    }
+
+    @Test
+    void activityCreationPersistsOptionalCommuneAndValidatedCoordinates() throws Exception {
+        Account creator = saveActivePerson("creadora@ejemplo.cl");
+        LocalDate date = LocalDate.now(SANTIAGO).plusDays(2);
+
+        mockMvc.perform(post("/actividades").with(user(creator.getEmailNormalized()).roles("PERSON")).with(csrf())
+                        .param("title", "Actividad con ubicación")
+                        .param("category", "Socialización")
+                        .param("date", date.toString())
+                        .param("time", "11:00")
+                        .param("location", "Plaza")
+                        .param("commune", "Temuco")
+                        .param("locationLatitude", "-38.73594")
+                        .param("locationLongitude", "-72.59044")
+                        .param("durationMinutes", "60")
+                        .param("capacity", "10"))
+                .andExpect(status().is3xxRedirection());
+
+        Activity saved = activityRepository.findAll().getFirst();
+        assertThat(saved.getCommune()).isEqualTo("Temuco");
+        assertThat(saved.getLocationLatitude()).isEqualByComparingTo("-38.7359");
+        assertThat(saved.getLocationLongitude()).isEqualByComparingTo("-72.5904");
+    }
+
+    @Test
+    void activityCreationRejectsPartialOutOfRangeAndUnconfiguredLocationData() throws Exception {
+        Account creator = saveActivePerson("creadora@ejemplo.cl");
+        LocalDate date = LocalDate.now(SANTIAGO).plusDays(2);
+
+        mockMvc.perform(post("/actividades").with(user(creator.getEmailNormalized()).roles("PERSON")).with(csrf())
+                        .param("title", "Actividad parcial").param("category", "Socialización")
+                        .param("date", date.toString()).param("time", "11:00").param("location", "Plaza")
+                        .param("locationLatitude", "-38.7").param("durationMinutes", "60").param("capacity", "10"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("form", "locationLongitude"));
+        mockMvc.perform(post("/actividades").with(user(creator.getEmailNormalized()).roles("PERSON")).with(csrf())
+                        .param("title", "Actividad fuera de rango").param("category", "Socialización")
+                        .param("date", date.toString()).param("time", "11:00").param("location", "Plaza")
+                        .param("locationLatitude", "-91").param("locationLongitude", "-72.5")
+                        .param("durationMinutes", "60").param("capacity", "10"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("form", "locationLatitude"));
+        mockMvc.perform(post("/actividades").with(user(creator.getEmailNormalized()).roles("PERSON")).with(csrf())
+                        .param("title", "Actividad comuna inválida").param("category", "Socialización")
+                        .param("date", date.toString()).param("time", "11:00").param("location", "Plaza")
+                        .param("commune", "Comuna inventada").param("durationMinutes", "60").param("capacity", "10"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("form", "commune"));
+        assertThat(activityRepository.count()).isZero();
+    }
+
+    @Test
+    void searchResultPaginationIsBoundedAndOrderIsStable() throws Exception {
+        LocalDate date = LocalDate.now(SANTIAGO).plusDays(1);
+        for (int index = 0; index < 22; index++) {
+            activityRepository.saveAndFlush(new Activity(saveCreator(), "Paginada " + index, "Socialización", null,
+                    at(date, LocalTime.NOON), 60, 10, "Sede", Set.of(), OffsetDateTime.now(clock)));
+        }
+
+        mockMvc.perform(get("/actividades"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Siguiente")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Página 1 de 2")));
+        mockMvc.perform(get("/actividades").param("page", "1"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Página 2 de 2")));
+    }
+
+    private Account saveActivePerson(String email) {
+        OffsetDateTime now = OffsetDateTime.now(clock);
+        Account account = Account.pendingPerson(email, passwordEncoder.encode("clave-segura-prueba"), now);
+        account.applyAdminDecision(ReviewDecision.APPROVE, now);
+        account.markEmailVerified(now);
+        return accountRepository.saveAndFlush(account);
+    }
+
+    private Account saveActivePersonWithLocation(String email, String latitude, String longitude) {
+        Account account = saveActivePerson(email);
+        PersonProfile profile = new PersonProfile("Persona de prueba", 1980, null, "Temuco", Set.of());
+        account.attachPersonProfile(profile);
+        profile.updateLocationPreference(true, new LocationCoordinates(new BigDecimal(latitude), new BigDecimal(longitude)));
+        return accountRepository.saveAndFlush(account);
+    }
+
+    private Account saveCreator() {
+        return saveActivePerson("creador-" + java.util.UUID.randomUUID() + "@ejemplo.cl");
+    }
+
+    private Activity saveActivity(String title, String category, String commune, LocalDate date,
+                                  BigDecimal latitude, BigDecimal longitude) {
+        ActivityCoordinates coordinates = latitude == null && longitude == null
+                ? null : new ActivityCoordinates(latitude, longitude);
+        return activityRepository.saveAndFlush(new Activity(saveCreator(), title, category, null,
+                at(date, LocalTime.of(12, 0)), 60, 10, "Lugar de prueba", Set.of(), OffsetDateTime.now(clock),
+                commune, coordinates));
+    }
+
+    private static OffsetDateTime at(LocalDate date, LocalTime time) {
+        return date.atTime(time).atZone(SANTIAGO).toOffsetDateTime().withOffsetSameInstant(ZoneOffset.UTC);
+    }
+}

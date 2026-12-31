@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.math.BigDecimal;
 
 public class ActivityCreationForm {
 
@@ -29,6 +30,13 @@ public class ActivityCreationForm {
     @Size(max = 200, message = "El lugar no puede superar 200 caracteres.")
     private String location;
 
+    @Size(max = 100, message = "La comuna no puede superar 100 caracteres.")
+    private String commune;
+
+    private BigDecimal locationLatitude;
+
+    private BigDecimal locationLongitude;
+
     @NotNull(message = "Ingresa la duración.")
     @Positive(message = "La duración debe ser mayor que cero.")
     private Integer durationMinutes;
@@ -45,7 +53,7 @@ public class ActivityCreationForm {
 
     public CreateActivityCommand toCommand() {
         return new CreateActivityCommand(title, category, date, time, location, durationMinutes,
-                capacity, description, accessibilityOptions);
+                capacity, description, accessibilityOptions, commune, locationLatitude, locationLongitude);
     }
 
     public String getTitle() { return title; }
@@ -58,6 +66,12 @@ public class ActivityCreationForm {
     public void setTime(LocalTime time) { this.time = time; }
     public String getLocation() { return location; }
     public void setLocation(String location) { this.location = location; }
+    public String getCommune() { return commune; }
+    public void setCommune(String commune) { this.commune = commune; }
+    public BigDecimal getLocationLatitude() { return locationLatitude; }
+    public void setLocationLatitude(BigDecimal locationLatitude) { this.locationLatitude = locationLatitude; }
+    public BigDecimal getLocationLongitude() { return locationLongitude; }
+    public void setLocationLongitude(BigDecimal locationLongitude) { this.locationLongitude = locationLongitude; }
     public Integer getDurationMinutes() { return durationMinutes; }
     public void setDurationMinutes(Integer durationMinutes) { this.durationMinutes = durationMinutes; }
     public Integer getCapacity() { return capacity; }

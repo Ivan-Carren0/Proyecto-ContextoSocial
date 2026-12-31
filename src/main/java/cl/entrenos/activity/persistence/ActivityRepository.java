@@ -3,11 +3,74 @@ package cl.entrenos.activity.persistence;
 import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 
 public interface ActivityRepository extends JpaRepository<Activity, UUID> {
 
     List<Activity> findByCreator_IdAndStatus(UUID creatorId, ActivityStatus status);
+
+    @Query(value = """
+            SELECT a.*
+            FROM activity a
+            WHERE a.status = 'PUBLISHED'
+              AND (:searchPattern IS NULL
+                   OR lower(a.title) LIKE :searchPattern ESCAPE '!'
+                   OR lower(a.category) LIKE :searchPattern ESCAPE '!'
+                   OR lower(coalesce(a.description, '')) LIKE :searchPattern ESCAPE '!'
+                   OR lower(a.location_text) LIKE :searchPattern ESCAPE '!'
+                   OR lower(coalesce(a.commune, '')) LIKE :searchPattern ESCAPE '!')
+              AND (:category IS NULL OR a.category = :category)
+              AND (:commune IS NULL OR a.commune = :commune)
+              AND (:startsFrom IS NULL OR a.starts_at >= :startsFrom)
+              AND (:startsBefore IS NULL OR a.starts_at < :startsBefore)
+              AND (:nearKm IS NULL OR :viewerLatitude IS NULL OR :viewerLongitude IS NULL
+                   OR (a.location_latitude IS NOT NULL AND a.location_longitude IS NOT NULL
+                       AND 6371.0088 * 2 * ASIN(SQRT(
+                           POWER(SIN(RADIANS(:viewerLatitude - a.location_latitude) / 2), 2)
+                           + COS(RADIANS(:viewerLatitude)) * COS(RADIANS(a.location_latitude))
+                           * POWER(SIN(RADIANS(:viewerLongitude - a.location_longitude) / 2), 2)
+                       )) <= :nearKm))
+            ORDER BY a.starts_at ASC, a.id ASC
+            """,
+            countQuery = """
+            SELECT COUNT(*)
+            FROM activity a
+            WHERE a.status = 'PUBLISHED'
+              AND (:searchPattern IS NULL
+                   OR lower(a.title) LIKE :searchPattern ESCAPE '!'
+                   OR lower(a.category) LIKE :searchPattern ESCAPE '!'
+                   OR lower(coalesce(a.description, '')) LIKE :searchPattern ESCAPE '!'
+                   OR lower(a.location_text) LIKE :searchPattern ESCAPE '!'
+                   OR lower(coalesce(a.commune, '')) LIKE :searchPattern ESCAPE '!')
+              AND (:category IS NULL OR a.category = :category)
+              AND (:commune IS NULL OR a.commune = :commune)
+              AND (:startsFrom IS NULL OR a.starts_at >= :startsFrom)
+              AND (:startsBefore IS NULL OR a.starts_at < :startsBefore)
+              AND (:nearKm IS NULL OR :viewerLatitude IS NULL OR :viewerLongitude IS NULL
+                   OR (a.location_latitude IS NOT NULL AND a.location_longitude IS NOT NULL
+                       AND 6371.0088 * 2 * ASIN(SQRT(
+                           POWER(SIN(RADIANS(:viewerLatitude - a.location_latitude) / 2), 2)
+                           + COS(RADIANS(:viewerLatitude)) * COS(RADIANS(a.location_latitude))
+                           * POWER(SIN(RADIANS(:viewerLongitude - a.location_longitude) / 2), 2)
+                       )) <= :nearKm))
+            """,
+            nativeQuery = true)
+    Page<Activity> searchPublished(
+            @Param("searchPattern") String searchPattern,
+            @Param("category") String category,
+            @Param("commune") String commune,
+            @Param("startsFrom") OffsetDateTime startsFrom,
+            @Param("startsBefore") OffsetDateTime startsBefore,
+            @Param("nearKm") BigDecimal nearKm,
+            @Param("viewerLatitude") BigDecimal viewerLatitude,
+            @Param("viewerLongitude") BigDecimal viewerLongitude,
+            Pageable pageable);
 }
