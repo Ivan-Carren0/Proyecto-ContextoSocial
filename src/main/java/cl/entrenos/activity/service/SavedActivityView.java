@@ -3,6 +3,7 @@ package cl.entrenos.activity.service;
 import cl.entrenos.activity.domain.Activity;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.UUID;
 
 public record SavedActivityView(
@@ -12,8 +13,11 @@ public record SavedActivityView(
         OffsetDateTime startsAt,
         String location) {
 
+    private static final ZoneId PRESENTATION_ZONE = ZoneId.of("America/Santiago");
+
     public static SavedActivityView from(Activity activity) {
         return new SavedActivityView(activity.getId(), activity.getTitle(), activity.getCategory(),
-                activity.getStartsAt(), activity.getLocation());
+                activity.getStartsAt().atZoneSameInstant(PRESENTATION_ZONE).toOffsetDateTime(),
+                activity.getLocation());
     }
 }

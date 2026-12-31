@@ -21,6 +21,9 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -65,7 +68,7 @@ class SavedActivityTest {
     }
 
     @Test
-    void flywayAppliesV1ThroughV9AndCreatesCompositeKeyForeignKeysAndActivityIndex() {
+    void flywayAppliesV1ThroughV11AndCreatesCompositeKeyForeignKeysAndActivityIndex() {
         List<String> appliedVersions = jdbcTemplate.queryForList("""
                 select version
                 from flyway_schema_history
@@ -73,7 +76,8 @@ class SavedActivityTest {
                 order by installed_rank
                 """, String.class);
 
-        assertThat(appliedVersions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9");
+        assertThat(appliedVersions).containsExactly(
+                "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11");
         assertThat(jdbcTemplate.queryForObject("""
                 select count(*) from information_schema.table_constraints
                 where lower(table_name) = 'saved_activity' and constraint_type = 'PRIMARY KEY'
@@ -138,6 +142,62 @@ class SavedActivityTest {
     }
 
     @Test
+    void eligiblePersonCanSaveAndRemoveFromThePublicDetailWithCsrfForms() throws Exception {
+        Account person = saveActivePerson("persona@ejemplo.cl");
+        Activity activity = saveActivity(person);
+
+        mockMvc.perform(get(detailUrl(activity)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Guardar actividad"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Quitar de guardadas"))));
+
+        mockMvc.perform(get(detailUrl(activity)).with(user(person.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Guardar actividad")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"_csrf\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(saveUrl(activity))));
+
+        mockMvc.perform(post(saveUrl(activity)).with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/actividades/guardadas"));
+        assertThat(savedActivityRepository.count()).isEqualTo(1);
+        assertThat(activityRepository.findById(activity.getId())).get()
+                .satisfies(saved -> {
+                    assertThat(saved.getCapacity()).isEqualTo(8);
+                    assertThat(saved.getStatus()).isEqualTo(ActivityStatus.PUBLISHED);
+                });
+
+        mockMvc.perform(get(detailUrl(activity)).with(user(person.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Quitar de guardadas")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(removeUrl(activity))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Guardar actividad"))));
+
+        mockMvc.perform(post(removeUrl(activity)).with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        assertThat(savedActivityRepository.count()).isZero();
+    }
+
+    @Test
+    void savedActivityDatesArePresentedInSantiagoAcrossUtcDateBoundary() throws Exception {
+        Account person = saveActivePerson("persona-fecha@ejemplo.cl");
+        OffsetDateTime storedUtc = OffsetDateTime.of(2025, 7, 2, 2, 30, 0, 0, ZoneOffset.UTC);
+        Activity activity = activityRepository.saveAndFlush(new Activity(person, "Actividad con cambio de fecha",
+                "Socialización", null, storedUtc, 60, 8, "Centro comunitario", Set.of(), OffsetDateTime.now()));
+        savedActivityRepository.saveAndFlush(new SavedActivity(person, activity));
+        OffsetDateTime expectedLocal = storedUtc.atZoneSameInstant(ZoneId.of("America/Santiago")).toOffsetDateTime();
+        String expectedText = expectedLocal.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+
+        assertThat(expectedLocal.toLocalDate()).isNotEqualTo(storedUtc.toLocalDate());
+        mockMvc.perform(get("/actividades/guardadas").with(user(person.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(expectedText)));
+    }
+
+    @Test
     void signedInPersonCanReachSavedActivitiesFromTheAccountLandingPage() throws Exception {
         Account person = saveActivePerson("persona@ejemplo.cl");
 
@@ -196,13 +256,33 @@ class SavedActivityTest {
         verifiedButNotApproved.markEmailVerified(OffsetDateTime.now());
         accountRepository.saveAndFlush(verifiedButNotApproved);
         UUID activityId = UUID.randomUUID();
+        Activity activity = saveActivity(approvedButUnverified);
 
         for (String email : List.of(approvedButUnverified.getEmailNormalized(), verifiedButNotApproved.getEmailNormalized())) {
+            mockMvc.perform(get(detailUrl(activity))
+                            .with(user(email).roles("PERSON")))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(org.hamcrest.Matchers.not(
+                            org.hamcrest.Matchers.containsString("Guardar actividad"))));
             mockMvc.perform(get("/actividades/guardadas").with(user(email).roles("PERSON")))
                     .andExpect(status().isForbidden());
             mockMvc.perform(post("/actividades/" + activityId + "/guardar")
                             .with(user(email).roles("PERSON")).with(csrf()))
                     .andExpect(status().isForbidden());
+        }
+        assertThat(savedActivityRepository.count()).isZero();
+    }
+
+    @Test
+    void savingCancelledOrCompletedActivityReturnsNotFound() throws Exception {
+        Account person = saveActivePerson("persona@ejemplo.cl");
+        for (ActivityStatus status : List.of(ActivityStatus.CANCELLED, ActivityStatus.COMPLETED)) {
+            Activity activity = saveActivity(person);
+            jdbcTemplate.update("update activity set status = ? where id = ?", status.name(), activity.getId());
+
+            mockMvc.perform(post(saveUrl(activity))
+                            .with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                    .andExpect(status().isNotFound());
         }
         assertThat(savedActivityRepository.count()).isZero();
     }
@@ -255,6 +335,12 @@ class SavedActivityTest {
     }
 
     private void assertForbiddenFor(String email, String role, Activity activity) throws Exception {
+        mockMvc.perform(get(detailUrl(activity)).with(user(email).roles(role)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Guardar actividad"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Quitar de guardadas"))));
         mockMvc.perform(get("/actividades/guardadas").with(user(email).roles(role)))
                 .andExpect(status().isForbidden());
         mockMvc.perform(post(saveUrl(activity)).with(user(email).roles(role)).with(csrf()))
@@ -278,6 +364,10 @@ class SavedActivityTest {
 
     private static String saveUrl(Activity activity) {
         return "/actividades/" + activity.getId() + "/guardar";
+    }
+
+    private static String detailUrl(Activity activity) {
+        return "/actividades/" + activity.getId();
     }
 
     private static String removeUrl(Activity activity) {

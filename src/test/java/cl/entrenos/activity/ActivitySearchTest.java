@@ -83,13 +83,14 @@ class ActivitySearchTest {
     }
 
     @Test
-    void flywayAppliesV1ThroughV10AndCreatesOptionalStructuredActivityLocation() {
+    void flywayAppliesV1ThroughV11AndCreatesOptionalStructuredActivityLocation() {
         List<String> versions = jdbcTemplate.queryForList("""
                 select version from flyway_schema_history
                 where success = true and version is not null order by installed_rank
                 """, String.class);
 
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9", "10");
+        assertThat(versions).containsExactly(
+                "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11");
         assertThat(jdbcTemplate.queryForObject("""
                 select count(*) from information_schema.columns
                 where lower(table_name) = 'activity'

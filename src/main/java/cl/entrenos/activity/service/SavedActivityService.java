@@ -6,6 +6,7 @@ import cl.entrenos.account.domain.AccountType;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.account.service.EmailAddressNormalizer;
 import cl.entrenos.activity.domain.Activity;
+import cl.entrenos.activity.domain.ActivityStatus;
 import cl.entrenos.activity.domain.SavedActivity;
 import cl.entrenos.activity.domain.SavedActivityId;
 import cl.entrenos.activity.persistence.ActivityRepository;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -35,7 +37,8 @@ public class SavedActivityService {
     @Transactional
     public void saveActivity(String authenticatedEmail, UUID activityId) {
         Account person = requireActivePerson(authenticatedEmail, true);
-        Activity activity = activityRepository.findById(activityId).orElseThrow(ActivityNotFoundException::new);
+        Activity activity = activityRepository.findByIdAndStatus(activityId, ActivityStatus.PUBLISHED)
+                .orElseThrow(ActivityNotFoundException::new);
         SavedActivityId savedActivityId = new SavedActivityId(person.getId(), activity.getId());
         if (!savedActivityRepository.existsById(savedActivityId)) {
             savedActivityRepository.saveAndFlush(new SavedActivity(person, activity));
@@ -58,6 +61,27 @@ public class SavedActivityService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public boolean canManageSavedActivities(String authenticatedEmail) {
+        return findEligiblePerson(authenticatedEmail).isPresent();
+    }
+
+    @Transactional(readOnly = true)
+    public boolean isSavedByEligiblePerson(String authenticatedEmail, UUID activityId) {
+        return findEligiblePerson(authenticatedEmail)
+                .map(person -> savedActivityRepository.existsById(
+                        new SavedActivityId(person.getId(), activityId)))
+                .orElse(false);
+    }
+
+    private Optional<Account> findEligiblePerson(String authenticatedEmail) {
+        if (authenticatedEmail == null || authenticatedEmail.isBlank()) {
+            return Optional.empty();
+        }
+        String normalizedEmail = EmailAddressNormalizer.normalize(authenticatedEmail);
+        return accountRepository.findByEmailNormalized(normalizedEmail).filter(SavedActivityService::isEligiblePerson);
+    }
+
     private Account requireActivePerson(String authenticatedEmail, boolean lockForMutation) {
         String normalizedEmail = EmailAddressNormalizer.normalize(authenticatedEmail);
         Account candidate = accountRepository.findByEmailNormalized(normalizedEmail)
@@ -66,13 +90,17 @@ public class SavedActivityService {
                 ? accountRepository.findByIdForUpdate(candidate.getId())
                 .orElseThrow(SavedActivityService::accessDenied)
                 : candidate;
-        if (account.getAccountType() != AccountType.PERSON
-                || account.getStatus() != AccountStatus.ACTIVE
-                || !account.isEmailVerified()
-                || !account.isAdminApproved()) {
+        if (!isEligiblePerson(account)) {
             throw accessDenied();
         }
         return account;
+    }
+
+    private static boolean isEligiblePerson(Account account) {
+        return account.getAccountType() == AccountType.PERSON
+                && account.getStatus() == AccountStatus.ACTIVE
+                && account.isEmailVerified()
+                && account.isAdminApproved();
     }
 
     private static AccessDeniedException accessDenied() {

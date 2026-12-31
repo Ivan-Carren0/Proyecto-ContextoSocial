@@ -49,7 +49,8 @@ class SavedActivityServiceTest {
         SavedActivityId id = new SavedActivityId(person.getId(), activity.getId());
         when(accountRepository.findByEmailNormalized(person.getEmailNormalized())).thenReturn(Optional.of(person));
         when(accountRepository.findByIdForUpdate(person.getId())).thenReturn(Optional.of(person));
-        when(activityRepository.findById(activity.getId())).thenReturn(Optional.of(activity));
+        when(activityRepository.findByIdAndStatus(activity.getId(), ActivityStatus.PUBLISHED))
+                .thenReturn(Optional.of(activity));
         when(savedActivityRepository.existsById(id)).thenReturn(false, true);
 
         savedActivityService.saveActivity("PERSONA@EJEMPLO.CL", activity.getId());
@@ -139,7 +140,7 @@ class SavedActivityServiceTest {
         UUID activityId = UUID.randomUUID();
         when(accountRepository.findByEmailNormalized(person.getEmailNormalized())).thenReturn(Optional.of(person));
         when(accountRepository.findByIdForUpdate(person.getId())).thenReturn(Optional.of(person));
-        when(activityRepository.findById(activityId)).thenReturn(Optional.empty());
+        when(activityRepository.findByIdAndStatus(activityId, ActivityStatus.PUBLISHED)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> savedActivityService.saveActivity(person.getEmailNormalized(), activityId))
                 .isInstanceOf(ActivityNotFoundException.class);
