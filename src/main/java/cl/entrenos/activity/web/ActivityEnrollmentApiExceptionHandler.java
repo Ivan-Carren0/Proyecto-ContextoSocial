@@ -8,8 +8,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.AccountNotEligibleException;
+import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityCancelledException;
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityFullException;
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityNotPublishedException;
+import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.CancellationClosedException;
+import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.EnrollmentNotFoundException;
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.InvalidActivityIdentifierException;
 import static cl.entrenos.activity.service.ActivityEnrollmentExceptions.RegistrationClosedException;
 
@@ -27,6 +30,18 @@ public class ActivityEnrollmentApiExceptionHandler {
         return error(HttpStatus.NOT_FOUND, "ACTIVITY_NOT_FOUND", "No se encontró la actividad solicitada.");
     }
 
+    @ExceptionHandler(EnrollmentNotFoundException.class)
+    public ResponseEntity<ActivityEnrollmentApiError> enrollmentNotFound() {
+        return error(HttpStatus.NOT_FOUND, "ENROLLMENT_NOT_FOUND",
+                "No se encontró una inscripción propia para esta actividad.");
+    }
+
+    @ExceptionHandler(ActivityCancelledException.class)
+    public ResponseEntity<ActivityEnrollmentApiError> activityCancelled() {
+        return error(HttpStatus.CONFLICT, "ACTIVITY_CANCELLED",
+                "La actividad fue cancelada y la inscripción no puede modificarse.");
+    }
+
     @ExceptionHandler(ActivityNotPublishedException.class)
     public ResponseEntity<ActivityEnrollmentApiError> activityNotPublished() {
         return error(HttpStatus.CONFLICT, "ACTIVITY_NOT_PUBLISHED", "La actividad no está publicada.");
@@ -40,6 +55,11 @@ public class ActivityEnrollmentApiExceptionHandler {
     @ExceptionHandler(RegistrationClosedException.class)
     public ResponseEntity<ActivityEnrollmentApiError> registrationClosed() {
         return error(HttpStatus.CONFLICT, "REGISTRATION_CLOSED", "El plazo de inscripción terminó.");
+    }
+
+    @ExceptionHandler(CancellationClosedException.class)
+    public ResponseEntity<ActivityEnrollmentApiError> cancellationClosed() {
+        return error(HttpStatus.CONFLICT, "CANCELLATION_CLOSED", "El plazo para cancelar terminó.");
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)

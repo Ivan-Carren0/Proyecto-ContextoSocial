@@ -17,6 +17,18 @@ public final class ActivityEnrollmentExceptions {
         }
     }
 
+    public static final class ActivityCancelledException extends RuntimeException {
+        public ActivityCancelledException() {
+            super("La actividad ya fue cancelada y no admite cambios de inscripción.");
+        }
+    }
+
+    public static final class EnrollmentNotFoundException extends RuntimeException {
+        public EnrollmentNotFoundException() {
+            super("No se encontró la inscripción de la persona para esta actividad.");
+        }
+    }
+
     public static final class ActivityFullException extends RuntimeException {
         public ActivityFullException() {
             super("La actividad no tiene cupos disponibles.");
@@ -26,6 +38,12 @@ public final class ActivityEnrollmentExceptions {
     public static final class RegistrationClosedException extends RuntimeException {
         public RegistrationClosedException() {
             super("El plazo de inscripción para esta actividad terminó.");
+        }
+    }
+
+    public static final class CancellationClosedException extends RuntimeException {
+        public CancellationClosedException() {
+            super("El plazo para cancelar la participación terminó.");
         }
     }
 

@@ -48,6 +48,13 @@ public class ActivityEnrollmentController {
         return enrollmentService.getOwnEnrollments(authentication.getName());
     }
 
+    @PostMapping("/mi/inscripciones/{activityId}/cancelacion")
+    public ActivityEnrollmentResponse cancelParticipation(
+            @PathVariable String activityId,
+            Authentication authentication) {
+        return enrollmentService.cancelParticipation(authentication.getName(), parseActivityId(activityId));
+    }
+
     @GetMapping("/mi/inscripciones/recordatorios")
     public ReminderSummary unreadReminders(Authentication authentication) {
         return enrollmentService.getUnreadReminderSummary(authentication.getName());
