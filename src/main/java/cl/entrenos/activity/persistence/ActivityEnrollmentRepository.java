@@ -86,4 +86,22 @@ public interface ActivityEnrollmentRepository extends JpaRepository<ActivityEnro
             """)
     List<EnrollmentCancellationRecipientProjection> findConfirmedCancellationRecipients(
             @Param("activityIds") Collection<UUID> activityIds);
+
+    @Modifying(flushAutomatically = true)
+    @Query(value = """
+            UPDATE activity_enrollment
+            SET status = 'CANCELLED', updated_at = :now
+            WHERE activity_id = :activityId AND status = 'CONFIRMED'
+            """, nativeQuery = true)
+    int cancelConfirmedForActivity(@Param("activityId") UUID activityId,
+                                   @Param("now") OffsetDateTime now);
+
+    @Query("""
+            select enrollment.person.personProfile.displayName as displayName,
+                   enrollment.status as status
+            from ActivityEnrollment enrollment
+            where enrollment.activity.id = :activityId
+            order by enrollment.person.personProfile.displayName asc, enrollment.id asc
+            """)
+    List<ActivityParticipantProjection> findParticipantsForActivity(@Param("activityId") UUID activityId);
 }

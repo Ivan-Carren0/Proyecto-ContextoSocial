@@ -67,6 +67,21 @@ Los errores JSON incluyen `code` y `message`. La API responde 401 para una sesi�
 
 Después del commit del evento de revocación de verificación organizacional, se agrupan por persona las actividades canceladas con inscripciones confirmadas y se envía un correo por persona. Las actividades guardadas de RF-13 no cuentan como inscripciones.
 
+## API backend de gestión de actividades RF-16
+
+RF-16 usa la sesión para identificar al creador. Las operaciones admiten cuentas personales elegibles y organizaciones activas, aprobadas y verificadas. Administración no puede gestionar actividades. Las escrituras requieren CSRF.
+
+| Método y ruta | Comportamiento |
+| --- | --- |
+| `GET /api/mi/actividades` | Lista las actividades propias, su estado y cupos confirmados/disponibles. Las coordenadas de una actividad solo se devuelven a su creador para permitir edición. |
+| `PUT /api/mi/actividades/{activityId}` | Actualiza los campos de RF-10. El cuerpo usa `title`, `category`, `date`, `time`, `location`, `durationMinutes`, `capacity`, `description`, `accessibilityOptions`, `commune`, `locationLatitude` y `locationLongitude`. La fecha y hora de entrada se interpretan en `America/Santiago`. |
+| `POST /api/mi/actividades/{activityId}/cancelacion` | Cancela una actividad propia hasta T−24 h inclusive. Conserva las inscripciones con estado `CANCELLED`, libera cupos y emite un aviso por cada inscripción que estaba confirmada al comenzar la transacción. Repetir la cancelación no emite avisos duplicados. |
+| `GET /api/mi/actividades/{activityId}/participantes` | Disponible solo para la organización propietaria. Devuelve únicamente nombre público y estado de inscripción, sin correo, necesidades de apoyo ni coordenadas. |
+
+Editar requiere una actividad publicada cuyo inicio todavía sea futuro. Se reutilizan las validaciones de RF-10 y no se permite reducir la capacidad por debajo de las inscripciones confirmadas. Si cambia el inicio, se recalcula la expiración de novedades asociadas dentro de la misma transacción. La especificación no define un aviso a participantes por cambios de fecha u hora, así que la edición no envía correos.
+
+Los avisos de cancelación se guardan en una bandeja persistente V13, dentro de la transacción que cancela actividad e inscripciones. El despacho comienza después del commit. Los avisos pendientes se vuelven a intentar al iniciar la aplicación o al terminar una solicitud HTTP, con espera creciente entre fallos. En el repositorio no hay configuración de cron ni otro worker periódico, y el despliegue actual no está confirmado. Por eso, un reintento pendiente requiere que la aplicación arranque o reciba otra solicitud. Además, SMTP no ofrece entrega exactamente una vez cuando el servidor acepta un mensaje y se pierde su confirmación, así que un reintento tras un resultado ambiguo puede duplicar el correo aunque exista una sola fila por persona y actividad.
+
 ## Integrantes
 
 - Bárbara Sanhueza

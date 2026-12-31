@@ -65,6 +65,20 @@ public class ActivityCreationService {
     }
 
     @Transactional(readOnly = true)
+    public Account getAuthorizedCreator(String email) {
+        return authorizedCreator(email);
+    }
+
+    @Transactional
+    public Account lockAuthorizedCreator(String email) {
+        return authorizedCreator(email, true);
+    }
+
+    public ValidatedActivity validateForManagement(CreateActivityCommand command) {
+        return validate(command);
+    }
+
+    @Transactional(readOnly = true)
     public java.util.List<String> getCategoryOptions() {
         return options.getCategoryOptions();
     }
@@ -384,7 +398,7 @@ public class ActivityCreationService {
         return new InvalidActivityDataException(field, message);
     }
 
-    private record ValidatedActivity(
+    public record ValidatedActivity(
             String title,
             String category,
             String location,

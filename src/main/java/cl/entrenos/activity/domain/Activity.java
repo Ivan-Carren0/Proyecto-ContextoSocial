@@ -144,6 +144,42 @@ public class Activity {
         return true;
     }
 
+    public void updateDetails(
+            String title,
+            String category,
+            String description,
+            OffsetDateTime startsAt,
+            int durationMinutes,
+            int capacity,
+            String location,
+            String commune,
+            ActivityCoordinates coordinates,
+            Set<String> accessibilityOptions) {
+        if (status != ActivityStatus.PUBLISHED) {
+            throw new IllegalStateException("Solo se puede editar una actividad publicada.");
+        }
+        this.title = title;
+        this.category = category;
+        this.description = description;
+        this.startsAt = startsAt;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
+        this.location = location;
+        this.commune = commune;
+        this.locationLatitude = coordinates == null ? null : coordinates.latitude();
+        this.locationLongitude = coordinates == null ? null : coordinates.longitude();
+        this.accessibilityOptions = accessibilityOptions == null
+                ? new LinkedHashSet<>() : new LinkedHashSet<>(accessibilityOptions);
+    }
+
+    public boolean cancelByCreator() {
+        if (status != ActivityStatus.PUBLISHED) {
+            return false;
+        }
+        status = ActivityStatus.CANCELLED;
+        return true;
+    }
+
     public UUID getId() {
         return id;
     }
