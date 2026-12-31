@@ -136,13 +136,21 @@ public class OrganizationPostService {
             String email,
             OrganizationPostCommand command) {
 
-        OrganizationContext context = requireOrganization(email, true, true);
+        OrganizationContext context =
+                requireOrganization(email, true, true);
 
         ValidatedPost validated = validate(command);
 
+        Activity activity = requireOwnedActivity(
+                validated.activityId(),
+                context.account().getId()
+        );
+
+        validateActivityContent(activity, validated);
+
         OffsetDateTime now = OffsetDateTime.now(clock);
 
-        Activity activity = requirePublishableActivity(validated.activityId(), context.account().getId(), now);
+        validatePublishableActivity(activity, now);
 
         OrganizationPost post = new OrganizationPost(
                 context.profile(),
@@ -168,16 +176,16 @@ public class OrganizationPostService {
 
         ValidatedPost validated = validate(command);
 
-        OffsetDateTime now = OffsetDateTime.now(clock);
-
-        requirePublishableActivity(
+        Activity activity = requireOwnedActivity(
                 validated.activityId(),
-                context.account().getId(),
-                now
+                context.account().getId()
         );
 
         OrganizationPost post = postRepository
-                .findOwnedPostForUpdate(postId, context.account().getId())
+                .findOwnedPostForUpdate(
+                        postId,
+                        context.account().getId()
+                )
                 .orElseThrow(OrganizationPostNotFoundException::new);
 
         if (!post.getActivity().getId()
@@ -188,6 +196,12 @@ public class OrganizationPostService {
                     "No puedes cambiar la actividad asociada a una novedad."
             );
         }
+
+        validateActivityContent(activity, validated);
+
+        OffsetDateTime now = OffsetDateTime.now(clock);
+
+        validatePublishableActivity(activity, now);
 
         post.updateDetails(
                 validated.category(),
@@ -217,8 +231,15 @@ public class OrganizationPostService {
     @Transactional
     public void refreshExpirationForActivity(UUID activityId) {
 
-        postRepository.findByActivity_Id(activityId)
-                .forEach(OrganizationPost::synchronizeExpiration);
+        activityRepository.findByIdForUpdate(activityId)
+                .orElseThrow(() ->
+                        new InvalidOrganizationPostException(
+                                "activityId",
+                                "La actividad no existe."
+                        )
+                );
+
+        postRepository.findByActivityIdForUpdate(activityId).forEach(OrganizationPost::synchronizeExpiration);
     }
 
     private OrganizationContext requireOrganization(
@@ -274,39 +295,51 @@ public class OrganizationPostService {
         return new OrganizationContext(account, profile);
     }
 
-    private Activity requirePublishableActivity(
-            UUID activityId,
-            UUID organizationId,
-            OffsetDateTime now) {
+    private Activity requireOwnedActivity(UUID activityId, UUID organizationId) {
 
-        Activity activity = activityRepository
-                .findOwnedActivityForUpdate(
-                        activityId,
-                        organizationId
-                )
-                .orElseThrow(() -> new InvalidOrganizationPostException(
-                        "activityId",
-                        "Selecciona una actividad válida de tu organización."
-                ));
+        return activityRepository
+                .findOwnedActivityForUpdate(activityId, organizationId)
+                .orElseThrow(() ->
+                        new InvalidOrganizationPostException(
+                                "activityId",
+                                "Selecciona una actividad válida de tu organización."
+                        )
+                );
+    }
+
+    private void validatePublishableActivity(Activity activity, OffsetDateTime now) {
 
         if (activity.getStatus() != ActivityStatus.PUBLISHED) {
-
             throw new InvalidOrganizationPostException(
                     "activityId",
                     "La actividad seleccionada no está publicada."
             );
         }
 
-        if (!activity.getStartsAt()
-                .isAfter(now.plusHours(2))) {
-
+        if (!activity.getStartsAt().isAfter(now.plusHours(2))) {
             throw new InvalidOrganizationPostException(
                     "activityId",
                     "Deben faltar más de dos horas para el inicio de la actividad."
             );
         }
+    }
 
-        return activity;
+    private void validateActivityContent(Activity activity, ValidatedPost post) {
+
+        String description = activity.getDescription() == null ? ""
+                : activity.getDescription();
+
+        String activityContent =
+                activity.getTitle() + " "
+                        + description + " "
+                        + activity.getLocation();
+
+        OrganizationPostContentPolicy.validate("activityId", activityContent);
+
+        OrganizationPostContentPolicy.validate("body",
+                post.title() + " "
+                        + post.body() + " "
+                        + activityContent);
     }
 
     private ValidatedPost validate(
@@ -357,8 +390,7 @@ public class OrganizationPostService {
             );
         }
 
-        OrganizationPostContentPolicy.validate("title", title);
-        OrganizationPostContentPolicy.validate("body", body);
+        OrganizationPostContentPolicy.validate("body", title + " " + body);
 
         return new ValidatedPost(
                 command.activityId(),
@@ -397,12 +429,9 @@ public class OrganizationPostService {
         return normalized;
     }
 
-    private OrganizationPostView toView(
-            OrganizationPost post,
-            OffsetDateTime now) {
+    private OrganizationPostView toView(OrganizationPost post, OffsetDateTime now) {
 
-        OrganizationProfile organization =
-                post.getOrganization();
+        OrganizationProfile organization = post.getOrganization();
 
         Activity activity = post.getActivity();
 
@@ -420,16 +449,13 @@ public class OrganizationPostService {
                 activity.getLocation(),
                 activity.getStartsAt(),
                 post.getPublishedAt(),
-                post.getExpiresAt(),
+                post.getEffectiveExpiresAt(),
                 post.isHighlighted(),
                 post.isVisibleAt(now)
         );
     }
 
-    private record OrganizationContext(
-            Account account,
-            OrganizationProfile profile
-    ) {
+    private record OrganizationContext(Account account, OrganizationProfile profile) {
     }
 
     private record ValidatedPost(

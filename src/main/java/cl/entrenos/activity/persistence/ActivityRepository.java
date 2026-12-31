@@ -27,4 +27,14 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
             @Param("activityId") UUID activityId,
             @Param("creatorId") UUID creatorId
     );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT activity
+        FROM Activity activity
+        WHERE activity.id = :activityId
+        """)
+    Optional<Activity> findByIdForUpdate(
+            @Param("activityId") UUID activityId
+    );
 }

@@ -109,13 +109,14 @@ public class OrganizationPost {
         synchronizeExpiration();
     }
 
-    public void synchronizeExpiration() { this.expiresAt = activity.getStartsAt().minusHours(2); }
+    public void synchronizeExpiration() { this.expiresAt = getEffectiveExpiresAt(); }
 
     public boolean isVisibleAt(OffsetDateTime now) {
+
         return organization.getVerificationState() == OrganizationVerificationState.VERIFIED
                 && activity.getCreator().isEligibleForAccess()
                 && activity.getStatus() == ActivityStatus.PUBLISHED
-                && getExpiresAt().isAfter(now);
+                && getEffectiveExpiresAt().isAfter(now);
     }
 
     public UUID getId() { return id; }
@@ -136,5 +137,7 @@ public class OrganizationPost {
 
     public OffsetDateTime getPublishedAt() { return publishedAt; }
 
-    public OffsetDateTime getExpiresAt() { return activity.getStartsAt().minusHours(2); }
+    public OffsetDateTime getExpiresAt() { return expiresAt; }
+
+    public OffsetDateTime getEffectiveExpiresAt() { return activity.getStartsAt().minusHours(2); }
 }

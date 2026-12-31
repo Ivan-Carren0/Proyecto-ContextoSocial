@@ -63,4 +63,15 @@ public interface OrganizationPostRepository
             @Param("id") UUID id,
             @Param("organizationId") UUID organizationId
     );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT post
+        FROM OrganizationPost post
+        WHERE post.activity.id = :activityId
+        ORDER BY post.id ASC
+        """)
+    List<OrganizationPost> findByActivityIdForUpdate(
+            @Param("activityId") UUID activityId
+    );
 }

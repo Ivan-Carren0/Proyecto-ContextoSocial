@@ -651,6 +651,123 @@ class OrganizationPostTest {
                 .isEqualTo(expectedExpiration.toInstant());
     }
 
+    @Test
+    void shouldRejectPostWithoutActivity() {
+
+        assertThatThrownBy(() ->
+                postService.create(OWNER_EMAIL, command(null, "Jornada comunitaria"))
+        ).isInstanceOf(InvalidOrganizationPostException.class);
+
+        assertThat(postRepository.count()).isZero();
+    }
+
+    @Test
+    void shouldRejectPostForCancelledActivity() {
+
+        Activity activity = createActivity(owner, now().plusDays(2));
+
+        jdbcTemplate.update(
+                "UPDATE activity SET status = 'CANCELLED' WHERE id = ?",
+                activity.getId()
+        );
+
+        assertThatThrownBy(() ->
+                postService.create(
+                        OWNER_EMAIL,
+                        command(activity.getId(), "Jornada comunitaria")
+                )
+        ).isInstanceOf(InvalidOrganizationPostException.class);
+
+        assertThat(postRepository.count()).isZero();
+    }
+
+    @Test
+    void shouldRejectEditionAfterExpiration() {
+
+        Activity activity = createActivity(
+                owner,
+                now().plusDays(2)
+        );
+
+        UUID postId = postService.create(
+                OWNER_EMAIL,
+                command(activity.getId(), "Título original")
+        );
+
+        jdbcTemplate.update(
+                "UPDATE activity SET starts_at = ? WHERE id = ?",
+                now().plusHours(1),
+                activity.getId()
+        );
+
+        assertThatThrownBy(() ->
+                postService.update(
+                        OWNER_EMAIL,
+                        postId,
+                        command(activity.getId(), "Título modificado")
+                )
+        ).isInstanceOf(InvalidOrganizationPostException.class);
+
+        assertThat(
+                postService.getMyPost(OWNER_EMAIL, postId).title()
+        ).isEqualTo("Título original");
+    }
+
+    @Test
+    void shouldRejectChangingAssociatedActivity() {
+
+        Activity originalActivity = createActivity(
+                owner,
+                now().plusDays(2)
+        );
+
+        Activity anotherActivity = createActivity(
+                owner,
+                now().plusDays(3)
+        );
+
+        UUID postId = postService.create(
+                OWNER_EMAIL,
+                command(originalActivity.getId(), "Título original")
+        );
+
+        assertThatThrownBy(() ->
+                postService.update(
+                        OWNER_EMAIL,
+                        postId,
+                        command(anotherActivity.getId(), "Título modificado")
+                )
+        ).isInstanceOf(InvalidOrganizationPostException.class);
+
+        assertThat(
+                postService.getMyPost(OWNER_EMAIL, postId).activityId()
+        ).isEqualTo(originalActivity.getId());
+    }
+
+    @Test
+    void shouldRejectProhibitedContentInAssociatedActivity() {
+
+        Activity activity = createActivity(
+                owner,
+                now().plusDays(2)
+        );
+
+        jdbcTemplate.update(
+                "UPDATE activity SET title = ? WHERE id = ?",
+                "Préstamos de dinero",
+                activity.getId()
+        );
+
+        assertThatThrownBy(() ->
+                postService.create(
+                        OWNER_EMAIL,
+                        command(activity.getId(), "Información comunitaria")
+                )
+        ).isInstanceOf(InvalidOrganizationPostException.class);
+
+        assertThat(postRepository.count()).isZero();
+    }
+
     private Account createVerifiedOrganization(
             String email,
             String legalName,
