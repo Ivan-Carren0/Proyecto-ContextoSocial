@@ -29,6 +29,7 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.nio.charset.StandardCharsets;
 
 @Configuration
 @EnableConfigurationProperties(cl.entrenos.account.security.AuthRateLimitProperties.class)
@@ -84,11 +85,24 @@ public class SecurityConfiguration {
                         csrf.csrfTokenRepository(csrfTokenRepository))
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint((request, response, exception) -> {
+                            if (isApiRequest(request)) {
+                                writeApiError(response, HttpServletResponse.SC_UNAUTHORIZED,
+                                        "AUTHENTICATION_REQUIRED", "Se requiere una sesión autenticada.");
+                                return;
+                            }
                             if (isActivityDetailHandler(request, requestMappingHandlerMapping)) {
                                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
                                 return;
                             }
                             response.sendRedirect(request.getContextPath() + "/login");
+                        })
+                        .accessDeniedHandler((request, response, exception) -> {
+                            if (isApiRequest(request)) {
+                                writeApiError(response, HttpServletResponse.SC_FORBIDDEN,
+                                        "REQUEST_FORBIDDEN", "La solicitud fue rechazada por autorización o CSRF.");
+                                return;
+                            }
+                            response.sendError(HttpServletResponse.SC_FORBIDDEN);
                         }))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
@@ -179,5 +193,18 @@ public class SecurityConfiguration {
         } catch (Exception exception) {
             return false;
         }
+    }
+
+    private static boolean isApiRequest(HttpServletRequest request) {
+        String requestPath = request.getRequestURI().substring(request.getContextPath().length());
+        return "/api".equals(requestPath) || requestPath.startsWith("/api/");
+    }
+
+    private static void writeApiError(HttpServletResponse response, int status, String code, String message)
+            throws java.io.IOException {
+        response.setStatus(status);
+        response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+        response.setContentType("application/json");
+        response.getWriter().write("{\"code\":\"" + code + "\",\"message\":\"" + message + "\"}");
     }
 }
