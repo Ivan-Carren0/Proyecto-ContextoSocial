@@ -6,6 +6,7 @@ import cl.entrenos.account.security.AuthRateLimitService;
 import cl.entrenos.account.security.DatabaseSecurityContextRepository;
 import cl.entrenos.account.security.LoginAccountTypeDetails;
 import cl.entrenos.account.security.LoginAttemptLimitFilter;
+import cl.entrenos.activity.web.ActivityDetailController;
 
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,6 +24,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.util.matcher.RegexRequestMatcher;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.savedrequest.NullRequestCache;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 @EnableConfigurationProperties(cl.entrenos.account.security.AuthRateLimitProperties.class)
@@ -62,7 +68,8 @@ public class SecurityConfiguration {
             AuthenticationProvider authenticationProvider,
             AuthRateLimitService rateLimitService,
             DatabaseSecurityContextRepository contextRepository,
-            CookieCsrfTokenRepository csrfTokenRepository)
+            CookieCsrfTokenRepository csrfTokenRepository,
+            RequestMappingHandlerMapping requestMappingHandlerMapping)
             throws Exception {
 
         http.authenticationProvider(authenticationProvider)
@@ -75,6 +82,14 @@ public class SecurityConfiguration {
                         cache.requestCache(new NullRequestCache()))
                 .csrf(csrf ->
                         csrf.csrfTokenRepository(csrfTokenRepository))
+                .exceptionHandling(exceptions -> exceptions
+                        .authenticationEntryPoint((request, response, exception) -> {
+                            if (isActivityDetailHandler(request, requestMappingHandlerMapping)) {
+                                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                                return;
+                            }
+                            response.sendRedirect(request.getContextPath() + "/login");
+                        }))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
                                 "/",
@@ -145,5 +160,24 @@ public class SecurityConfiguration {
                                 ))
                 );
         return http.build();
+    }
+
+    private static boolean isActivityDetailHandler(
+            HttpServletRequest request,
+            RequestMappingHandlerMapping handlerMapping) {
+
+        String requestPath = request.getRequestURI().substring(request.getContextPath().length());
+        if ("/actividades/guardadas".equals(requestPath)) {
+            return false;
+        }
+
+        try {
+            var handlerChain = handlerMapping.getHandler(request);
+            return handlerChain != null
+                    && handlerChain.getHandler() instanceof HandlerMethod handlerMethod
+                    && handlerMethod.getBeanType() == ActivityDetailController.class;
+        } catch (Exception exception) {
+            return false;
+        }
     }
 }

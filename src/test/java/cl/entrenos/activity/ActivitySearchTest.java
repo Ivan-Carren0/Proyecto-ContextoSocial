@@ -351,7 +351,7 @@ class ActivitySearchTest {
     @Test
     void activityDetailIsNotFoundForMissingOrNonPublishedActivities() throws Exception {
         mockMvc.perform(get("/actividades/not-a-uuid"))
-                .andExpect(status().is3xxRedirection());
+                .andExpect(status().isNotFound());
         mockMvc.perform(get("/actividades/not-a-uuid")
                         .with(user("persona-detalle-invalido@ejemplo.cl").roles("PERSON")))
                 .andExpect(status().isNotFound());
