@@ -3,6 +3,7 @@ package cl.entrenos.account.web;
 import cl.entrenos.account.domain.TextSize;
 import cl.entrenos.account.service.PersonProfileService;
 import cl.entrenos.activity.web.ActivityCreationController;
+import cl.entrenos.activity.web.SavedActivityController;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import java.util.Locale;
 
 @ControllerAdvice(assignableTypes = {AccountAccessController.class, AdminReviewController.class,
-        PersonProfileController.class, ActivityCreationController.class})
+        PersonProfileController.class, ActivityCreationController.class, SavedActivityController.class})
 public class TextSizePreferenceModelAdvice {
 
     private final PersonProfileService profileService;

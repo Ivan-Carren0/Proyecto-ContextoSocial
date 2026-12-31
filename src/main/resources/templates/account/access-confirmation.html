@@ -4,6 +4,7 @@
 <body><main class="page-shell"><section class="form-card result-card" aria-labelledby="page-title">
     <p class="eyebrow">EntreNos</p><h1 id="page-title">Sesión iniciada</h1><p>Tu cuenta está activa y has iniciado sesión correctamente.</p>
     <a class="button button-secondary button-wide" th:if="${canEditPersonProfile}" th:href="@{/perfil}">Mi perfil y preferencias</a>
+    <a class="button button-secondary button-wide" th:if="${canEditPersonProfile}" th:href="@{/actividades/guardadas}">Actividades guardadas</a>
     <a class="button button-primary button-wide" th:href="@{/actividades/crear}">Crear una actividad</a>
     <form th:action="@{/logout}" method="post"><button class="button button-secondary button-wide" type="submit">Cerrar sesión</button></form>
 </section></main></body>
