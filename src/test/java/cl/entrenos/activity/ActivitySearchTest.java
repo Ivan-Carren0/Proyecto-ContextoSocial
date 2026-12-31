@@ -22,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
@@ -125,6 +126,51 @@ class ActivitySearchTest {
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("creador-"))))
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Precio"))))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")));
+    }
+
+    @Test
+    void allDateFilterWithoutDateBoundsReturnsAllPublishedResultsAndAccurateCount() throws Exception {
+        Account creator = saveCreator();
+        for (int index = 1; index <= 21; index++) {
+            saveActivityForCreator(creator, "Actividad Todas " + index);
+        }
+
+        var result = mockMvc.perform(get("/actividades").param("date", "all"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        Page<?> activities = (Page<?>) result.getModelAndView().getModel().get("results");
+        assertThat(activities.getContent()).hasSize(20);
+        assertThat(activities.getTotalElements()).isEqualTo(21);
+        assertThat(activities.getTotalPages()).isEqualTo(2);
+
+        Page<Activity> firstDatabasePage = activityRepository.searchPublished(
+                null, null, null, null, null, null, null, null, PageRequest.of(0, 1));
+        assertThat(firstDatabasePage.getContent()).hasSize(1);
+        assertThat(firstDatabasePage.getTotalElements()).isEqualTo(21);
+    }
+
+    @Test
+    void anonymousVisitorCanLoadLocationScriptButProtectedPagesAndApiWritesRemainProtected() throws Exception {
+        mockMvc.perform(get("/js/location-preference.js"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("navigator.geolocation")));
+
+        mockMvc.perform(get("/actividades/crear"))
+                .andExpect(status().is3xxRedirection());
+        mockMvc.perform(get("/actividades/guardadas"))
+                .andExpect(status().is3xxRedirection());
+        mockMvc.perform(get("/api/mi/inscripciones"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("AUTHENTICATION_REQUIRED")));
+
+        Account person = saveActivePerson("csrf-static-script@ejemplo.cl");
+        mockMvc.perform(post("/api/mi/inscripciones/recordatorios/vistos")
+                        .with(user(person.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/api/mi/inscripciones/recordatorios/vistos")
+                        .with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isOk());
     }
 
     @Test

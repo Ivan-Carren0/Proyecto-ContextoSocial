@@ -113,6 +113,7 @@ public class SecurityConfiguration {
                                 "/recuperar-contrasena",
                                 "/restablecer-contrasena",
                                 "/css/**",
+                                "/js/**",
                                 "/error"
                         ).permitAll()
 

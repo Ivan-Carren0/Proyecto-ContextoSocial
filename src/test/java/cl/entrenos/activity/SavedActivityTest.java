@@ -6,6 +6,7 @@ import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityStatus;
 import cl.entrenos.activity.domain.SavedActivity;
+import cl.entrenos.activity.domain.SavedActivityId;
 import cl.entrenos.activity.persistence.ActivityRepository;
 import cl.entrenos.activity.persistence.SavedActivityRepository;
 import org.junit.jupiter.api.AfterEach;
@@ -231,6 +232,33 @@ class SavedActivityTest {
     }
 
     @Test
+    void cancelledSavedActivityStaysStoredIsHiddenFromListAndCanStillBeRemoved() throws Exception {
+        Account owner = saveActivePerson("duena-actividad-cancelada@ejemplo.cl");
+        Activity published = saveActivity(owner, "Actividad publicada guardada");
+        Activity cancelled = saveActivity(owner, "Actividad cancelada guardada");
+        assertThat(cancelled.cancelForOrganizationRevocation(OffsetDateTime.now())).isTrue();
+        activityRepository.saveAndFlush(cancelled);
+        savedActivityRepository.saveAndFlush(new SavedActivity(owner, published));
+        savedActivityRepository.saveAndFlush(new SavedActivity(owner, cancelled));
+
+        assertThat(savedActivityRepository.count()).isEqualTo(2);
+        assertThat(savedActivityRepository.findById(new SavedActivityId(owner.getId(), cancelled.getId()))).isPresent();
+        assertThat(savedActivityRepository.findAllForPerson(owner.getId()))
+                .extracting(saved -> saved.getActivity().getId())
+                .containsExactly(published.getId());
+        mockMvc.perform(get("/actividades/guardadas").with(user(owner.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(published.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString(cancelled.getTitle()))));
+
+        mockMvc.perform(post(removeUrl(cancelled)).with(user(owner.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        assertThat(savedActivityRepository.findById(new SavedActivityId(owner.getId(), cancelled.getId()))).isEmpty();
+        assertThat(savedActivityRepository.count()).isEqualTo(1);
+    }
+
+    @Test
     void organizationsAndAdministratorsCannotReadOrChangeSavedActivities() throws Exception {
         Account organization = Account.pendingOrganization("org@ejemplo.cl", passwordEncoder.encode("clave-segura-prueba"),
                 OffsetDateTime.now());
@@ -358,7 +386,11 @@ class SavedActivityTest {
     }
 
     private Activity saveActivity(Account creator) {
-        return activityRepository.saveAndFlush(new Activity(creator, "Actividad guardada de prueba", "Socialización",
+        return saveActivity(creator, "Actividad guardada de prueba");
+    }
+
+    private Activity saveActivity(Account creator, String title) {
+        return activityRepository.saveAndFlush(new Activity(creator, title, "Socialización",
                 null, OffsetDateTime.now().plusDays(2), 60, 8, "Centro comunitario", Set.of(), OffsetDateTime.now()));
     }
 

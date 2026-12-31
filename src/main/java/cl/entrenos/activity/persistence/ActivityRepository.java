@@ -72,8 +72,10 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
                    OR lower(coalesce(a.commune, '')) LIKE :searchPattern ESCAPE '!')
               AND (:category IS NULL OR a.category = :category)
               AND (:commune IS NULL OR a.commune = :commune)
-              AND (:startsFrom IS NULL OR a.starts_at >= :startsFrom)
-              AND (:startsBefore IS NULL OR a.starts_at < :startsBefore)
+              AND (CAST(:startsFrom AS timestamp with time zone) IS NULL
+                   OR a.starts_at >= CAST(:startsFrom AS timestamp with time zone))
+              AND (CAST(:startsBefore AS timestamp with time zone) IS NULL
+                   OR a.starts_at < CAST(:startsBefore AS timestamp with time zone))
               AND (:nearKm IS NULL OR :viewerLatitude IS NULL OR :viewerLongitude IS NULL
                    OR (a.location_latitude IS NOT NULL AND a.location_longitude IS NOT NULL
                        AND 6371.0088 * 2 * ASIN(SQRT(
@@ -95,8 +97,10 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
                    OR lower(coalesce(a.commune, '')) LIKE :searchPattern ESCAPE '!')
               AND (:category IS NULL OR a.category = :category)
               AND (:commune IS NULL OR a.commune = :commune)
-              AND (:startsFrom IS NULL OR a.starts_at >= :startsFrom)
-              AND (:startsBefore IS NULL OR a.starts_at < :startsBefore)
+              AND (CAST(:startsFrom AS timestamp with time zone) IS NULL
+                   OR a.starts_at >= CAST(:startsFrom AS timestamp with time zone))
+              AND (CAST(:startsBefore AS timestamp with time zone) IS NULL
+                   OR a.starts_at < CAST(:startsBefore AS timestamp with time zone))
               AND (:nearKm IS NULL OR :viewerLatitude IS NULL OR :viewerLongitude IS NULL
                    OR (a.location_latitude IS NOT NULL AND a.location_longitude IS NOT NULL
                        AND 6371.0088 * 2 * ASIN(SQRT(
