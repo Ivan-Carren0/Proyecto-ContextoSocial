@@ -46,16 +46,24 @@ public class ActivityEnrollment {
     @Column(name = "reminder_viewed_at")
     private OffsetDateTime reminderViewedAt;
 
+    @Column(name = "share_support_needs", nullable = false)
+    private boolean shareSupportNeeds;
+
     protected ActivityEnrollment() {
     }
 
-    public ActivityEnrollment(Account person, Activity activity, OffsetDateTime now) {
+    public ActivityEnrollment(
+            Account person,
+            Activity activity,
+            OffsetDateTime now) {
+
         this.id = UUID.randomUUID();
         this.person = Objects.requireNonNull(person);
         this.activity = Objects.requireNonNull(activity);
         this.status = ActivityEnrollmentStatus.CONFIRMED;
         this.registeredAt = Objects.requireNonNull(now);
         this.updatedAt = now;
+        this.shareSupportNeeds = false;
     }
 
     public void confirmAgain(OffsetDateTime now) {
@@ -63,11 +71,41 @@ public class ActivityEnrollment {
         registeredAt = Objects.requireNonNull(now);
         updatedAt = now;
         reminderViewedAt = null;
+        shareSupportNeeds = false;
     }
 
     public void markCancelled(OffsetDateTime now) {
         status = ActivityEnrollmentStatus.CANCELLED;
         updatedAt = Objects.requireNonNull(now);
+        shareSupportNeeds = false;
+    }
+
+    public void changeSupportNeedsConsent(
+            boolean shareSupportNeeds,
+            OffsetDateTime now) {
+
+        Objects.requireNonNull(now);
+
+        if (status != ActivityEnrollmentStatus.CONFIRMED) {
+            throw new IllegalStateException(
+                    "La inscripción debe estar confirmada.");
+        }
+
+        if (activity.getStatus() != ActivityStatus.PUBLISHED) {
+            throw new IllegalStateException(
+                    "La actividad debe estar publicada.");
+        }
+
+        OffsetDateTime endsAt = activity.getStartsAt()
+                .plusMinutes(activity.getDurationMinutes());
+
+        if (now.isBefore(registeredAt) || !now.isBefore(endsAt)) {
+            throw new IllegalStateException(
+                    "El consentimiento no se puede modificar fuera del período de participación.");
+        }
+
+        this.shareSupportNeeds = shareSupportNeeds;
+        this.updatedAt = now;
     }
 
     public UUID getId() {
@@ -96,5 +134,9 @@ public class ActivityEnrollment {
 
     public OffsetDateTime getReminderViewedAt() {
         return reminderViewedAt;
+    }
+
+    public boolean isShareSupportNeeds() {
+        return shareSupportNeeds;
     }
 }
