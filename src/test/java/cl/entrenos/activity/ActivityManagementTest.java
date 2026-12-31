@@ -15,19 +15,21 @@ import cl.entrenos.activity.domain.OrganizationPost;
 import cl.entrenos.activity.domain.OrganizationPostCategory;
 import cl.entrenos.activity.domain.OrganizationProfile;
 import cl.entrenos.activity.domain.OrganizationVerificationState;
-import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
 import cl.entrenos.activity.persistence.ActivityCancellationNoticeRepository;
+import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
 import cl.entrenos.activity.persistence.ActivityRepository;
 import cl.entrenos.activity.persistence.OrganizationPostRepository;
 import cl.entrenos.activity.persistence.OrganizationProfileRepository;
+import cl.entrenos.activity.service.ActivityCancellationNoticeDispatcher;
+import cl.entrenos.activity.service.ActivityCancellationNoticeTransactions;
+import cl.entrenos.activity.service.ActivityEnrollmentService;
 import cl.entrenos.activity.service.ActivityManagementService;
 import cl.entrenos.activity.service.ActivityManagementView;
-import cl.entrenos.activity.service.ActivityEnrollmentService;
-import cl.entrenos.activity.service.CreatorActivityCancellationEmailSender;
 import cl.entrenos.activity.service.CreateActivityCommand;
 import cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityFullException;
 import cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityNotPublishedException;
 import cl.entrenos.activity.service.ActivityManagementExceptions.CapacityBelowConfirmedException;
+import cl.entrenos.activity.web.ActivityCancellationNoticeDispatchController;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,16 +39,19 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
+import org.springframework.core.env.Environment;
 import org.springframework.http.MediaType;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.mail.MailSendException;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -62,10 +67,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -83,21 +93,31 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 @Import(ActivityManagementTest.ManagementClockConfiguration.class)
-@TestPropertySource(properties = "spring.datasource.url=jdbc:h2:mem:rf16-management-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE")
+@TestPropertySource(properties = {
+        "spring.datasource.url=jdbc:h2:mem:rf16-management-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE",
+        "entrenos.jobs.activity-cancellation-dispatch.enabled=true",
+        "CRON_SECRET=rf16-test-job-token",
+        "entrenos.jobs.activity-cancellation-dispatch.batch-size=2"
+})
 class ActivityManagementTest {
     private static final Instant BASE = Instant.parse("2026-07-01T12:00:00Z");
+    private static final String JOB_ENDPOINT = "/internal/jobs/activity-cancellation-notices";
+    private static final String JOB_TOKEN_HEADER = "Authorization";
+    private static final String JOB_TOKEN = "rf16-test-job-token";
 
     @Autowired private MockMvc mockMvc;
     @Autowired private AccountRepository accountRepository;
     @Autowired private OrganizationProfileRepository organizationProfileRepository;
     @Autowired private ActivityRepository activityRepository;
-    @Autowired private ActivityEnrollmentRepository enrollmentRepository;
+    @MockitoSpyBean private ActivityEnrollmentRepository enrollmentRepository;
     @Autowired private ActivityCancellationNoticeRepository noticeRepository;
     @Autowired private OrganizationPostRepository organizationPostRepository;
     @Autowired private ActivityManagementService managementService;
     @Autowired private ActivityEnrollmentService enrollmentService;
-    @Autowired private CreatorActivityCancellationEmailSender cancellationEmailSender;
+    @Autowired private ActivityCancellationNoticeTransactions noticeTransactions;
+    @Autowired private ActivityCancellationNoticeDispatcher noticeDispatcher;
     @Autowired private MutableClock clock;
+    @Autowired private Environment environment;
 
     @MockitoBean private org.springframework.mail.javamail.JavaMailSender mailSender;
 
@@ -221,7 +241,7 @@ class ActivityManagementTest {
     }
 
     @Test
-    void cancellationAtExactTwentyFourHourCutoffClosesEnrollmentsAndNotifiesAllConfirmedOnce() throws Exception {
+    void cancellationAtExactTwentyFourHourCutoffQueuesOneNoticePerConfirmedEnrollment() throws Exception {
         Account creator = savePerson("creadora@ejemplo.cl", "Creadora", null);
         Account first = savePerson("primera@ejemplo.cl", "Primera", null);
         Account second = savePerson("segunda@ejemplo.cl", "Segunda", null);
@@ -244,9 +264,25 @@ class ActivityManagementTest {
                 .get().extracting(e -> e.getStatus()).isEqualTo(ActivityEnrollmentStatus.CANCELLED);
         assertThat(enrollmentRepository.findByPerson_IdAndActivity_Id(second.getId(), activity.getId()))
                 .get().extracting(e -> e.getStatus()).isEqualTo(ActivityEnrollmentStatus.CANCELLED);
-        verify(mailSender, times(2)).send(org.mockito.ArgumentMatchers.any(SimpleMailMessage.class));
         assertThat(noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId()))
                 .hasSize(2)
+                .allSatisfy(notice -> {
+                    assertThat(notice.getStatus()).isEqualTo(ActivityCancellationNoticeStatus.PENDING);
+                    assertThat(notice.getAttemptCount()).isZero();
+                });
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
+
+        mockMvc.perform(get("/actividades"))
+                .andExpect(status().isOk());
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
+
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(2))
+                .andExpect(jsonPath("$.sent").value(2))
+                .andExpect(jsonPath("$.retried").value(0));
+        verify(mailSender, times(2)).send(any(SimpleMailMessage.class));
+        assertThat(noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId()))
                 .allSatisfy(notice -> {
                     assertThat(notice.getStatus()).isEqualTo(ActivityCancellationNoticeStatus.SENT);
                     assertThat(notice.getAttemptCount()).isEqualTo(1);
@@ -257,6 +293,9 @@ class ActivityManagementTest {
                         .with(user(creator.getEmailNormalized()).roles("PERSON")).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("CANCELLED"));
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(0));
         verify(mailSender, times(2)).send(org.mockito.ArgumentMatchers.any(SimpleMailMessage.class));
         mockMvc.perform(get("/api/mi/inscripciones").with(user(first.getEmailNormalized()).roles("PERSON")))
                 .andExpect(status().isOk())
@@ -286,13 +325,40 @@ class ActivityManagementTest {
         List<ActivityCancellationNotice> pending = noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId());
         assertThat(pending).hasSize(1);
         assertThat(pending.getFirst().getStatus()).isEqualTo(ActivityCancellationNoticeStatus.PENDING);
-        assertThat(pending.getFirst().getAttemptCount()).isEqualTo(1);
-        assertThat(pending.getFirst().getLastErrorCode()).isEqualTo("MAIL_SEND_FAILED");
-        assertThat(pending.getFirst().getAvailableAt()).isEqualTo(now().plusMinutes(1));
+        assertThat(pending.getFirst().getAttemptCount()).isZero();
+
+        mockMvc.perform(get("/actividades")).andExpect(status().isOk());
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
+        mockMvc.perform(get(JOB_ENDPOINT)).andExpect(status().isUnauthorized());
+
+        mockMvc.perform(post(JOB_ENDPOINT))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("JOB_TOKEN_REQUIRED"));
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer incorrecto"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("JOB_TOKEN_REQUIRED"));
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
+
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(1))
+                .andExpect(jsonPath("$.sent").value(0))
+                .andExpect(jsonPath("$.retried").value(1));
+        ActivityCancellationNotice retryScheduled = noticeRepository
+                .findByActivityIdOrderByPersonAccountId(activity.getId()).getFirst();
+        assertThat(retryScheduled.getAttemptCount()).isEqualTo(1);
+        assertThat(retryScheduled.getLastErrorCode()).isEqualTo("MAIL_SEND_FAILED");
+        assertThat(retryScheduled.getAvailableAt()).isEqualTo(now().plusMinutes(1));
+
+        clock.setInstant(BASE.plusSeconds(2 * 60L));
+        mockMvc.perform(get("/actividades")).andExpect(status().isOk());
+        verify(mailSender, times(1)).send(any(SimpleMailMessage.class));
 
         reset(mailSender);
-        clock.setInstant(BASE.plusSeconds(2 * 60L));
-        cancellationEmailSender.retryPendingAfterStartup();
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(1))
+                .andExpect(jsonPath("$.sent").value(1));
         verify(mailSender, times(1)).send(any(SimpleMailMessage.class));
 
         List<ActivityCancellationNotice> sent = noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId());
@@ -300,6 +366,167 @@ class ActivityManagementTest {
         assertThat(sent.getFirst().getStatus()).isEqualTo(ActivityCancellationNoticeStatus.SENT);
         assertThat(sent.getFirst().getAttemptCount()).isEqualTo(2);
         assertThat(sent.getFirst().getSentAt()).isEqualTo(now());
+    }
+
+    @Test
+    void dispatcherProcessesOneBoundedBatchAndRedactsSentSnapshotsAfterNinetyDays() throws Exception {
+        Account creator = savePerson("lote-creadora@ejemplo.cl", "Creadora", null);
+        Activity activity = saveActivity(creator, BASE.plusSeconds(48 * 3600L), 3, "Actividad por lotes");
+        for (int index = 0; index < 3; index++) {
+            Account participant = savePerson("lote-persona-" + index + "@ejemplo.cl", "Participante " + index, null);
+            enrollmentRepository.saveAndFlush(new ActivityEnrollment(participant, activity, now()));
+        }
+
+        mockMvc.perform(post("/api/mi/actividades/" + activity.getId() + "/cancelacion")
+                        .with(user(creator.getEmailNormalized()).roles("PERSON")).with(csrf()))
+                .andExpect(status().isOk());
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(2))
+                .andExpect(jsonPath("$.sent").value(2));
+        assertThat(noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId()))
+                .filteredOn(notice -> notice.getStatus() == ActivityCancellationNoticeStatus.PENDING)
+                .hasSize(1);
+        verify(mailSender, times(2)).send(any(SimpleMailMessage.class));
+
+        clock.setInstant(BASE.plus(Duration.ofDays(91)));
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(1))
+                .andExpect(jsonPath("$.sent").value(1))
+                .andExpect(jsonPath("$.redacted").value(2));
+
+        List<ActivityCancellationNotice> retained = noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId());
+        assertThat(retained).hasSize(3);
+        assertThat(retained).allSatisfy(notice ->
+                assertThat(notice.getStatus()).isEqualTo(ActivityCancellationNoticeStatus.SENT));
+        assertThat(retained.stream().filter(notice -> notice.getRecipientEmail() == null).count()).isEqualTo(2);
+        assertThat(retained.stream().filter(notice -> notice.getActivityTitle() == null).count()).isEqualTo(2);
+        verify(mailSender, times(3)).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void queuedNoticesDoNotHoldLeasesWhileAnEarlierDeliveryCrossesTheLeaseWindow() {
+        Account creator = savePerson("lease-lote-creadora@ejemplo.cl", "Creadora", null);
+        Account firstParticipant = savePerson("lease-lote-primera@ejemplo.cl", "Primera", null);
+        Account secondParticipant = savePerson("lease-lote-segunda@ejemplo.cl", "Segunda", null);
+        Activity firstActivity = saveActivity(creator, BASE.plusSeconds(48 * 3600L), 2, "Primera actividad");
+        Activity secondActivity = saveActivity(creator, BASE.plusSeconds(48 * 3600L), 2, "Segunda actividad");
+        enrollmentRepository.saveAndFlush(new ActivityEnrollment(firstParticipant, firstActivity, now()));
+        enrollmentRepository.saveAndFlush(new ActivityEnrollment(secondParticipant, secondActivity, now()));
+
+        managementService.cancelOwnActivity(creator.getEmailNormalized(), firstActivity.getId());
+        clock.setInstant(BASE.plusSeconds(1));
+        managementService.cancelOwnActivity(creator.getEmailNormalized(), secondActivity.getId());
+
+        AtomicBoolean firstDelivery = new AtomicBoolean(true);
+        doAnswer(invocation -> {
+            if (firstDelivery.compareAndSet(true, false)) {
+                List<ActivityCancellationNotice> notices = noticeRepository.findAll();
+                assertThat(notices).filteredOn(notice ->
+                        notice.getStatus() == ActivityCancellationNoticeStatus.SENDING).hasSize(1);
+                assertThat(notices).filteredOn(notice ->
+                        notice.getStatus() == ActivityCancellationNoticeStatus.PENDING).hasSize(1);
+                clock.setInstant(BASE.plus(Duration.ofMinutes(16)));
+            }
+            return null;
+        }).when(mailSender).send(any(SimpleMailMessage.class));
+
+        ActivityCancellationNoticeDispatcher.DispatchResult result = noticeDispatcher.dispatchOneBatch();
+
+        assertThat(result.claimed()).isEqualTo(2);
+        assertThat(result.sent()).isEqualTo(2);
+        assertThat(noticeRepository.findAll())
+                .allSatisfy(notice -> assertThat(notice.getStatus()).isEqualTo(ActivityCancellationNoticeStatus.SENT));
+    }
+
+    @Test
+    void smtpTimeoutsAreShorterThanTheNoticeLease() {
+        long connectionTimeout = environment.getRequiredProperty(
+                "spring.mail.properties.mail.smtp.connectiontimeout", Long.class);
+        long readTimeout = environment.getRequiredProperty(
+                "spring.mail.properties.mail.smtp.timeout", Long.class);
+        long writeTimeout = environment.getRequiredProperty(
+                "spring.mail.properties.mail.smtp.writetimeout", Long.class);
+
+        assertThat(connectionTimeout + readTimeout + writeTimeout)
+                .isLessThan(Duration.ofMinutes(15).toMillis());
+    }
+
+    @Test
+    void dispatcherRejectsBatchesAboveTheHobbyExecutionBudget() {
+        assertThatThrownBy(() -> new ActivityCancellationNoticeDispatcher(
+                mailSender,
+                noticeTransactions,
+                clock,
+                "",
+                11,
+                Duration.ofDays(90)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("entre 1 y 10");
+    }
+
+    @Test
+    void enabledDispatchRequiresAConfiguredSecret() {
+        assertThatThrownBy(() -> new ActivityCancellationNoticeDispatchController(noticeDispatcher, "  "))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("requiere un token");
+    }
+
+    @Test
+    void workersDoNotClaimSameNoticeAndExpiredLeaseCanBeRecovered() throws Exception {
+        Account creator = savePerson("lease-creadora@ejemplo.cl", "Creadora", null);
+        Account participant = savePerson("lease-persona@ejemplo.cl", "Participante", null);
+        Activity activity = saveActivity(creator, BASE.plusSeconds(48 * 3600L), 1, "Actividad con lease");
+        enrollmentRepository.saveAndFlush(new ActivityEnrollment(participant, activity, now()));
+        managementService.cancelOwnActivity(creator.getEmailNormalized(), activity.getId());
+
+        List<Object> workerClaims = runConcurrently(
+                () -> noticeTransactions.claimDueBatch(now(), 2),
+                () -> noticeTransactions.claimDueBatch(now(), 2));
+        assertThat(workerClaims).allMatch(List.class::isInstance);
+        int totalClaims = workerClaims.stream().map(List.class::cast).mapToInt(List::size).sum();
+        assertThat(totalClaims).isEqualTo(1);
+
+        ActivityCancellationNotice firstClaim = noticeRepository
+                .findByActivityIdOrderByPersonAccountId(activity.getId()).getFirst();
+        assertThat(firstClaim.getStatus()).isEqualTo(ActivityCancellationNoticeStatus.SENDING);
+        assertThat(firstClaim.getAttemptCount()).isEqualTo(1);
+        UUID firstLeaseToken = firstClaim.getLeaseToken();
+
+        clock.setInstant(BASE.plus(Duration.ofMinutes(16)));
+        List<ActivityCancellationNoticeTransactions.ClaimedNotice> recovered =
+                noticeTransactions.claimDueBatch(now(), 2);
+        assertThat(recovered).hasSize(1);
+        assertThat(recovered.getFirst().id()).isEqualTo(firstClaim.getId());
+        assertThat(recovered.getFirst().leaseToken()).isNotEqualTo(firstLeaseToken);
+        assertThat(noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId()).getFirst().getAttemptCount())
+                .isEqualTo(2);
+    }
+
+    @Test
+    void rollbackDoesNotPersistCancellationNoticesOrSendMail() throws Exception {
+        Account creator = savePerson("rollback-creadora@ejemplo.cl", "Creadora", null);
+        Account participant = savePerson("rollback-persona@ejemplo.cl", "Participante", null);
+        Activity activity = saveActivity(creator, BASE.plusSeconds(48 * 3600L), 1, "Cancelación con rollback");
+        ActivityEnrollment enrollment = enrollmentRepository
+                .saveAndFlush(new ActivityEnrollment(participant, activity, now()));
+        doThrow(new IllegalStateException("fallo simulado al cerrar inscripciones"))
+                .when(enrollmentRepository).cancelConfirmedForActivity(eq(activity.getId()), any(OffsetDateTime.class));
+
+        assertThatThrownBy(() -> managementService.cancelOwnActivity(
+                creator.getEmailNormalized(), activity.getId()))
+                .isInstanceOf(IllegalStateException.class);
+
+        assertThat(activityRepository.findById(activity.getId()).orElseThrow().getStatus())
+                .isEqualTo(ActivityStatus.PUBLISHED);
+        assertThat(enrollmentRepository.findById(enrollment.getId()).orElseThrow().getStatus())
+                .isEqualTo(ActivityEnrollmentStatus.CONFIRMED);
+        assertThat(noticeRepository.countByActivityId(activity.getId())).isZero();
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(0));
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
     }
 
     @Test

@@ -41,6 +41,15 @@ public class ActivityCancellationNoticeTransactions {
                 .ifPresent(notice -> notice.scheduleRetry(leaseToken, now));
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public int redactSentSnapshotsBefore(OffsetDateTime cutoff, int limit) {
+        List<ActivityCancellationNotice> notices = noticeRepository.findSentBeforeForUpdate(
+                cutoff, PageRequest.of(0, limit));
+        notices.forEach(ActivityCancellationNotice::redactSentSnapshot);
+        noticeRepository.saveAllAndFlush(notices);
+        return notices.size();
+    }
+
     public record ClaimedNotice(UUID id, UUID leaseToken, String recipientEmail, String activityTitle) {
         private static ClaimedNotice from(ActivityCancellationNotice notice) {
             return new ClaimedNotice(notice.getId(), notice.getLeaseToken(),

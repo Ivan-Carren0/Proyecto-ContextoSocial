@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "rf16-activity-cancellation-notices": {
+      "schedule": "*/15 * * * *",
+      "path": "/internal/jobs/activity-cancellation-notices",
+      "requestMethod": "POST"
+    }
+  }
+}

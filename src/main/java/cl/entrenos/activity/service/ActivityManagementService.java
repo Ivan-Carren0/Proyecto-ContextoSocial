@@ -11,7 +11,6 @@ import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
 import cl.entrenos.activity.persistence.ActivityCancellationNoticeRepository;
 import cl.entrenos.activity.persistence.ActivityRepository;
 import cl.entrenos.activity.persistence.EnrollmentCancellationRecipientProjection;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,7 +41,6 @@ public class ActivityManagementService {
     private final ActivityEnrollmentRepository enrollmentRepository;
     private final ActivityCancellationNoticeRepository noticeRepository;
     private final OrganizationPostService organizationPostService;
-    private final ApplicationEventPublisher eventPublisher;
     private final Clock clock;
 
     public ActivityManagementService(
@@ -51,14 +49,12 @@ public class ActivityManagementService {
             ActivityEnrollmentRepository enrollmentRepository,
             ActivityCancellationNoticeRepository noticeRepository,
             OrganizationPostService organizationPostService,
-            ApplicationEventPublisher eventPublisher,
             Clock clock) {
         this.creationService = creationService;
         this.activityRepository = activityRepository;
         this.enrollmentRepository = enrollmentRepository;
         this.noticeRepository = noticeRepository;
         this.organizationPostService = organizationPostService;
-        this.eventPublisher = eventPublisher;
         this.clock = clock;
     }
 
@@ -139,10 +135,6 @@ public class ActivityManagementService {
         }
         enrollmentRepository.cancelConfirmedForActivity(
                 activityId, occurredAt);
-        if (!notices.isEmpty()) {
-            eventPublisher.publishEvent(new CreatorActivityCancelledEvent(
-                    activityId, occurredAt, notices.stream().map(ActivityCancellationNotice::getId).toList()));
-        }
         return toView(activity, 0);
     }
 

@@ -82,7 +82,12 @@ public class SecurityConfiguration {
                 .requestCache(cache ->
                         cache.requestCache(new NullRequestCache()))
                 .csrf(csrf ->
-                        csrf.csrfTokenRepository(csrfTokenRepository))
+                        csrf.csrfTokenRepository(csrfTokenRepository)
+                                .ignoringRequestMatchers(request ->
+                                        HttpMethod.POST.matches(request.getMethod())
+                                                && "/internal/jobs/activity-cancellation-notices"
+                                                .equals(request.getRequestURI().substring(
+                                                        request.getContextPath().length()))))
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint((request, response, exception) -> {
                             if (isApiRequest(request)) {
@@ -116,6 +121,9 @@ public class SecurityConfiguration {
                                 "/js/**",
                                 "/error"
                         ).permitAll()
+
+                        .requestMatchers(HttpMethod.POST,
+                                "/internal/jobs/activity-cancellation-notices").permitAll()
 
                         .requestMatchers(HttpMethod.GET, "/actividades").permitAll()
                         .requestMatchers(new RegexRequestMatcher(
@@ -198,7 +206,8 @@ public class SecurityConfiguration {
 
     private static boolean isApiRequest(HttpServletRequest request) {
         String requestPath = request.getRequestURI().substring(request.getContextPath().length());
-        return "/api".equals(requestPath) || requestPath.startsWith("/api/");
+        return "/api".equals(requestPath) || requestPath.startsWith("/api/")
+                || requestPath.startsWith("/internal/jobs/");
     }
 
     private static void writeApiError(HttpServletResponse response, int status, String code, String message)

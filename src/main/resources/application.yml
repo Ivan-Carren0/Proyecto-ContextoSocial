@@ -25,6 +25,9 @@ spring:
           starttls:
             enable: true
             required: true
+          connectiontimeout: 5000
+          timeout: 10000
+          writetimeout: 10000
   thymeleaf:
     cache: ${ENTRENOS_THYMELEAF_CACHE:false}
 
@@ -41,6 +44,12 @@ entrenos:
     base-url: ${ENTRENOS_APP_BASE_URL:http://localhost:8080}
   mail:
     from: ${ENTRENOS_MAIL_USERNAME:}
+  jobs:
+    activity-cancellation-dispatch:
+      enabled: ${ENTRENOS_ACTIVITY_CANCELLATION_DISPATCH_ENABLED:false}
+      token: ${CRON_SECRET:}
+      batch-size: ${ENTRENOS_ACTIVITY_CANCELLATION_DISPATCH_BATCH_SIZE:10}
+      sent-snapshot-retention: ${ENTRENOS_ACTIVITY_CANCELLATION_SENT_RETENTION:P90D}
   registration:
     verification-token-ttl: PT24H
     verification-resend-cooldown: PT1M

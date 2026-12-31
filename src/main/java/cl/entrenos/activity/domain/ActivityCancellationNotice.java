@@ -30,10 +30,10 @@ public class ActivityCancellationNotice {
     @Column(name = "person_account_id", nullable = false)
     private UUID personAccountId;
 
-    @Column(name = "recipient_email", nullable = false, length = 254)
+    @Column(name = "recipient_email", length = 254)
     private String recipientEmail;
 
-    @Column(name = "activity_title", nullable = false, length = 120)
+    @Column(name = "activity_title", length = 120)
     private String activityTitle;
 
     @Enumerated(EnumType.STRING)
@@ -109,6 +109,14 @@ public class ActivityCancellationNotice {
         leaseUntil = null;
         lastErrorCode = "MAIL_SEND_FAILED";
         return true;
+    }
+
+    public void redactSentSnapshot() {
+        if (status != ActivityCancellationNoticeStatus.SENT) {
+            throw new IllegalStateException("Solo se pueden anonimizar avisos enviados.");
+        }
+        recipientEmail = null;
+        activityTitle = null;
     }
 
     private boolean isCurrentClaim(UUID token) {

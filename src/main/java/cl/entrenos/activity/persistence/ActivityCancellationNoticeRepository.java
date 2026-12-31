@@ -33,4 +33,16 @@ public interface ActivityCancellationNoticeRepository extends JpaRepository<Acti
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select notice from ActivityCancellationNotice notice where notice.id = :id")
     Optional<ActivityCancellationNotice> findByIdForUpdate(@Param("id") UUID id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+            select notice
+            from ActivityCancellationNotice notice
+            where notice.status = cl.entrenos.activity.domain.ActivityCancellationNoticeStatus.SENT
+              and notice.sentAt < :cutoff
+              and notice.recipientEmail is not null
+            order by notice.sentAt asc, notice.id asc
+            """)
+    List<ActivityCancellationNotice> findSentBeforeForUpdate(
+            @Param("cutoff") OffsetDateTime cutoff, Pageable pageable);
 }
