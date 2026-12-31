@@ -30,7 +30,7 @@ public interface OrganizationPostRepository
             AND creator.adminApproved = true
             AND activity.status = :activityStatus
             AND activity.startsAt > :minimumStart
-            ORDER BY post.publishedAt DESC
+            ORDER BY post.publishedAt DESC, post.id ASC
             """)
     List<OrganizationPost> findVisiblePosts(
             @Param("verificationState")
@@ -48,6 +48,8 @@ public interface OrganizationPostRepository
 
     List<OrganizationPost> findByOrganization_AccountIdOrderByPublishedAtDesc(UUID organizationId);
 
+    Optional<OrganizationPost> findByIdAndOrganization_AccountId(UUID id, UUID organizationId);
+
     List<OrganizationPost> findByActivity_Id(UUID activityId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -55,6 +57,10 @@ public interface OrganizationPostRepository
             SELECT post
             FROM OrganizationPost post
             WHERE post.id = :id
+            AND post.organization.accountId = :organizationId
             """)
-    Optional<OrganizationPost> findByIdForUpdate(@Param("id") UUID id);
+    Optional<OrganizationPost> findOwnedPostForUpdate(
+            @Param("id") UUID id,
+            @Param("organizationId") UUID organizationId
+    );
 }
