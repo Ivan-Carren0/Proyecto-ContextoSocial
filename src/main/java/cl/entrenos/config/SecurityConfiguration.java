@@ -75,7 +75,6 @@ public class SecurityConfiguration {
                 .csrf(csrf ->
                         csrf.csrfTokenRepository(csrfTokenRepository))
                 .authorizeHttpRequests(authorize -> authorize
-
                         .requestMatchers(
                                 "/",
                                 "/registro",
@@ -86,6 +85,8 @@ public class SecurityConfiguration {
                                 "/css/**",
                                 "/error"
                         ).permitAll()
+
+                        .requestMatchers(HttpMethod.GET, "/actividades").permitAll()
 
                         .requestMatchers(
                                 HttpMethod.GET,
