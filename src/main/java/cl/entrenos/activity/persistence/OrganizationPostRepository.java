@@ -24,7 +24,8 @@ public interface OrganizationPostRepository
             FROM OrganizationPost post
             JOIN FETCH post.organization organization
             JOIN FETCH post.activity activity
-            JOIN activity.creator creator
+            JOIN FETCH activity.creator creator
+            LEFT JOIN FETCH creator.personProfile
             WHERE organization.verificationState = :verificationState
             AND creator.status = :accountStatus
             AND creator.adminApproved = true

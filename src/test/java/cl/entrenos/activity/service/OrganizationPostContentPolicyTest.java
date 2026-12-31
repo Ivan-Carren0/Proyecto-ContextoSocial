@@ -16,7 +16,17 @@ class OrganizationPostContentPolicyTest {
             "Anticipo de sueldo",
             "Solicita dinero por chat",
             "Educación financiera: solicita tu crédito por WhatsApp",
-            "Solicita dinero en https://ejemplo.cl"
+            "Solicita dinero en https://ejemplo.cl",
+            "Te presto dinero por WhatsApp",
+            "Te ofrezco un préstamo por WhatsApp",
+            "Te prestaré efectivo en https://finanzas.ejemplo.cl",
+            "Te entregaré un anticipo de efectivo por Telegram",
+            "Te facilitaríamos un crédito en https://finanzas.ejemplo.cl",
+            "Te doy un préstamo por Telegram",
+            "Te financiamos un crédito personal, contáctanos en t.me/finanzas",
+            "Te adelanto efectivo por chat",
+            "Te anticipo el sueldo por https://ejemplo.cl/solicitud",
+            "Solicita un anticipo salarial por WhatsApp"
     })
     void shouldRejectProhibitedFinancialContent(String content) {
 
@@ -35,8 +45,11 @@ class OrganizationPostContentPolicyTest {
             "Taller de prevención de estafas de préstamos",
             "Adelanto de la programación cultural",
             "Préstamo de libros",
+            "Prestar libros por WhatsApp",
             "Créditos académicos",
-            "Taller de educación financiera"
+            "Taller de educación financiera",
+            "Taller educativo sobre créditos y préstamos",
+            "Talleres educativos de prevención de fraudes relacionados con préstamos"
     })
     void shouldAcceptCommunityContent(String content) {
 

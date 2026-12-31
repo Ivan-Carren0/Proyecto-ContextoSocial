@@ -10,7 +10,7 @@ public final class OrganizationPostContentPolicy {
             "(?:microcreditos?|creditos?|microprestamos?|prestamos?|"
                     + "financiamiento\\s+(?:rapido|inmediato|facil|personal)|"
                     + "(?:adelantos?|anticipos?)\\s+(?:(?:de|en)\\s+)?"
-                    + "(?:dinero|efectivo|sueldo|salario|nomina|pension)|"
+                    + "(?:dinero|efectivo|sueldo|salario|salarial|salariales|nomina|pension)|"
                     + "(?:dinero|efectivo)\\s+(?:rapido|inmediato|facil|al instante))";
 
     private static final Pattern FINANCIAL_CONTENT =
@@ -19,11 +19,15 @@ public final class OrganizationPostContentPolicy {
     private static final Pattern NON_FINANCIAL_CONTENT = Pattern.compile(
             "\\b(?:creditos?\\s+(?:academicos?|universitarios?|curriculares?)|"
                     + "prestamos?\\s+de\\s+(?:libros?|bicicletas?|materiales?|equipos?|herramientas?)|"
+                    + "prestar\\s+(?:libros?|bicicletas?|materiales?|equipos?|herramientas?)|"
+                    + "prest(?:o|as|a|amos|an|e|en|aba|aban|are|ara|aran|aria|arias|"
+                    + "ariamos|arian)\\s+(?:libros?|bicicletas?|materiales?|equipos?|herramientas?)|"
                     + "prestamos\\s+servicios)\\b"
     );
 
     private static final Pattern EDUCATIONAL_CONTENT = Pattern.compile(
-            "\\b(?:educacion financiera|prevencion de (?:estafas|fraudes)|"
+            "\\b(?:taller(?:es)?\\s+(?:educativos?|educativas?)|educacion financiera|"
+                    + "prevencion de (?:estafas|fraudes)|"
                     + "alerta (?:de|sobre) (?:estafas|fraudes)|"
                     + "riesgos? (?:de|del) (?:los |las )?(?:creditos?|prestamos?)|"
                     + "como evitar (?:estafas|fraudes))\\b"
@@ -36,10 +40,40 @@ public final class OrganizationPostContentPolicy {
                     + PRODUCT + "\\b"
     );
 
+    private static final String FINANCIAL_OFFER_VERB =
+            "(?:prestar|presto|prestas|presta|prestamos|prestan|preste|presten|"
+                    + "prestaba|prestaban|prestare|prestaras|prestara|prestaran|"
+                    + "prestaria|prestarias|prestariamos|prestarian|"
+                    + "financiar|financio|financias|financia|financiamos|financian|"
+                    + "financie|financien|financiaba|financiaban|financiare|"
+                    + "financiara|financiaran|financiaria|financiarian|"
+                    + "acreditar|acredito|acreditas|acredita|acreditamos|acreditan|"
+                    + "conceder|concedo|concedes|concede|concedemos|conceden|"
+                    + "otorgar|otorgo|otorgas|otorga|otorgamos|otorgan|"
+                    + "aprobar|apruebo|apruebas|aprueba|aprobamos|aprueban|"
+                    + "adelantar|adelanto|adelantas|adelanta|adelantamos|adelantan|"
+                    + "anticipar|anticipo|anticipas|anticipa|anticipamos|anticipan|"
+                    + "ofrecer|ofrezco|ofreces|ofrece|ofrecemos|ofrecen|ofrezca|ofrezcan|"
+                    + "ofrecia|ofrecian|ofrecere|ofrecera|ofreceran|ofreceria|ofrecerian|"
+                    + "entregar|entrego|entregas|entrega|entregamos|entregan|entregue|entreguen|"
+                    + "entregaba|entregaban|entregare|entregara|entregaran|entregaria|entregarian|"
+                    + "facilitar|facilito|facilitas|facilita|facilitamos|facilitan|"
+                    + "hago|haces|hace|hacemos|hacen|hare|hara|haran|haria|harian|"
+                    + "doy|das|da|damos|dan|di|dio|dieron|dare|dara|daran|daria|darian)";
+
+    private static final String FINANCIAL_OFFER_TARGET =
+            "(?:" + PRODUCT + "|dinero|efectivo|plata|lucas|sueldo|salario|nomina|pension)";
+
+    private static final Pattern FINANCIAL_VERBAL_OFFER = Pattern.compile(
+            "\\b(?:(?:te|le|les)\\s+)?" + FINANCIAL_OFFER_VERB + "\\s+"
+                    + "(?:(?:tu|tus|un|una|el|la|los|las|ahora|hoy)\\s+){0,3}"
+                    + FINANCIAL_OFFER_TARGET + "\\b"
+    );
+
     private static final Pattern CASH_CONTACT = Pattern.compile(
             "\\b(?:solicita(?:r)?|pide|obten|consigue|recibe|te damos|ofrecemos|entregamos)\\s+"
                     + "(?:(?:tu|tus|un|una|el|la|ahora|hoy)\\s+){0,3}"
-                    + "(?:dinero|efectivo)\\b.{0,60}\\b"
+                    + "(?:dinero|efectivo|plata|lucas)\\b.{0,60}\\b"
                     + "(?:(?:por chat|por whatsapp|por telegram|por mensaje privado|"
                     + "enlace de solicitud|link de solicitud)\\b|https?://|www\\.|wa\\.me/|t\\.me/)"
     );
@@ -75,10 +109,13 @@ public final class OrganizationPostContentPolicy {
         boolean offer =
                 DIRECT_OFFER.matcher(normalized).find();
 
+        boolean verbalOffer =
+                FINANCIAL_VERBAL_OFFER.matcher(normalized).find();
+
         boolean cashContact =
                 CASH_CONTACT.matcher(normalized).find();
 
-        if (offer || cashContact || (financial && !educational)) {
+        if (offer || verbalOffer || cashContact || (financial && !educational)) {
 
             throw new InvalidOrganizationPostException(
                     field,

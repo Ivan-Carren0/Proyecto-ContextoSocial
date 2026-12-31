@@ -18,8 +18,11 @@ import cl.entrenos.activity.service.OrganizationPostCommand;
 import cl.entrenos.activity.service.OrganizationPostService;
 import cl.entrenos.activity.service.OrganizationPostView;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import jakarta.servlet.http.Cookie;
 
+import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,6 +38,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -97,6 +101,12 @@ class OrganizationPostTest {
 
     @Autowired
     private Clock clock;
+
+    @Autowired
+    private EntityManager entityManager;
+
+    @Autowired
+    private EntityManagerFactory entityManagerFactory;
 
     @MockitoBean
     private JavaMailSender mailSender;
@@ -161,6 +171,42 @@ class OrganizationPostTest {
                 .andExpect(content().string(
                         containsString("Organización RF-08")
                 ));
+    }
+
+    @Test
+    @Transactional
+    void publicFeedLoadsCreatorsInTheFeedQueryAndPreservesPublishedAtOrdering() {
+
+        Activity ownerActivity = createActivity(owner, now().plusDays(2));
+        Activity otherActivity = createActivity(other, now().plusDays(2));
+        UUID ownerPostId = postService.create(OWNER_EMAIL,
+                command(ownerActivity.getId(), "Novedad de la organización"));
+        UUID otherPostId = postService.create(OTHER_EMAIL,
+                command(otherActivity.getId(), "Novedad de otra organización"));
+        jdbcTemplate.update("UPDATE organization_post SET published_at = ? WHERE id = ?",
+                now().minusMinutes(40), ownerPostId);
+        jdbcTemplate.update("UPDATE organization_post SET published_at = ? WHERE id = ?",
+                now().minusMinutes(10), otherPostId);
+
+        entityManager.clear();
+        var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+        boolean statisticsWereEnabled = statistics.isStatisticsEnabled();
+        statistics.setStatisticsEnabled(true);
+
+        try {
+            statistics.clear();
+            var feed = postService.getFeed();
+
+            assertThat(statistics.getEntityFetchCount())
+                    .as("El feed no debe cargar activity.creator con consultas diferidas por organización")
+                    .isZero();
+            assertThat(feed).extracting(OrganizationPostView::title)
+                    .containsExactly("Novedad de otra organización", "Novedad de la organización");
+            assertThat(feed).extracting(OrganizationPostView::organizationName)
+                    .containsExactly("Otra organización", "Organización RF-08");
+        } finally {
+            statistics.setStatisticsEnabled(statisticsWereEnabled);
+        }
     }
 
     @Test
