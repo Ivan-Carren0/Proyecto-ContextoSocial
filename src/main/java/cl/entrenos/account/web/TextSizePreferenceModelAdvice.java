@@ -3,6 +3,7 @@ package cl.entrenos.account.web;
 import cl.entrenos.account.domain.TextSize;
 import cl.entrenos.account.service.PersonProfileService;
 import cl.entrenos.activity.web.ActivityCreationController;
+import cl.entrenos.activity.web.OrganizationPostController;
 import cl.entrenos.activity.web.ActivitySearchController;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -12,11 +13,11 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import java.util.Locale;
 
 @ControllerAdvice(assignableTypes = {AccountAccessController.class, AdminReviewController.class,
-        PersonProfileController.class, ActivityCreationController.class, ActivitySearchController.class})
+        PersonProfileController.class, ActivityCreationController.class, ActivitySearchController.class,
+        OrganizationPostController.class})
 public class TextSizePreferenceModelAdvice {
 
     private final PersonProfileService profileService;
-
     public TextSizePreferenceModelAdvice(PersonProfileService profileService) {
         this.profileService = profileService;
     }
@@ -24,10 +25,12 @@ public class TextSizePreferenceModelAdvice {
     @ModelAttribute("textSizeClass")
     public String textSizeClass(Authentication authentication) {
         TextSize textSize = TextSize.STANDARD;
-        if (authentication != null && authentication.isAuthenticated()
+
+        if (authentication != null
+                && authentication.isAuthenticated()
                 && !(authentication instanceof AnonymousAuthenticationToken)
-                && authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals("ROLE_PERSON"))) {
+                && authentication.getAuthorities().stream().anyMatch(authority ->
+                        authority.getAuthority().equals("ROLE_PERSON"))) {
             textSize = profileService.textSizeForViewer(authentication.getName());
         }
         return "text-size-" + textSize.name().toLowerCase(Locale.ROOT);

@@ -6,6 +6,7 @@ import cl.entrenos.account.security.AuthRateLimitService;
 import cl.entrenos.account.security.DatabaseSecurityContextRepository;
 import cl.entrenos.account.security.LoginAccountTypeDetails;
 import cl.entrenos.account.security.LoginAttemptLimitFilter;
+
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -33,7 +34,7 @@ public class SecurityConfiguration {
 
     @Bean
     AuthenticationProvider authenticationProvider(AccountUserDetailsService userDetailsService,
-                                                    PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider delegate = new DaoAuthenticationProvider(userDetailsService);
         delegate.setPasswordEncoder(passwordEncoder);
         return new AccountTypeAuthenticationProvider(delegate);
@@ -41,51 +42,113 @@ public class SecurityConfiguration {
 
     @Bean
     CookieCsrfTokenRepository csrfTokenRepository(
-            @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookie) {
+            @Value("${server.servlet.session.cookie.secure:false}")
+            boolean secureCookie) {
+
         CookieCsrfTokenRepository repository = new CookieCsrfTokenRepository();
-        repository.setCookieCustomizer(cookie -> cookie.httpOnly(true).secure(secureCookie).sameSite("Lax").path("/"));
+
+        repository.setCookieCustomizer(cookie -> cookie.httpOnly(true)
+                        .secure(secureCookie)
+                        .sameSite("Lax")
+                        .path("/")
+        );
         return repository;
     }
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                            AuthenticationProvider authenticationProvider,
-                                            AuthRateLimitService rateLimitService,
-                                            DatabaseSecurityContextRepository contextRepository,
-                                            CookieCsrfTokenRepository csrfTokenRepository) throws Exception {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            AuthenticationProvider authenticationProvider,
+            AuthRateLimitService rateLimitService,
+            DatabaseSecurityContextRepository contextRepository,
+            CookieCsrfTokenRepository csrfTokenRepository)
+            throws Exception {
+
         http.authenticationProvider(authenticationProvider)
-                .securityContext(context -> context.securityContextRepository(contextRepository))
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .requestCache(cache -> cache.requestCache(new NullRequestCache()))
-                .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository))
+                .securityContext(context ->
+                        context.securityContextRepository(contextRepository))
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS))
+                .requestCache(cache ->
+                        cache.requestCache(new NullRequestCache()))
+                .csrf(csrf ->
+                        csrf.csrfTokenRepository(csrfTokenRepository))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/registro", "/registro/**", "/login", "/recuperar-contrasena",
-                                "/restablecer-contrasena", "/css/**", "/error").permitAll()
+                        .requestMatchers(
+                                "/",
+                                "/registro",
+                                "/registro/**",
+                                "/login",
+                                "/recuperar-contrasena",
+                                "/restablecer-contrasena",
+                                "/css/**",
+                                "/error"
+                        ).permitAll()
+
                         .requestMatchers(HttpMethod.GET, "/actividades").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/personas/*/perfil").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated())
-                .formLogin(form -> form
-                        .loginPage("/login")
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/personas/*/perfil",
+                                "/novedades"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                "/organizaciones/novedades",
+                                "/organizaciones/novedades/**"
+                        ).hasRole("ORGANIZATION")
+                        .requestMatchers("/admin/**")
+                        .hasRole("ADMIN")
+                        .anyRequest()
+                        .authenticated()
+                )
+                .formLogin(form -> form.loginPage("/login")
                         .authenticationDetailsSource(LoginAccountTypeDetails::new)
                         .securityContextRepository(contextRepository)
                         .successHandler((request, response, authentication) -> {
+
                             rateLimitService.clearSuccessfulLogin(authentication.getName());
-                            String destination = authentication.getAuthorities().stream()
+
+                            String destination = authentication
+                                    .getAuthorities()
+                                    .stream()
                                     .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"))
-                                    ? "/admin/personas/revision" : "/cuenta/acceso";
-                            response.sendRedirect(request.getContextPath() + destination);
-                        })
-                        .permitAll())
-                .logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll())
-                .addFilterBefore(new LoginAttemptLimitFilter(rateLimitService), UsernamePasswordAuthenticationFilter.class)
+                                    ? "/admin/personas/revision"
+                                    : "/cuenta/acceso";
+
+                            response.sendRedirect(
+                                    request.getContextPath() + destination
+                            );
+                        }).permitAll())
+                .logout(logout ->
+                        logout.logoutSuccessUrl("/login?logout").permitAll())
+
+                .addFilterBefore(
+                        new LoginAttemptLimitFilter(rateLimitService),
+                        UsernamePasswordAuthenticationFilter.class)
+
                 .headers(headers -> headers
-                        .contentSecurityPolicy(policy -> policy.policyDirectives(
-                                "default-src 'self'; style-src 'self'; img-src 'self' data:; "
-                                        + "form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"))
+                        .contentSecurityPolicy(policy ->
+                                policy.policyDirectives(
+                                        "default-src 'self'; "
+                                                + "style-src 'self'; "
+                                                + "img-src 'self' data:; "
+                                                + "form-action 'self'; "
+                                                + "object-src 'none'; "
+                                                + "base-uri 'self'; "
+                                                + "frame-ancestors 'none'"
+                                ))
+
                         .frameOptions(frame -> frame.deny())
-                        .referrerPolicy(referrer -> referrer.policy(
-                                org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER)));
+
+                        .referrerPolicy(referrer ->
+                                referrer.policy(
+                                        org.springframework.security.web.header.writers
+                                                .ReferrerPolicyHeaderWriter
+                                                .ReferrerPolicy.NO_REFERRER
+                                ))
+                );
         return http.build();
     }
 }
