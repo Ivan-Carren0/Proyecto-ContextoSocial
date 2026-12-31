@@ -9,8 +9,11 @@ import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityCoordinates;
 import cl.entrenos.activity.domain.OrganizationProfile;
 import cl.entrenos.activity.domain.OrganizationVerificationState;
+import cl.entrenos.activity.persistence.ActivityOrganizerProjection;
 import cl.entrenos.activity.persistence.ActivityRepository;
 import cl.entrenos.activity.persistence.OrganizationProfileRepository;
+import jakarta.persistence.EntityManagerFactory;
+import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -44,7 +47,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:entrenos-activity-search-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE")
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:entrenos-activity-search-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE"
+})
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class ActivitySearchTest {
@@ -58,6 +63,7 @@ class ActivitySearchTest {
     @Autowired private JdbcTemplate jdbcTemplate;
     @Autowired private MockMvc mockMvc;
     @Autowired private Clock clock;
+    @Autowired private EntityManagerFactory entityManagerFactory;
 
     @BeforeEach
     @AfterEach
@@ -281,6 +287,44 @@ class ActivitySearchTest {
     }
 
     @Test
+    void organizerNamesUseOneQueryForSingleAndMixedActivityPage() {
+        List<Activity> activities = List.of(
+                saveActivityForCreator(saveCreator(), "Actividad persona 1"),
+                saveActivityForCreator(saveCreator(), "Actividad persona 2"),
+                saveActivityForCreator(saveActiveOrganization("organizacion-1@ejemplo.cl", "Colectivo Plaza",
+                        "12345678-5"),
+                        "Actividad organización 1"),
+                saveActivityForCreator(saveActiveOrganization("organizacion-2@ejemplo.cl", "Colectivo Sur",
+                        "87654321-0"),
+                        "Actividad organización 2"));
+        var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+        boolean statisticsWereEnabled = statistics.isStatisticsEnabled();
+        statistics.setStatisticsEnabled(true);
+
+        try {
+            statistics.clear();
+            List<ActivityOrganizerProjection> oneOrganizer = activityRepository.findPublicOrganizerNames(
+                    List.of(activities.getFirst().getId()));
+            long singleActivityQueryCount = statistics.getPrepareStatementCount();
+
+            statistics.clear();
+            List<ActivityOrganizerProjection> mixedPageOrganizers = activityRepository.findPublicOrganizerNames(
+                    activities.stream().map(Activity::getId).toList());
+            long mixedPageQueryCount = statistics.getPrepareStatementCount();
+
+            assertThat(singleActivityQueryCount).isEqualTo(1);
+            assertThat(mixedPageQueryCount).isEqualTo(1);
+            assertThat(oneOrganizer).extracting(ActivityOrganizerProjection::getOrganizerName)
+                    .containsExactly("Organizador de prueba");
+            assertThat(mixedPageOrganizers).extracting(ActivityOrganizerProjection::getOrganizerName)
+                    .containsExactlyInAnyOrder("Organizador de prueba", "Organizador de prueba",
+                            "Colectivo Plaza", "Colectivo Sur");
+        } finally {
+            statistics.setStatisticsEnabled(statisticsWereEnabled);
+        }
+    }
+
+    @Test
     void cardsOmitDistanceForViewersWithoutLocationAndActivitiesWithoutCoordinates() throws Exception {
         Account viewerWithoutLocation = saveActivePerson("persona-sin-ubicacion@ejemplo.cl");
         Activity locatedActivity = saveActivity("Actividad para visitante sin ubicación", "Socialización", "Temuco",
@@ -428,15 +472,29 @@ class ActivitySearchTest {
     }
 
     private Account saveActiveOrganization(String email) {
+        return saveActiveOrganization(email, "Colectivo Plaza");
+    }
+
+    private Account saveActiveOrganization(String email, String legalName) {
+        return saveActiveOrganization(email, legalName, "12345678-5");
+    }
+
+    private Account saveActiveOrganization(String email, String legalName, String rutNormalized) {
         OffsetDateTime now = OffsetDateTime.now(clock);
         Account organization = Account.pendingOrganization(email,
                 passwordEncoder.encode("clave-segura-prueba"), now);
         organization.applyOrganizationDecision(cl.entrenos.account.domain.ReviewDecision.APPROVE);
         Account saved = accountRepository.saveAndFlush(organization);
-        organizationProfileRepository.saveAndFlush(new OrganizationProfile(saved.getId(), "Colectivo Plaza",
-                "12345678-5", "contacto-reservado@ejemplo.cl", "Organización comunitaria",
+        organizationProfileRepository.saveAndFlush(new OrganizationProfile(saved.getId(), legalName,
+                rutNormalized, "contacto-reservado@ejemplo.cl", "Organización comunitaria",
                 "Responsable Reservado", OrganizationVerificationState.VERIFIED));
         return saved;
+    }
+
+    private Activity saveActivityForCreator(Account creator, String title) {
+        return activityRepository.saveAndFlush(new Activity(creator, title, "Socialización", null,
+                at(LocalDate.now(SANTIAGO), LocalTime.NOON), 60, 10, "Lugar de prueba", Set.of(),
+                OffsetDateTime.now(clock)));
     }
 
     private Activity saveActivity(String title, String category, String commune, LocalDate date,

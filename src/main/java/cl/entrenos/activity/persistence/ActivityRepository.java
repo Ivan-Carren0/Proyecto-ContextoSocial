@@ -10,12 +10,28 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
 public interface ActivityRepository extends JpaRepository<Activity, UUID> {
 
     List<Activity> findByCreator_IdAndStatus(UUID creatorId, ActivityStatus status);
+
+    @Query(value = """
+            SELECT CAST(a.id AS VARCHAR(36)) AS "activityId",
+                   CASE ac.account_type
+                       WHEN 'PERSON' THEN pp.display_name
+                       WHEN 'ORGANIZATION' THEN op.legal_name
+                       ELSE NULL
+                   END AS "organizerName"
+            FROM activity a
+            JOIN account ac ON ac.id = a.creator_account_id
+            LEFT JOIN person_profile pp ON pp.account_id = ac.id
+            LEFT JOIN organization_profile op ON op.account_id = ac.id
+            WHERE a.id IN (:activityIds)
+            """, nativeQuery = true)
+    List<ActivityOrganizerProjection> findPublicOrganizerNames(@Param("activityIds") Collection<UUID> activityIds);
 
     @Query(value = """
             SELECT a.*

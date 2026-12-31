@@ -3,7 +3,6 @@ package cl.entrenos.activity;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.account.service.RegistrationOptionsProperties;
 import cl.entrenos.activity.persistence.ActivityRepository;
-import cl.entrenos.activity.persistence.OrganizationProfileRepository;
 import cl.entrenos.activity.service.ActivityDateFilter;
 import cl.entrenos.activity.service.ActivityOptionsProperties;
 import cl.entrenos.activity.service.ActivitySearchCriteria;
@@ -100,6 +99,6 @@ class ActivitySearchServiceTest {
         RegistrationOptionsProperties registrationOptions = new RegistrationOptionsProperties();
         registrationOptions.setCommuneOptions(List.of("Temuco", "Padre Las Casas"));
         return new ActivitySearchService(mock(AccountRepository.class), activityRepository,
-                mock(OrganizationProfileRepository.class), activityOptions, registrationOptions, FIXED_CLOCK);
+                activityOptions, registrationOptions, FIXED_CLOCK);
     }
 }
