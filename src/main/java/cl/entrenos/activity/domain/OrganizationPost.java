@@ -55,7 +55,8 @@ public class OrganizationPost {
     @Column(nullable = false)
     private long version;
 
-    protected OrganizationPost() { }
+    protected OrganizationPost() {
+    }
 
     public OrganizationPost(
             OrganizationProfile organization,
@@ -66,12 +67,20 @@ public class OrganizationPost {
             String commune,
             OffsetDateTime publishedAt) {
 
-        if (!activity.getCreator().getId().equals(organization.getAccountId())) {
-            throw new IllegalArgumentException( "La actividad debe pertenecer a la organización.");
+        if (!activity.getCreator().getId()
+                .equals(organization.getAccountId())) {
+
+            throw new IllegalArgumentException(
+                    "La actividad debe pertenecer a la organización."
+            );
         }
 
-        if (organization.getVerificationState() != OrganizationVerificationState.VERIFIED) {
-            throw new IllegalStateException("La organización debe estar verificada.");
+        if (organization.getVerificationState()
+                != OrganizationVerificationState.VERIFIED) {
+
+            throw new IllegalStateException(
+                    "La organización debe estar verificada."
+            );
         }
 
         this.id = UUID.randomUUID();
@@ -80,21 +89,39 @@ public class OrganizationPost {
         this.highlighted = false;
         this.publishedAt = publishedAt;
 
-        updateDetails(category, title, body, commune, publishedAt);
+        updateDetails(
+                category,
+                title,
+                body,
+                commune,
+                publishedAt
+        );
     }
 
-    public void updateDetails(OrganizationPostCategory category, String title,
-            String body, String commune, OffsetDateTime now) {
+    public void updateDetails(
+            OrganizationPostCategory category,
+            String title,
+            String body,
+            String commune,
+            OffsetDateTime now) {
 
-        if (organization.getVerificationState() != OrganizationVerificationState.VERIFIED) {
-            throw new IllegalStateException("La organización debe estar verificada.");
+        if (organization.getVerificationState()
+                != OrganizationVerificationState.VERIFIED) {
+
+            throw new IllegalStateException(
+                    "La organización debe estar verificada."
+            );
         }
 
         if (activity.getStatus() != ActivityStatus.PUBLISHED) {
-            throw new IllegalStateException("La actividad debe estar publicada.");
+
+            throw new IllegalStateException(
+                    "La actividad debe estar publicada."
+            );
         }
 
         if (!activity.getStartsAt().minusHours(2).isAfter(now)) {
+
             throw new IllegalStateException(
                     "No se puede publicar o editar una novedad cuando faltan "
                             + "dos horas o menos para la actividad."
@@ -109,11 +136,22 @@ public class OrganizationPost {
         synchronizeExpiration();
     }
 
+    public void changeHighlight(
+            boolean highlighted,
+            OffsetDateTime now) {
+
+        if (!isVisibleAt(now)) {
+            throw new IllegalStateException("Solo se puede modificar el destaque de una novedad vigente.");
+        }
+        this.highlighted = highlighted;
+    }
+
     public void synchronizeExpiration() { this.expiresAt = getEffectiveExpiresAt(); }
 
     public boolean isVisibleAt(OffsetDateTime now) {
 
-        return organization.getVerificationState() == OrganizationVerificationState.VERIFIED
+        return organization.getVerificationState()
+                == OrganizationVerificationState.VERIFIED
                 && activity.getCreator().isEligibleForAccess()
                 && activity.getStatus() == ActivityStatus.PUBLISHED
                 && getEffectiveExpiresAt().isAfter(now);
