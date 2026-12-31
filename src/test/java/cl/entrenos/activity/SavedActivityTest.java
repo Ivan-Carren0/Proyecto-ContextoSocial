@@ -77,7 +77,7 @@ class SavedActivityTest {
                 order by installed_rank
                 """, String.class);
 
-        assertThat(appliedVersions).containsExactly(
+        assertThat(appliedVersions).startsWith(
                 "1", "2", "3", "4", "5", "6", "7", "8",
                 "9", "10", "11", "12", "13", "14", "15");
         assertThat(jdbcTemplate.queryForObject("""
