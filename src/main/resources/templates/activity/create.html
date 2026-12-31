@@ -14,6 +14,7 @@
             <span class="brand-mark" aria-hidden="true">●</span><span>EntreNos</span>
         </a>
         <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <button class="text-button" type="submit">Cerrar sesión</button>
         </form>
     </header>
@@ -76,6 +77,41 @@
                 <p id="location-error" class="field-error" th:if="${#fields.hasErrors('location')}"
                    th:errors="*{location}" role="alert"></p>
             </div>
+
+            <div class="field">
+                <label for="commune">Comuna del lugar (opcional)</label>
+                <select id="commune" th:field="*{commune}" aria-describedby="commune-help commune-error">
+                    <option value="">Sin especificar</option>
+                    <option th:each="communeOption : ${communeOptions}"
+                            th:value="${communeOption}" th:text="${communeOption}"></option>
+                </select>
+                <p id="commune-help" class="field-help">Permite encontrar la actividad por comuna.</p>
+                <p id="commune-error" class="field-error" th:if="${#fields.hasErrors('commune')}"
+                   th:errors="*{commune}" role="alert"></p>
+            </div>
+
+            <fieldset class="choices activity-coordinates">
+                <legend>Coordenadas del lugar (opcionales)</legend>
+                <p class="field-help">Se usan para calcular cercanía y no se muestran en las tarjetas.</p>
+                <div class="activity-field-row">
+                    <div class="field">
+                        <label for="locationLatitude">Latitud</label>
+                        <input id="locationLatitude" type="number" th:field="*{locationLatitude}"
+                               min="-90" max="90" step="0.0001" inputmode="decimal"
+                               aria-describedby="coordinates-error">
+                    </div>
+                    <div class="field">
+                        <label for="locationLongitude">Longitud</label>
+                        <input id="locationLongitude" type="number" th:field="*{locationLongitude}"
+                               min="-180" max="180" step="0.0001" inputmode="decimal"
+                               aria-describedby="coordinates-error">
+                    </div>
+                </div>
+                <p id="coordinates-error" class="field-error"
+                   th:if="${#fields.hasErrors('locationLatitude') or #fields.hasErrors('locationLongitude')}"
+                   th:text="${#fields.hasErrors('locationLatitude') ? #fields.errors('locationLatitude')[0] : #fields.errors('locationLongitude')[0]}"
+                   role="alert"></p>
+            </fieldset>
 
             <div class="activity-field-row">
                 <div class="field">

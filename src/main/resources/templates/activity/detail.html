@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:class="${textSizeClass}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${activity.title + ' | EntreNos'}">Actividad | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <header class="site-header">
+        <a class="brand" th:href="@{/actividades}" aria-label="EntreNos, actividades">
+            <span class="brand-mark" aria-hidden="true">●</span><span>EntreNos</span>
+        </a>
+        <form th:if="${authenticated}" th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="text-button" type="submit">Cerrar sesión</button>
+        </form>
+        <a th:unless="${authenticated}" th:href="@{/login}">Iniciar sesión</a>
+    </header>
+
+    <article class="form-card activity-card" aria-labelledby="activity-title">
+        <p class="eyebrow" th:text="${activity.category}">Categoría</p>
+        <h1 id="activity-title" th:text="${activity.title}">Actividad</h1>
+        <dl class="review-details">
+            <div th:if="${activity.organizerName != null}">
+                <dt>Organiza</dt>
+                <dd th:text="${activity.organizerName}">Organizador</dd>
+            </div>
+            <div>
+                <dt>Fecha y hora</dt>
+                <dd th:text="${#temporals.format(activity.startsAt, 'dd-MM-yyyy HH:mm')}">Fecha</dd>
+            </div>
+            <div>
+                <dt>Lugar</dt>
+                <dd th:text="${activity.location}">Lugar</dd>
+            </div>
+            <div th:if="${activity.commune != null}">
+                <dt>Comuna</dt>
+                <dd th:text="${activity.commune}">Comuna</dd>
+            </div>
+            <div>
+                <dt>Duración</dt>
+                <dd th:text="${activity.durationMinutes + ' minutos'}">Duración</dd>
+            </div>
+            <div>
+                <dt>Cupos</dt>
+                <dd th:text="${activity.capacity}">Cupos</dd>
+            </div>
+            <div th:if="${activity.distanceKm != null}">
+                <dt>Distancia aproximada</dt>
+                <dd th:text="${#numbers.formatDecimal(activity.distanceKm, 1, 2) + ' km'}">Distancia</dd>
+            </div>
+        </dl>
+
+        <section th:if="${activity.description != null}" aria-labelledby="description-title">
+            <h2 id="description-title">Descripción</h2>
+            <p th:text="${activity.description}">Descripción de la actividad</p>
+        </section>
+        <section th:if="${!#sets.isEmpty(activity.accessibilityOptions)}" aria-labelledby="accessibility-title">
+            <h2 id="accessibility-title">Accesibilidad</h2>
+            <ul>
+                <li th:each="option : ${activity.accessibilityOptions}" th:text="${option}">Opción</li>
+            </ul>
+        </section>
+
+        <a th:href="@{/actividades}">Volver a actividades</a>
+    </article>
+</main>
+</body>
+</html>

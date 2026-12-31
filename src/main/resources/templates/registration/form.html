@@ -21,6 +21,7 @@
         <p class="eyebrow">Registro personal</p>
         <h1 id="page-title">Crea tu cuenta</h1>
         <p class="intro">Completa tus datos para comenzar. Tu cuenta permanecerá pendiente hasta verificar el correo y recibir la autorización de administración.</p>
+        <p><a class="text-link" th:href="@{/actividades}">Buscar actividades</a></p>
 
         <div class="alert alert-error" role="alert" th:if="${#fields.hasGlobalErrors()}">
             <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>

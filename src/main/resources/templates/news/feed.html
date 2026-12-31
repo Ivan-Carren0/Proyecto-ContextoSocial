@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:class="${textSizeClass}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Novedades | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<main class="page-shell">
+
+    <header class="site-header">
+
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+
+        <a class="text-link" th:href="@{/cuenta/acceso}">
+            Mi cuenta
+        </a>
+
+    </header>
+
+    <section aria-labelledby="page-title">
+
+        <h1 id="page-title">Novedades</h1>
+
+        <p class="intro">
+            Descubre servicios, apoyos y actividades de tu comunidad.
+        </p>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(posts)}">
+
+            <h2>No hay novedades disponibles</h2>
+
+            <p>Las nuevas publicaciones aparecerán aquí.</p>
+
+        </div>
+
+        <article class="review-card" th:each="post : ${posts}">
+
+            <p class="eyebrow"
+               th:text="${post.category.label}">
+            </p>
+
+            <h2 th:text="${post.title}"></h2>
+
+            <p th:text="${post.body}"></p>
+
+            <dl class="review-details">
+
+                <div>
+                    <dt>Organización</dt>
+                    <dd th:text="${post.organizationName}"></dd>
+                </div>
+
+                <div>
+                    <dt>Tipo de Organización</dt>
+                    <dd th:text="${post.organizationType}"></dd>
+                </div>
+
+                <div>
+                    <dt>Actividad asociada</dt>
+                    <dd th:text="${post.activityTitle}"></dd>
+                </div>
+
+                <div>
+                    <dt>Fecha y hora</dt>
+                    <dd th:text="${post.activityStartsAtLabel}"></dd>
+                </div>
+
+                <div>
+                    <dt>Comuna</dt>
+                    <dd th:text="${post.commune}"></dd>
+                </div>
+
+                <div>
+                    <dt>Lugar</dt>
+                    <dd th:text="${post.location}"></dd>
+                </div>
+
+            </dl>
+
+        </article>
+
+    </section>
+
+</main>
+
+</body>
+</html>
