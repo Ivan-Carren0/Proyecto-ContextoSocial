@@ -19,6 +19,8 @@ import java.util.UUID;
 
 public interface ActivityRepository extends JpaRepository<Activity, UUID> {
 
+    Optional<Activity> findByIdAndStatus(UUID id, ActivityStatus status);
+
     List<Activity> findByCreator_IdAndStatus(UUID creatorId, ActivityStatus status);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
