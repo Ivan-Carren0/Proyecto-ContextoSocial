@@ -79,6 +79,7 @@ class AccountAccessAndPasswordResetTest {
     private static final Pattern TOKEN_PATTERN = Pattern.compile("restablecer-contrasena\\?token=([A-Za-z0-9_-]+)");
     private static final String OLD_PASSWORD = "clave-anterior-segura";
 
+    @Autowired private Clock clock;
     @Autowired private AccountRepository accountRepository;
     @Autowired private AccountTokenRepository tokenRepository;
     @Autowired private PasswordResetService passwordResetService;
@@ -279,7 +280,7 @@ class AccountAccessAndPasswordResetTest {
     void expiredResetTokenCannotChangePassword() {
         Account account = saveActivePerson("vencido-reset@ejemplo.cl");
         String rawToken = "token-recuperacion-vencido";
-        OffsetDateTime expiredAt = OffsetDateTime.now().minusMinutes(1);
+        OffsetDateTime expiredAt = OffsetDateTime.now(clock).minusMinutes(1);
         tokenRepository.saveAndFlush(new AccountToken(account, TokenPurpose.PASSWORD_RESET,
                 TokenHasher.sha256(rawToken), expiredAt.minusMinutes(30), expiredAt));
 
