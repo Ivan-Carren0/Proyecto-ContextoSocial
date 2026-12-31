@@ -76,7 +76,7 @@ RF-16 usa la sesión para identificar al creador. Las operaciones admiten cuenta
 | `GET /api/mi/actividades` | Lista las actividades propias, su estado y cupos confirmados/disponibles. Las coordenadas de una actividad solo se devuelven a su creador para permitir edición. |
 | `PUT /api/mi/actividades/{activityId}` | Actualiza los campos de RF-10. El cuerpo usa `title`, `category`, `date`, `time`, `location`, `durationMinutes`, `capacity`, `description`, `accessibilityOptions`, `commune`, `locationLatitude` y `locationLongitude`. La fecha y hora de entrada se interpretan en `America/Santiago`. |
 | `POST /api/mi/actividades/{activityId}/cancelacion` | Cancela una actividad propia hasta T−24 h inclusive. Conserva las inscripciones con estado `CANCELLED`, libera cupos y emite un aviso por cada inscripción que estaba confirmada al comenzar la transacción. Repetir la cancelación no emite avisos duplicados. |
-| `GET /api/mi/actividades/{activityId}/participantes` | Disponible solo para la organización propietaria. Devuelve únicamente nombre público y estado de inscripción, sin correo, necesidades de apoyo ni coordenadas. |
+| `GET /api/mi/actividades/{activityId}/participantes` | Disponible solo para la organización propietaria. Devuelve nombre público, estado, `showPhotoInActivity` y los intereses de cada persona solo si autorizó mostrarlos en actividades. No incluye correo, necesidades de apoyo, coordenadas ni fotos. |
 
 Editar requiere una actividad publicada cuyo inicio todavía sea futuro. Se reutilizan las validaciones de RF-10 y no se permite reducir la capacidad por debajo de las inscripciones confirmadas. Si cambia el inicio, se recalcula la expiración de novedades asociadas dentro de la misma transacción. La especificación no define un aviso a participantes por cambios de fecha u hora, así que la edición no envía correos.
 
@@ -95,6 +95,18 @@ La ausencia de estas variables impide comprobar en Preview la ruta autenticada, 
 El plan Hobby permite hasta 5.000 ejecuciones mensuales de Schedules por equipo y limita cada schedule a una ejecución cada 15 minutos. Este schedule consumiría aproximadamente entre 2.880 y 2.976 ejecuciones al mes, según la duración del mes, antes de sumar ejecuciones manuales. El repositorio solo declara este schedule; el uso de otros proyectos y schedules del equipo requiere revisión en el panel de Vercel. Un backoff SMTP de un minuto solo vuelve elegible el aviso. El siguiente intento espera a una ejecución posterior del schedule, cuyo inicio puede tener la ventana de jitter del plan.
 
 El despacho ofrece semántica de entrega al menos una vez. SMTP puede aceptar un correo y perder la respuesta, lo que permite que el lease venza y el correo se reintente. No se promete una sola entrega y no se configura una clave de idempotencia porque el SMTP configurado no expone ese contrato. A los 90 días del envío se eliminan de la fila el correo y el título de actividad. La asociación con la persona y la actividad permanece junto con el registro `SENT` y su clave única para conservar la deduplicación. La fila no queda anonimizada por completo. Los avisos pendientes no se eliminan.
+
+## API backend de privacidad de participantes RF-17
+
+Las preferencias `showPhotoInActivity` y `showInterestsInActivity` se guardan de forma independiente en el perfil personal. El valor inicial es `false` para ambas como decisión conservadora mientras no se defina otro valor. La API usa la sesión autenticada, acepta escrituras solo para una cuenta personal activa, aprobada y con correo verificado, y requiere CSRF para `PUT`.
+
+| Método y ruta | Comportamiento |
+| --- | --- |
+| `GET /api/mi/privacidad-actividad` | Devuelve las dos preferencias de la persona autenticada. |
+| `PUT /api/mi/privacidad-actividad` | Actualiza las dos preferencias independientes. El cuerpo requiere booleanos `showPhotoInActivity` y `showInterestsInActivity`. |
+| `GET /api/actividades/{activityId}/participantes` | Permite ver la lista a la persona u organización propietaria y a cualquier persona con inscripción `CONFIRMED`. Cada fila trae `showPhotoInActivity` como permiso independiente y solo trae `interests` cuando la persona lo habilitó. Otra cuenta, una cuenta anónima o una inscripción cancelada no obtiene acceso. |
+
+En las listas se conserva siempre el nombre público. El campo `interests` se omite cuando esa persona los oculta. Las respuestas no incluyen correo, necesidades de apoyo, coordenadas personales o de actividad ni una URL o dato de foto. La integración de imágenes se resolverá al cierre del backend, porque todavía no hay una fuente ni almacenamiento de fotos. Mientras tanto, la lista entrega solo el permiso `showPhotoInActivity` y no una foto. Estas preferencias solo afectan las vistas de participantes de actividades y no modifican el perfil público general. La migración V14 agrega ambas columnas con `FALSE` para los perfiles existentes.
 
 ## Integrantes
 
