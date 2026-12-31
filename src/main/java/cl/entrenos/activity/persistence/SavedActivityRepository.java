@@ -16,6 +16,7 @@ public interface SavedActivityRepository extends JpaRepository<SavedActivity, Sa
             from SavedActivity saved
             join fetch saved.activity
             where saved.id.personAccountId = :personAccountId
+              and saved.activity.status = cl.entrenos.activity.domain.ActivityStatus.PUBLISHED
             order by saved.activity.startsAt asc
             """)
     List<SavedActivity> findAllForPerson(@Param("personAccountId") UUID personAccountId);
