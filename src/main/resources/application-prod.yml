@@ -7,3 +7,10 @@ server:
 spring:
   thymeleaf:
     cache: true
+
+entrenos:
+  jobs:
+    activity-cancellation-dispatch:
+      enabled: true
+      token: ${CRON_SECRET:}
+      batch-size: ${ENTRENOS_ACTIVITY_CANCELLATION_DISPATCH_BATCH_SIZE:10}
