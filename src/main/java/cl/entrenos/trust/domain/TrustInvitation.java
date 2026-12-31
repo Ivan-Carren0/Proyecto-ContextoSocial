@@ -78,12 +78,7 @@ public class TrustInvitation {
                     "El correo de invitación no es válido.");
         }
 
-        if (tokenHash == null
-                || !tokenHash.matches("[0-9a-f]{64}")) {
-
-            throw new IllegalArgumentException(
-                    "El hash de invitación no es válido.");
-        }
+        validateTokenHash(tokenHash);
 
         this.id = UUID.randomUUID();
         this.owner = owner;
@@ -94,6 +89,24 @@ public class TrustInvitation {
         this.state = TrustInvitationState.PENDING;
         this.createdAt = Objects.requireNonNull(createdAt);
         this.expiresAt = createdAt.plusDays(7);
+    }
+
+    public void reissueToken(
+            String newTokenHash,
+            String invitedName,
+            String relationshipLabel,
+            OffsetDateTime now) {
+
+        if (!isPendingAt(now)) {
+            throw new IllegalStateException(
+                    "La invitación ya no está pendiente.");
+        }
+
+        validateTokenHash(newTokenHash);
+
+        this.invitedName = required(invitedName, 100);
+        this.relationshipLabel = required(relationshipLabel, 100);
+        this.tokenHash = newTokenHash;
     }
 
     public boolean isPendingAt(OffsetDateTime now) {
@@ -120,8 +133,7 @@ public class TrustInvitation {
 
     public boolean expireIfDue(OffsetDateTime now) {
 
-        if (effectiveStateAt(now)
-                != TrustInvitationState.EXPIRED
+        if (effectiveStateAt(now) != TrustInvitationState.EXPIRED
                 || state != TrustInvitationState.PENDING) {
 
             return false;
@@ -169,6 +181,16 @@ public class TrustInvitation {
 
             throw new IllegalStateException(
                     "La invitación no está disponible para esta cuenta.");
+        }
+    }
+
+    private static void validateTokenHash(String tokenHash) {
+
+        if (tokenHash == null
+                || !tokenHash.matches("[0-9a-f]{64}")) {
+
+            throw new IllegalArgumentException(
+                    "El hash de invitación no es válido.");
         }
     }
 
