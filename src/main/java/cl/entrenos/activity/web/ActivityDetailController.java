@@ -1,6 +1,7 @@
 package cl.entrenos.activity.web;
 
 import cl.entrenos.activity.service.ActivitySearchService;
+import cl.entrenos.activity.service.SavedActivityService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -16,18 +17,26 @@ import java.util.UUID;
 public class ActivityDetailController {
 
     private final ActivitySearchService activitySearchService;
+    private final SavedActivityService savedActivityService;
 
-    public ActivityDetailController(ActivitySearchService activitySearchService) {
+    public ActivityDetailController(ActivitySearchService activitySearchService,
+                                    SavedActivityService savedActivityService) {
         this.activitySearchService = activitySearchService;
+        this.savedActivityService = savedActivityService;
     }
 
     @GetMapping("/actividades/{activityId}")
     public String showActivity(@PathVariable String activityId, Authentication authentication, Model model) {
         UUID parsedActivityId = parseActivityId(activityId);
-        return activitySearchService.findPublishedActivity(parsedActivityId, viewerEmail(authentication))
+        String viewerEmail = viewerEmail(authentication);
+        return activitySearchService.findPublishedActivity(parsedActivityId, viewerEmail)
                 .map(activity -> {
                     model.addAttribute("activity", activity);
                     model.addAttribute("authenticated", isAuthenticated(authentication));
+                    boolean canSaveActivity = savedActivityService.canManageSavedActivities(viewerEmail);
+                    model.addAttribute("canSaveActivity", canSaveActivity);
+                    model.addAttribute("activitySaved", canSaveActivity
+                            && savedActivityService.isSavedByEligiblePerson(viewerEmail, parsedActivityId));
                     return "activity/detail";
                 })
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
