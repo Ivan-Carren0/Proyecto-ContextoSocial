@@ -47,6 +47,12 @@ public class PersonProfile {
     @Column(name = "support_needs", length = 2000)
     private String supportNeeds;
 
+    @Column(name = "show_photo_in_activity", nullable = false)
+    private boolean showPhotoInActivity;
+
+    @Column(name = "show_interests_in_activity", nullable = false)
+    private boolean showInterestsInActivity;
+
     @Column(name = "location_enabled", nullable = false)
     private boolean locationEnabled;
 
@@ -116,6 +122,14 @@ public class PersonProfile {
         return supportNeeds;
     }
 
+    public boolean isShowPhotoInActivity() {
+        return showPhotoInActivity;
+    }
+
+    public boolean isShowInterestsInActivity() {
+        return showInterestsInActivity;
+    }
+
     public boolean isLocationEnabled() {
         return locationEnabled;
     }
@@ -146,5 +160,10 @@ public class PersonProfile {
         this.interests = interests == null ? new LinkedHashSet<>() : new LinkedHashSet<>(interests);
         this.textSize = textSize;
         this.supportNeeds = supportNeeds;
+    }
+
+    public void updateActivityPrivacyPreferences(boolean showPhoto, boolean showInterests) {
+        this.showPhotoInActivity = showPhoto;
+        this.showInterestsInActivity = showInterests;
     }
 }

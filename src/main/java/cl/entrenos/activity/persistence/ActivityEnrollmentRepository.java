@@ -97,11 +97,33 @@ public interface ActivityEnrollmentRepository extends JpaRepository<ActivityEnro
                                    @Param("now") OffsetDateTime now);
 
     @Query("""
-            select enrollment.person.personProfile.displayName as displayName,
+            select enrollment.person.id as personId,
+                   enrollment.person.personProfile.displayName as displayName,
+                   enrollment.person.personProfile.showPhotoInActivity as showPhotoInActivity,
+                   enrollment.person.personProfile.showInterestsInActivity as showInterestsInActivity,
+                   case when enrollment.person.personProfile.showInterestsInActivity = true
+                        then interest else null end as interest,
                    enrollment.status as status
             from ActivityEnrollment enrollment
+            left join enrollment.person.personProfile.interests interest
             where enrollment.activity.id = :activityId
             order by enrollment.person.personProfile.displayName asc, enrollment.id asc
             """)
     List<ActivityParticipantProjection> findParticipantsForActivity(@Param("activityId") UUID activityId);
+
+    @Query("""
+            select enrollment.person.id as personId,
+                   enrollment.person.personProfile.displayName as displayName,
+                   enrollment.person.personProfile.showPhotoInActivity as showPhotoInActivity,
+                   enrollment.person.personProfile.showInterestsInActivity as showInterestsInActivity,
+                   case when enrollment.person.personProfile.showInterestsInActivity = true
+                        then interest else null end as interest,
+                   enrollment.status as status
+            from ActivityEnrollment enrollment
+            left join enrollment.person.personProfile.interests interest
+            where enrollment.activity.id = :activityId
+              and enrollment.status = cl.entrenos.activity.domain.ActivityEnrollmentStatus.CONFIRMED
+            order by enrollment.person.personProfile.displayName asc, enrollment.id asc
+            """)
+    List<ActivityParticipantProjection> findConfirmedParticipantsForActivity(@Param("activityId") UUID activityId);
 }

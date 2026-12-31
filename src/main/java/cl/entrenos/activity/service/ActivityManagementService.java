@@ -9,6 +9,7 @@ import cl.entrenos.activity.domain.ActivityEnrollmentStatus;
 import cl.entrenos.activity.domain.ActivityStatus;
 import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
 import cl.entrenos.activity.persistence.ActivityCancellationNoticeRepository;
+import cl.entrenos.activity.persistence.ActivityParticipantProjection;
 import cl.entrenos.activity.persistence.ActivityRepository;
 import cl.entrenos.activity.persistence.EnrollmentCancellationRecipientProjection;
 import org.springframework.security.access.AccessDeniedException;
@@ -21,6 +22,8 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -146,9 +149,57 @@ public class ActivityManagementService {
         }
         Activity activity = activityRepository.findByIdAndCreator_Id(activityId, creator.getId())
                 .orElseThrow(ActivityNotFoundException::new);
-        return enrollmentRepository.findParticipantsForActivity(activity.getId()).stream()
-                .map(row -> new ActivityParticipantView(row.getDisplayName(), row.getStatus()))
+        return toParticipantViews(enrollmentRepository.findParticipantsForActivity(activity.getId()));
+    }
+
+    @Transactional(readOnly = true)
+    public List<ActivityParticipantView> getActivityParticipants(String authenticatedEmail, UUID activityId) {
+        Account viewer = creationService.getAuthorizedCreator(authenticatedEmail);
+        Activity activity = activityRepository.findById(activityId).orElseThrow(ActivityNotFoundException::new);
+        if (activity.getCreator().getId().equals(viewer.getId())) {
+            return toParticipantViews(enrollmentRepository.findParticipantsForActivity(activityId));
+        }
+
+        boolean isConfirmedParticipant = viewer.getAccountType() == AccountType.PERSON
+                && enrollmentRepository.findByPerson_IdAndActivity_Id(viewer.getId(), activityId)
+                .map(enrollment -> enrollment.getStatus() == ActivityEnrollmentStatus.CONFIRMED)
+                .orElse(false);
+        if (!isConfirmedParticipant) {
+            throw new ParticipantRosterUnavailableException();
+        }
+        return toParticipantViews(enrollmentRepository.findConfirmedParticipantsForActivity(activityId));
+    }
+
+    private static List<ActivityParticipantView> toParticipantViews(List<ActivityParticipantProjection> rows) {
+        Map<UUID, ParticipantAccumulator> participants = new LinkedHashMap<>();
+        for (ActivityParticipantProjection row : rows) {
+            ParticipantAccumulator participant = participants.computeIfAbsent(row.getPersonId(), ignored ->
+                    new ParticipantAccumulator(row.getDisplayName(), row.getStatus(), row.isShowPhotoInActivity(),
+                            row.isShowInterestsInActivity()));
+            if (participant.showInterests && row.getInterest() != null) {
+                participant.interests.add(row.getInterest());
+            }
+        }
+        return participants.values().stream()
+                .map(participant -> new ActivityParticipantView(participant.displayName, participant.status,
+                        participant.showPhoto, participant.showInterests ? List.copyOf(participant.interests) : null))
                 .toList();
+    }
+
+    private static final class ParticipantAccumulator {
+        private final String displayName;
+        private final ActivityEnrollmentStatus status;
+        private final boolean showPhoto;
+        private final boolean showInterests;
+        private final LinkedHashSet<String> interests = new LinkedHashSet<>();
+
+        private ParticipantAccumulator(String displayName, ActivityEnrollmentStatus status,
+                                       boolean showPhoto, boolean showInterests) {
+            this.displayName = displayName;
+            this.status = status;
+            this.showPhoto = showPhoto;
+            this.showInterests = showInterests;
+        }
     }
 
     private Map<UUID, Long> confirmedCounts(Collection<Activity> activities) {
