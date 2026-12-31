@@ -7,7 +7,10 @@ import cl.entrenos.account.domain.ReviewDecision;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityCoordinates;
+import cl.entrenos.activity.domain.OrganizationProfile;
+import cl.entrenos.activity.domain.OrganizationVerificationState;
 import cl.entrenos.activity.persistence.ActivityRepository;
+import cl.entrenos.activity.persistence.OrganizationProfileRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,6 +30,7 @@ import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Set;
 
@@ -49,6 +53,7 @@ class ActivitySearchTest {
 
     @Autowired private AccountRepository accountRepository;
     @Autowired private ActivityRepository activityRepository;
+    @Autowired private OrganizationProfileRepository organizationProfileRepository;
     @Autowired private PasswordEncoder passwordEncoder;
     @Autowired private JdbcTemplate jdbcTemplate;
     @Autowired private MockMvc mockMvc;
@@ -107,8 +112,42 @@ class ActivitySearchTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Esta semana")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Cercanía (km)")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString(activity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Organizador de prueba")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("creador-"))))
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Precio"))))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"text-size-standard\"")));
+    }
+
+    @Test
+    void cardShowsSantiagoLocalTimeWhenUtcStorageCrossesToTheNextDate() throws Exception {
+        Account creator = saveCreator();
+        LocalDate localDate = LocalDate.now(clock.withZone(SANTIAGO)).plusDays(2);
+        OffsetDateTime expectedUtc = localDate.atTime(23, 30).atZone(SANTIAGO).toOffsetDateTime()
+                .withOffsetSameInstant(ZoneOffset.UTC);
+        String expectedLocalDisplay = localDate.atTime(23, 30)
+                .format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+
+        mockMvc.perform(post("/actividades").with(user(creator.getEmailNormalized()).roles("PERSON")).with(csrf())
+                        .param("title", "Actividad de fin de año")
+                        .param("category", "Socialización")
+                        .param("date", localDate.toString())
+                        .param("time", "23:30")
+                        .param("location", "Plaza")
+                        .param("durationMinutes", "60")
+                        .param("capacity", "10"))
+                .andExpect(status().is3xxRedirection());
+
+        Activity activity = activityRepository.findAll().getFirst();
+        assertThat(activity.getStartsAt()).isEqualTo(expectedUtc);
+        assertThat(activity.getStartsAt().withOffsetSameInstant(ZoneOffset.UTC).toLocalDate())
+                .isEqualTo(localDate.plusDays(1));
+
+        mockMvc.perform(get("/actividades"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(expectedLocalDisplay)))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString(expectedUtc.format(
+                                DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"))))));
     }
 
     @Test
@@ -202,6 +241,67 @@ class ActivitySearchTest {
                         .param("nearKm", "5"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString(withoutActivityCoordinates.getTitle()))));
+    }
+
+    @Test
+    void cardsShowDistanceForAnActiveLocatedViewerWithoutNearFilter() throws Exception {
+        Account viewer = saveActivePersonWithLocation("persona-con-ubicacion@ejemplo.cl", "-38.7359", "-72.5904");
+        Activity activity = saveActivity("Actividad con distancia visible", "Socialización", "Temuco",
+                LocalDate.now(SANTIAGO), new BigDecimal("-38.7360"), new BigDecimal("-72.5904"));
+
+        mockMvc.perform(get("/actividades").with(user(viewer.getEmailNormalized()).roles("PERSON")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(activity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Organizador de prueba")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Distancia aproximada")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-38.7359"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("-72.5904"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("persona-con-ubicacion@ejemplo.cl"))));
+    }
+
+    @Test
+    void organizationCardUsesItsLegalNameWithoutExposingRegistrationDetails() throws Exception {
+        Account organization = saveActiveOrganization("organizacion-privada@ejemplo.cl");
+        Activity activity = activityRepository.saveAndFlush(new Activity(organization,
+                "Actividad de organización", "Socialización", null, at(LocalDate.now(SANTIAGO), LocalTime.NOON),
+                60, 10, "Sede comunitaria", Set.of(), OffsetDateTime.now(clock)));
+
+        mockMvc.perform(get("/actividades"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(activity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Colectivo Plaza")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("organizacion-privada@ejemplo.cl"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("contacto-reservado@ejemplo.cl"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("Responsable Reservado"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("12345678-5"))));
+    }
+
+    @Test
+    void cardsOmitDistanceForViewersWithoutLocationAndActivitiesWithoutCoordinates() throws Exception {
+        Account viewerWithoutLocation = saveActivePerson("persona-sin-ubicacion@ejemplo.cl");
+        Activity locatedActivity = saveActivity("Actividad para visitante sin ubicación", "Socialización", "Temuco",
+                LocalDate.now(SANTIAGO), new BigDecimal("-38.7360"), new BigDecimal("-72.5904"));
+
+        mockMvc.perform(get("/actividades").with(user(viewerWithoutLocation.getEmailNormalized()).roles("PERSON"))
+                        .param("q", locatedActivity.getTitle()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(locatedActivity.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Distancia aproximada"))));
+
+        Account viewerWithLocation = saveActivePersonWithLocation("persona-con-ubicacion-sin-distancia@ejemplo.cl",
+                "-38.7359", "-72.5904");
+        Activity activityWithoutCoordinates = saveActivity("Actividad sin coordenadas", "Socialización", "Temuco",
+                LocalDate.now(SANTIAGO), null, null);
+
+        mockMvc.perform(get("/actividades").with(user(viewerWithLocation.getEmailNormalized()).roles("PERSON"))
+                        .param("q", activityWithoutCoordinates.getTitle()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(activityWithoutCoordinates.getTitle())))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Distancia aproximada"))));
     }
 
     @Test
@@ -322,7 +422,21 @@ class ActivitySearchTest {
     }
 
     private Account saveCreator() {
-        return saveActivePerson("creador-" + java.util.UUID.randomUUID() + "@ejemplo.cl");
+        Account creator = saveActivePerson("creador-" + java.util.UUID.randomUUID() + "@ejemplo.cl");
+        creator.attachPersonProfile(new PersonProfile("Organizador de prueba", 1980, null, "Temuco", Set.of()));
+        return accountRepository.saveAndFlush(creator);
+    }
+
+    private Account saveActiveOrganization(String email) {
+        OffsetDateTime now = OffsetDateTime.now(clock);
+        Account organization = Account.pendingOrganization(email,
+                passwordEncoder.encode("clave-segura-prueba"), now);
+        organization.applyOrganizationDecision(cl.entrenos.account.domain.ReviewDecision.APPROVE);
+        Account saved = accountRepository.saveAndFlush(organization);
+        organizationProfileRepository.saveAndFlush(new OrganizationProfile(saved.getId(), "Colectivo Plaza",
+                "12345678-5", "contacto-reservado@ejemplo.cl", "Organización comunitaria",
+                "Responsable Reservado", OrganizationVerificationState.VERIFIED));
+        return saved;
     }
 
     private Activity saveActivity(String title, String category, String commune, LocalDate date,

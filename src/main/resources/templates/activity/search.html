@@ -94,6 +94,10 @@
             <p class="eyebrow" th:text="${activity.category}">Categoría</p>
             <h2 th:text="${activity.title}">Actividad</h2>
             <dl class="review-details">
+                <div th:if="${activity.organizerName != null}">
+                    <dt>Organiza</dt>
+                    <dd th:text="${activity.organizerName}">Organizador</dd>
+                </div>
                 <div>
                     <dt>Fecha y hora</dt>
                     <dd th:text="${#temporals.format(activity.startsAt, 'dd-MM-yyyy HH:mm')}">Fecha</dd>

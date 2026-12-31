@@ -13,6 +13,7 @@ public record ActivityView(
         String title,
         String category,
         OffsetDateTime startsAt,
+        String organizerName,
         String location,
         String commune,
         String description,
@@ -21,9 +22,10 @@ public record ActivityView(
         Set<String> accessibilityOptions,
         BigDecimal distanceKm) {
 
-    public static ActivityView from(Activity activity, BigDecimal distanceKm) {
+    public static ActivityView from(Activity activity, OffsetDateTime startsAt, String organizerName,
+                                    BigDecimal distanceKm) {
         return new ActivityView(activity.getId(), activity.getTitle(), activity.getCategory(),
-                activity.getStartsAt(), activity.getLocation(), activity.getCommune(), activity.getDescription(),
+                startsAt, organizerName, activity.getLocation(), activity.getCommune(), activity.getDescription(),
                 activity.getDurationMinutes(), activity.getCapacity(), activity.getAccessibilityOptions(), distanceKm);
     }
 }

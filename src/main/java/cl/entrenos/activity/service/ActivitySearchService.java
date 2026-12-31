@@ -8,7 +8,9 @@ import cl.entrenos.account.service.EmailAddressNormalizer;
 import cl.entrenos.account.service.RegistrationOptionsProperties;
 import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityCoordinates;
+import cl.entrenos.activity.domain.OrganizationProfile;
 import cl.entrenos.activity.persistence.ActivityRepository;
+import cl.entrenos.activity.persistence.OrganizationProfileRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -23,7 +25,11 @@ import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.TemporalAdjusters;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class ActivitySearchService {
@@ -35,17 +41,20 @@ public class ActivitySearchService {
 
     private final AccountRepository accountRepository;
     private final ActivityRepository activityRepository;
+    private final OrganizationProfileRepository organizationProfileRepository;
     private final ActivityOptionsProperties activityOptions;
     private final RegistrationOptionsProperties registrationOptions;
     private final Clock clock;
 
     public ActivitySearchService(AccountRepository accountRepository,
                                  ActivityRepository activityRepository,
+                                 OrganizationProfileRepository organizationProfileRepository,
                                  ActivityOptionsProperties activityOptions,
                                  RegistrationOptionsProperties registrationOptions,
                                  Clock clock) {
         this.accountRepository = accountRepository;
         this.activityRepository = activityRepository;
+        this.organizationProfileRepository = organizationProfileRepository;
         this.activityOptions = activityOptions;
         this.registrationOptions = registrationOptions;
         this.clock = clock;
@@ -89,8 +98,12 @@ public class ActivitySearchService {
                 viewerCoordinates == null || appliedNearKm == null ? null : viewerCoordinates.longitude(),
                 PageRequest.of(Math.min(Math.max(page, 0), MAX_PAGE_INDEX), PAGE_SIZE));
 
-        Page<ActivityView> views = matches.map(activity -> ActivityView.from(activity,
-                appliedNearKm == null ? null : distanceKm(viewerCoordinates, activity)));
+        Map<UUID, String> organizationNames = organizationNames(matches.getContent());
+        Page<ActivityView> views = matches.map(activity -> ActivityView.from(
+                activity,
+                activity.getStartsAt().atZoneSameInstant(PRESENTATION_ZONE).toOffsetDateTime(),
+                organizerName(activity, organizationNames),
+                viewerCoordinates == null ? null : distanceKm(viewerCoordinates, activity)));
         return new ActivitySearchResult(views, proximityUnavailable);
     }
 
@@ -115,6 +128,32 @@ public class ActivitySearchService {
                 .filter(profile -> profile != null && profile.isLocationEnabled())
                 .map(ActivitySearchService::coordinatesFromProfile)
                 .orElse(null);
+    }
+
+    private Map<UUID, String> organizationNames(List<Activity> activities) {
+        List<UUID> organizationIds = activities.stream()
+                .map(Activity::getCreator)
+                .filter(creator -> creator.getAccountType() == AccountType.ORGANIZATION)
+                .map(Account::getId)
+                .distinct()
+                .toList();
+        if (organizationIds.isEmpty()) {
+            return Map.of();
+        }
+        return organizationProfileRepository.findByAccountIdIn(organizationIds).stream()
+                .collect(Collectors.toMap(OrganizationProfile::getAccountId,
+                        OrganizationProfile::getLegalName, (first, ignored) -> first));
+    }
+
+    private static String organizerName(Activity activity, Map<UUID, String> organizationNames) {
+        Account creator = activity.getCreator();
+        return switch (creator.getAccountType()) {
+            case PERSON -> creator.getPersonProfile() == null
+                    ? null
+                    : creator.getPersonProfile().getDisplayName();
+            case ORGANIZATION -> organizationNames.get(creator.getId());
+            case ADMIN -> null;
+        };
     }
 
     private static ActivityCoordinates coordinatesFromProfile(PersonProfile profile) {
