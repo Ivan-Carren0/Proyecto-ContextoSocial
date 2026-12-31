@@ -83,13 +83,13 @@ class ActivitySearchTest {
     }
 
     @Test
-    void flywayAppliesV1ThroughV9AndCreatesOptionalStructuredActivityLocation() {
+    void flywayAppliesV1ThroughV10AndCreatesOptionalStructuredActivityLocation() {
         List<String> versions = jdbcTemplate.queryForList("""
                 select version from flyway_schema_history
                 where success = true and version is not null order by installed_rank
                 """, String.class);
 
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9");
+        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9", "10");
         assertThat(jdbcTemplate.queryForObject("""
                 select count(*) from information_schema.columns
                 where lower(table_name) = 'activity'
@@ -351,6 +351,9 @@ class ActivitySearchTest {
     @Test
     void activityDetailIsNotFoundForMissingOrNonPublishedActivities() throws Exception {
         mockMvc.perform(get("/actividades/not-a-uuid"))
+                .andExpect(status().is3xxRedirection());
+        mockMvc.perform(get("/actividades/not-a-uuid")
+                        .with(user("persona-detalle-invalido@ejemplo.cl").roles("PERSON")))
                 .andExpect(status().isNotFound());
         mockMvc.perform(get("/actividades/{activityId}", UUID.randomUUID()))
                 .andExpect(status().isNotFound());
@@ -364,6 +367,8 @@ class ActivitySearchTest {
         mockMvc.perform(get("/actividades/{activityId}", cancelled.getId()))
                 .andExpect(status().isNotFound());
         mockMvc.perform(get("/actividades/crear"))
+                .andExpect(status().is3xxRedirection());
+        mockMvc.perform(get("/actividades/guardadas"))
                 .andExpect(status().is3xxRedirection());
     }
 

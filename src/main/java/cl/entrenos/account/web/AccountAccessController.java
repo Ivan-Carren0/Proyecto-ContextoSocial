@@ -10,8 +10,18 @@ public class AccountAccessController {
 
     @GetMapping("/cuenta/acceso")
     public String accessConfirmation(Authentication authentication, Model model) {
-        model.addAttribute("canEditPersonProfile", authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals("ROLE_PERSON")));
+
+        model.addAttribute(
+                "canEditPersonProfile",
+                authentication.getAuthorities()
+                        .stream().anyMatch(authority ->
+                                authority.getAuthority().equals("ROLE_PERSON")));
+
+        model.addAttribute(
+                "canManageOrganizationPosts",
+                authentication.getAuthorities()
+                        .stream().anyMatch(authority ->
+                                authority.getAuthority().equals("ROLE_ORGANIZATION")));
         return "account/access-confirmation";
     }
 }

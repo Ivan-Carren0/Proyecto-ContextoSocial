@@ -2,7 +2,9 @@ package cl.entrenos.activity.persistence;
 
 import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
@@ -20,6 +22,28 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
     Optional<Activity> findByIdAndStatus(UUID id, ActivityStatus status);
 
     List<Activity> findByCreator_IdAndStatus(UUID creatorId, ActivityStatus status);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+            SELECT activity
+            FROM Activity activity
+            WHERE activity.id = :activityId
+            AND activity.creator.id = :creatorId
+            """)
+    Optional<Activity> findOwnedActivityForUpdate(
+            @Param("activityId") UUID activityId,
+            @Param("creatorId") UUID creatorId
+    );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT activity
+        FROM Activity activity
+        WHERE activity.id = :activityId
+        """)
+    Optional<Activity> findByIdForUpdate(
+            @Param("activityId") UUID activityId
+    );
 
     @Query(value = """
             SELECT CAST(a.id AS VARCHAR(36)) AS "activityId",

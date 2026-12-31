@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:class="${textSizeClass}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis novedades | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<main class="page-shell">
+
+    <header class="site-header">
+
+        <a class="brand" th:href="@{/cuenta/acceso}">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button class="text-button" type="submit">
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </header>
+
+    <section aria-labelledby="page-title">
+
+        <h1 id="page-title">Mis novedades</h1>
+
+        <p class="intro">
+            Administra las publicaciones de tu organización.
+        </p>
+
+        <p class="alert alert-success"
+           role="status"
+           th:if="${successMessage}"
+           th:text="${successMessage}">
+        </p>
+
+        <p class="alert alert-error"
+           role="alert"
+           th:if="${errorMessage}"
+           th:text="${errorMessage}">
+        </p>
+
+        <p class="alert alert-error"
+           role="alert"
+           th:unless="${canPublish}">
+
+            Tu organización no tiene una verificación vigente.
+
+        </p>
+
+        <div class="button-row">
+
+            <a class="button button-primary"
+               th:if="${canPublish}"
+               th:href="@{/organizaciones/novedades/crear}">
+
+                Crear novedad
+
+            </a>
+
+            <a class="button button-secondary"
+               th:href="@{/novedades}">
+
+                Ver feed
+
+            </a>
+
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(posts)}">
+
+            <h2>No tienes publicaciones</h2>
+
+        </div>
+
+        <article class="review-card" th:each="post : ${posts}">
+
+            <p class="eyebrow"
+               th:text="${post.category.label}">
+            </p>
+
+            <h2 th:text="${post.title}"></h2>
+
+            <p th:text="${post.body}"></p>
+
+            <dl class="review-details">
+
+                <div>
+                    <dt>Actividad</dt>
+                    <dd th:text="${post.activityTitle}"></dd>
+                </div>
+
+                <div>
+                    <dt>Comuna</dt>
+                    <dd th:text="${post.commune}"></dd>
+                </div>
+
+                <div>
+                    <dt>Vencimiento</dt>
+                    <dd th:text="${post.expiresAtLabel}"></dd>
+                </div>
+
+                <div>
+                    <dt>Estado</dt>
+                    <dd th:text="${post.visible ? 'Visible' : 'No visible'}"></dd>
+                </div>
+
+            </dl>
+
+            <div class="button-row review-form">
+
+                <a class="button button-primary"
+                   th:if="${canPublish and post.visible}"
+                   th:href="@{/organizaciones/novedades/{id}/editar(id=${post.id})}">
+
+                    Editar
+
+                </a>
+
+                <form th:action="@{/organizaciones/novedades/{id}/retirar(id=${post.id})}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button class="button button-secondary"
+                            type="submit">
+
+                        Retirar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        <a class="text-link" th:href="@{/cuenta/acceso}">
+
+            Volver a mi cuenta
+
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>
