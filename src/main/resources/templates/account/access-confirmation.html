@@ -33,6 +33,14 @@
 
         <a class="button button-secondary button-wide"
            th:if="${canEditPersonProfile}"
+           th:href="@{/mi-plan}">
+
+            Mi Plan y metas
+
+        </a>
+
+        <a class="button button-secondary button-wide"
+           th:if="${canEditPersonProfile}"
            th:href="@{/actividades/guardadas}">
 
             Actividades guardadas

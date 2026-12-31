@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:class="${textSizeClass}">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Mi Plan y metas | EntreNos</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/app.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/plan.css}">
+</head>
+
+<body>
+
+<main class="page-shell">
+
+    <header class="site-header">
+
+        <a class="brand"
+           th:href="@{/cuenta/acceso}"
+           aria-label="EntreNos, cuenta">
+
+            <span class="brand-mark"
+                  aria-hidden="true">●</span>
+
+            <span>EntreNos</span>
+
+        </a>
+
+        <form th:action="@{/logout}"
+              method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button class="text-button"
+                    type="submit">
+
+                Cerrar sesión
+
+            </button>
+
+        </form>
+
+    </header>
+
+    <nav aria-label="Navegación de cuenta">
+
+        <a th:href="@{/cuenta/acceso}">
+            Volver a mi cuenta
+        </a>
+
+    </nav>
+
+    <section aria-labelledby="plan-title">
+
+        <h1 id="plan-title">
+            Mi Plan y metas
+        </h1>
+
+        <p class="alert alert-success"
+           role="status"
+           th:if="${notice}"
+           th:text="${notice}">
+        </p>
+
+        <article class="review-card">
+
+            <h2>Mi objetivo personal</h2>
+
+            <p th:if="${!#strings.isEmpty(plan.personalGoal)}"
+               th:text="${plan.personalGoal}">
+            </p>
+
+            <p th:if="${#strings.isEmpty(plan.personalGoal)}">
+
+                Todavía no has definido un objetivo personal.
+
+            </p>
+
+            <a class="button button-secondary"
+               th:href="@{/perfil}">
+
+                Editar mi objetivo
+
+            </a>
+
+        </article>
+
+        <section aria-labelledby="progress-title">
+
+            <h2 id="progress-title">
+                Mi progreso
+            </h2>
+
+            <div class="plan-progress-grid">
+
+                <article class="review-card plan-progress-card">
+
+                    <span class="plan-progress-value"
+                          th:text="${plan.completedActivities}">
+                        0
+                    </span>
+
+                    <h3>Actividades completadas</h3>
+
+                </article>
+
+                <article class="review-card plan-progress-card">
+
+                    <span class="plan-progress-value"
+                          th:text="${plan.acceptedFriendships}">
+                        0
+                    </span>
+
+                    <h3>Amistades confirmadas</h3>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <article class="review-card">
+
+            <h2>Recordatorios de actividades</h2>
+
+            <p>
+
+                Un punto rojo aparecerá en tus actividades
+                durante las dos horas anteriores a su inicio.
+
+            </p>
+
+            <p th:if="${plan.eventReminderEnabled}">
+
+                <strong>Recordatorios activados</strong>
+
+            </p>
+
+            <p th:unless="${plan.eventReminderEnabled}">
+
+                <strong>Recordatorios desactivados</strong>
+
+            </p>
+
+            <form th:action="@{/mi-plan/recordatorios}"
+                  method="post">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <input type="hidden"
+                       name="enabled"
+                       th:value="${!plan.eventReminderEnabled}">
+
+                <button class="button button-secondary"
+                        type="submit"
+                        th:text="${plan.eventReminderEnabled
+                            ? 'Desactivar recordatorios'
+                            : 'Activar recordatorios'}">
+
+                    Activar recordatorios
+
+                </button>
+
+            </form>
+
+        </article>
+
+        <section aria-labelledby="upcoming-title">
+
+            <h2 id="upcoming-title">
+                Próximas actividades
+            </h2>
+
+            <div class="empty-state"
+                 th:if="${#lists.isEmpty(plan.upcomingActivities)}">
+
+                <h3>No tienes actividades próximas</h3>
+
+                <p>
+                    Cuando te inscribas en una actividad,
+                    aparecerá aquí.
+                </p>
+
+                <a class="button button-primary"
+                   th:href="@{/actividades}">
+
+                    Buscar actividades
+
+                </a>
+
+            </div>
+
+            <article class="review-card plan-activity-card"
+                     th:each="activity : ${plan.upcomingActivities}">
+
+                <span th:if="${activity.reminderDot}"
+                      class="plan-reminder-dot"
+                      role="img"
+                      aria-label="La actividad comienza en dos horas o menos"
+                      title="La actividad comienza pronto">
+                </span>
+
+                <h3>
+
+                    <a th:href="@{/actividades/{id}(id=${activity.activityId})}"
+                       th:text="${activity.title}">
+
+                        Actividad
+
+                    </a>
+
+                </h3>
+
+                <p class="plan-reminder-message"
+                   th:if="${activity.reminderDot}">
+
+                    Esta actividad comienza pronto.
+
+                </p>
+
+                <dl class="review-details">
+
+                    <div>
+
+                        <dt>Categoría</dt>
+
+                        <dd th:text="${activity.category}">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Fecha y hora</dt>
+
+                        <dd th:text="${#temporals.format(
+                            activity.startsAt,
+                            'dd-MM-yyyy HH:mm'
+                        )}">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Duración</dt>
+
+                        <dd th:text="|${activity.durationMinutes} minutos|">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Lugar</dt>
+
+                        <dd th:text="${activity.location}">
+                        </dd>
+
+                    </div>
+
+                    <div th:if="${!#strings.isEmpty(activity.commune)}">
+
+                        <dt>Comuna</dt>
+
+                        <dd th:text="${activity.commune}">
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+                <a class="button button-secondary"
+                   th:href="@{/actividades/{id}(id=${activity.activityId})}">
+
+                    Ver actividad
+
+                </a>
+
+            </article>
+
+        </section>
+
+    </section>
+
+</main>
+
+</body>
+</html>
