@@ -92,7 +92,8 @@
 
         <article class="review-card activity-result-card" th:each="activity : ${results.content}">
             <p class="eyebrow" th:text="${activity.category}">Categoría</p>
-            <h2 th:text="${activity.title}">Actividad</h2>
+            <h2><a th:href="@{/actividades/{activityId}(activityId=${activity.id})}"
+                   th:text="${activity.title}">Actividad</a></h2>
             <dl class="review-details">
                 <div th:if="${activity.organizerName != null}">
                     <dt>Organiza</dt>

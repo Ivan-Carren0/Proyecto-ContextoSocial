@@ -12,9 +12,12 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface ActivityRepository extends JpaRepository<Activity, UUID> {
+
+    Optional<Activity> findByIdAndStatus(UUID id, ActivityStatus status);
 
     List<Activity> findByCreator_IdAndStatus(UUID creatorId, ActivityStatus status);
 

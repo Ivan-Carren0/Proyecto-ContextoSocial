@@ -17,8 +17,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.util.matcher.RegexRequestMatcher;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.savedrequest.NullRequestCache;
 
@@ -62,6 +63,8 @@ public class SecurityConfiguration {
                         .requestMatchers("/", "/registro", "/registro/**", "/login", "/recuperar-contrasena",
                                 "/restablecer-contrasena", "/css/**", "/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actividades").permitAll()
+                        .requestMatchers(new RegexRequestMatcher(
+                                "^/actividades/(?!crear$)[^/]+$", HttpMethod.GET.name())).permitAll()
                         .requestMatchers(HttpMethod.GET, "/personas/*/perfil").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

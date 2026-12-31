@@ -8,6 +8,7 @@ import cl.entrenos.account.service.EmailAddressNormalizer;
 import cl.entrenos.account.service.RegistrationOptionsProperties;
 import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityCoordinates;
+import cl.entrenos.activity.domain.ActivityStatus;
 import cl.entrenos.activity.persistence.ActivityOrganizerProjection;
 import cl.entrenos.activity.persistence.ActivityRepository;
 import org.springframework.data.domain.Page;
@@ -27,6 +28,7 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -95,12 +97,15 @@ public class ActivitySearchService {
                 PageRequest.of(Math.min(Math.max(page, 0), MAX_PAGE_INDEX), PAGE_SIZE));
 
         Map<UUID, String> organizerNames = organizerNames(matches.getContent());
-        Page<ActivityView> views = matches.map(activity -> ActivityView.from(
-                activity,
-                activity.getStartsAt().atZoneSameInstant(PRESENTATION_ZONE).toOffsetDateTime(),
-                organizerNames.get(activity.getId()),
-                viewerCoordinates == null ? null : distanceKm(viewerCoordinates, activity)));
+        Page<ActivityView> views = matches.map(activity -> toActivityView(activity, organizerNames, viewerCoordinates));
         return new ActivitySearchResult(views, proximityUnavailable);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<ActivityView> findPublishedActivity(UUID activityId, String authenticatedEmail) {
+        return activityRepository.findByIdAndStatus(activityId, ActivityStatus.PUBLISHED)
+                .map(activity -> toActivityView(activity, organizerNames(List.of(activity)),
+                        viewerCoordinates(authenticatedEmail)));
     }
 
     @Transactional(readOnly = true)
@@ -136,6 +141,15 @@ public class ActivitySearchService {
                 .collect(Collectors.toMap(
                         projection -> UUID.fromString(projection.getActivityId()),
                         ActivityOrganizerProjection::getOrganizerName));
+    }
+
+    private static ActivityView toActivityView(Activity activity, Map<UUID, String> organizerNames,
+                                               ActivityCoordinates viewerCoordinates) {
+        return ActivityView.from(
+                activity,
+                activity.getStartsAt().atZoneSameInstant(PRESENTATION_ZONE).toOffsetDateTime(),
+                organizerNames.get(activity.getId()),
+                viewerCoordinates == null ? null : distanceKm(viewerCoordinates, activity));
     }
 
     private static ActivityCoordinates coordinatesFromProfile(PersonProfile profile) {
