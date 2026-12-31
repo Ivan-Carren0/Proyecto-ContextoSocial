@@ -34,6 +34,7 @@ public class OrganizationPostService {
     private final ActivityRepository activityRepository;
     private final OrganizationPostRepository postRepository;
     private final RegistrationOptionsProperties registrationOptions;
+    private final OrganizationPostHighlightPolicy highlightPolicy;
     private final Clock clock;
 
     public OrganizationPostService(
@@ -42,12 +43,15 @@ public class OrganizationPostService {
             ActivityRepository activityRepository,
             OrganizationPostRepository postRepository,
             RegistrationOptionsProperties registrationOptions,
+            OrganizationPostHighlightPolicy highlightPolicy,
             Clock clock) {
+
         this.accountRepository = accountRepository;
         this.profileRepository = profileRepository;
         this.activityRepository = activityRepository;
         this.postRepository = postRepository;
         this.registrationOptions = registrationOptions;
+        this.highlightPolicy = highlightPolicy;
         this.clock = clock;
     }
 
@@ -65,30 +69,46 @@ public class OrganizationPostService {
                 .stream()
                 .filter(post -> post.isVisibleAt(now))
                 .map(post -> toView(post, now))
+                .sorted(
+                        Comparator.comparing(
+                                OrganizationPostView::highlighted
+                        ).reversed()
+                )
                 .toList();
     }
 
     @Transactional(readOnly = true)
     public List<OrganizationPostView> getMyPosts(String email) {
 
-        OrganizationContext context = requireOrganization(email, false, false);
+        OrganizationContext context =
+                requireOrganization(email, false, false);
+
         OffsetDateTime now = OffsetDateTime.now(clock);
 
         return postRepository
-                .findByOrganization_AccountIdOrderByPublishedAtDesc(context.account().getId())
+                .findByOrganization_AccountIdOrderByPublishedAtDesc(
+                        context.account().getId()
+                )
                 .stream()
                 .map(post -> toView(post, now))
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public OrganizationPostView getMyPost(String email, UUID postId) {
+    public OrganizationPostView getMyPost(
+            String email,
+            UUID postId) {
 
-        OrganizationContext context = requireOrganization(email, false, false);
+        OrganizationContext context =
+                requireOrganization(email, false, false);
 
-        OrganizationPost post = postRepository.findByIdAndOrganization_AccountId(
-                postId, context.account().getId())
+        OrganizationPost post = postRepository
+                .findByIdAndOrganization_AccountId(
+                        postId,
+                        context.account().getId()
+                )
                 .orElseThrow(OrganizationPostNotFoundException::new);
+
         return toView(post, OffsetDateTime.now(clock));
     }
 
@@ -103,7 +123,21 @@ public class OrganizationPostService {
     }
 
     @Transactional(readOnly = true)
-    public List<ActivityOption> getPublishableActivities(String email) {
+    public boolean canHighlight(String email) {
+
+        OrganizationContext context =
+                requireOrganization(email, false, false);
+
+        return context.profile().getVerificationState()
+                == OrganizationVerificationState.VERIFIED
+                && highlightPolicy.allows(
+                context.profile().getOrgType()
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<ActivityOption> getPublishableActivities(
+            String email) {
 
         OrganizationContext context =
                 requireOrganization(email, false, true);
@@ -119,7 +153,9 @@ public class OrganizationPostService {
                 .stream()
                 .filter(activity ->
                         activity.getStartsAt().isAfter(minimumStart))
-                .sorted(Comparator.comparing(Activity::getStartsAt))
+                .sorted(
+                        Comparator.comparing(Activity::getStartsAt)
+                )
                 .map(activity -> new ActivityOption(
                         activity.getId(),
                         activity.getTitle(),
@@ -129,7 +165,9 @@ public class OrganizationPostService {
                 .toList();
     }
 
-    public List<String> getCommuneOptions() { return registrationOptions.getCommuneOptions(); }
+    public List<String> getCommuneOptions() {
+        return registrationOptions.getCommuneOptions();
+    }
 
     @Transactional
     public UUID create(
@@ -213,7 +251,52 @@ public class OrganizationPostService {
     }
 
     @Transactional
-    public void withdraw(String email, UUID postId) {
+    public void setHighlighted(
+            String email,
+            UUID postId,
+            boolean highlighted) {
+
+        OrganizationContext context =
+                requireOrganization(email, true, true);
+
+        if (!highlightPolicy.allows(
+                context.profile().getOrgType())) {
+
+            throw new AccessDeniedException(
+                    "El tipo de organización no está autorizado "
+                            + "para destacar publicaciones."
+            );
+        }
+
+        UUID organizationId = context.account().getId();
+
+        UUID activityId = postRepository
+                .findOwnedActivityId(postId, organizationId)
+                .orElseThrow(OrganizationPostNotFoundException::new);
+
+        Activity activity = requireOwnedActivity(
+                activityId,
+                organizationId
+        );
+
+        OrganizationPost post = postRepository
+                .findOwnedPostForUpdate(
+                        postId,
+                        organizationId
+                )
+                .orElseThrow(OrganizationPostNotFoundException::new);
+
+        OffsetDateTime now = OffsetDateTime.now(clock);
+
+        validatePublishableActivity(activity, now);
+
+        post.changeHighlight(highlighted, now);
+    }
+
+    @Transactional
+    public void withdraw(
+            String email,
+            UUID postId) {
 
         OrganizationContext context =
                 requireOrganization(email, true, false);
@@ -239,7 +322,8 @@ public class OrganizationPostService {
                         )
                 );
 
-        postRepository.findByActivityIdForUpdate(activityId).forEach(OrganizationPost::synchronizeExpiration);
+        postRepository.findByActivityIdForUpdate(activityId)
+                .forEach(OrganizationPost::synchronizeExpiration);
     }
 
     private OrganizationContext requireOrganization(
@@ -295,10 +379,15 @@ public class OrganizationPostService {
         return new OrganizationContext(account, profile);
     }
 
-    private Activity requireOwnedActivity(UUID activityId, UUID organizationId) {
+    private Activity requireOwnedActivity(
+            UUID activityId,
+            UUID organizationId) {
 
         return activityRepository
-                .findOwnedActivityForUpdate(activityId, organizationId)
+                .findOwnedActivityForUpdate(
+                        activityId,
+                        organizationId
+                )
                 .orElseThrow(() ->
                         new InvalidOrganizationPostException(
                                 "activityId",
@@ -307,9 +396,12 @@ public class OrganizationPostService {
                 );
     }
 
-    private void validatePublishableActivity(Activity activity, OffsetDateTime now) {
+    private void validatePublishableActivity(
+            Activity activity,
+            OffsetDateTime now) {
 
         if (activity.getStatus() != ActivityStatus.PUBLISHED) {
+
             throw new InvalidOrganizationPostException(
                     "activityId",
                     "La actividad seleccionada no está publicada."
@@ -317,6 +409,7 @@ public class OrganizationPostService {
         }
 
         if (!activity.getStartsAt().isAfter(now.plusHours(2))) {
+
             throw new InvalidOrganizationPostException(
                     "activityId",
                     "Deben faltar más de dos horas para el inicio de la actividad."
@@ -324,9 +417,12 @@ public class OrganizationPostService {
         }
     }
 
-    private void validateActivityContent(Activity activity, ValidatedPost post) {
+    private void validateActivityContent(
+            Activity activity,
+            ValidatedPost post) {
 
-        String description = activity.getDescription() == null ? ""
+        String description = activity.getDescription() == null
+                ? ""
                 : activity.getDescription();
 
         String activityContent =
@@ -334,12 +430,17 @@ public class OrganizationPostService {
                         + description + " "
                         + activity.getLocation();
 
-        OrganizationPostContentPolicy.validate("activityId", activityContent);
+        OrganizationPostContentPolicy.validate(
+                "activityId",
+                activityContent
+        );
 
-        OrganizationPostContentPolicy.validate("body",
+        OrganizationPostContentPolicy.validate(
+                "body",
                 post.title() + " "
                         + post.body() + " "
-                        + activityContent);
+                        + activityContent
+        );
     }
 
     private ValidatedPost validate(
@@ -382,7 +483,8 @@ public class OrganizationPostService {
                 100
         );
 
-        if (!registrationOptions.getCommuneOptions().contains(commune)) {
+        if (!registrationOptions.getCommuneOptions()
+                .contains(commune)) {
 
             throw new InvalidOrganizationPostException(
                     "commune",
@@ -390,7 +492,10 @@ public class OrganizationPostService {
             );
         }
 
-        OrganizationPostContentPolicy.validate("body", title + " " + body);
+        OrganizationPostContentPolicy.validate(
+                "body",
+                title + " " + body
+        );
 
         return new ValidatedPost(
                 command.activityId(),
@@ -429,11 +534,22 @@ public class OrganizationPostService {
         return normalized;
     }
 
-    private OrganizationPostView toView(OrganizationPost post, OffsetDateTime now) {
+    private OrganizationPostView toView(
+            OrganizationPost post,
+            OffsetDateTime now) {
 
-        OrganizationProfile organization = post.getOrganization();
+        OrganizationProfile organization =
+                post.getOrganization();
 
         Activity activity = post.getActivity();
+
+        boolean visible = post.isVisibleAt(now);
+
+        boolean highlighted = visible
+                && post.isHighlighted()
+                && highlightPolicy.allows(
+                organization.getOrgType()
+        );
 
         return new OrganizationPostView(
                 post.getId(),
@@ -450,12 +566,15 @@ public class OrganizationPostService {
                 activity.getStartsAt(),
                 post.getPublishedAt(),
                 post.getEffectiveExpiresAt(),
-                post.isHighlighted(),
-                post.isVisibleAt(now)
+                highlighted,
+                visible
         );
     }
 
-    private record OrganizationContext(Account account, OrganizationProfile profile) {
+    private record OrganizationContext(
+            Account account,
+            OrganizationProfile profile
+    ) {
     }
 
     private record ValidatedPost(

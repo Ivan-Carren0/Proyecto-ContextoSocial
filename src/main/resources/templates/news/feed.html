@@ -35,7 +35,8 @@
             Descubre servicios, apoyos y actividades de tu comunidad.
         </p>
 
-        <div class="empty-state" th:if="${#lists.isEmpty(posts)}">
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(posts)}">
 
             <h2>No hay novedades disponibles</h2>
 
@@ -43,7 +44,15 @@
 
         </div>
 
-        <article class="review-card" th:each="post : ${posts}">
+        <article class="review-card"
+                 th:each="post : ${posts}">
+
+            <p class="alert alert-success"
+               th:if="${post.highlighted}">
+
+                Publicación destacada
+
+            </p>
 
             <p class="eyebrow"
                th:text="${post.category.label}">
@@ -61,7 +70,7 @@
                 </div>
 
                 <div>
-                    <dt>Tipo de Organización</dt>
+                    <dt>Tipo de organización</dt>
                     <dd th:text="${post.organizationType}"></dd>
                 </div>
 

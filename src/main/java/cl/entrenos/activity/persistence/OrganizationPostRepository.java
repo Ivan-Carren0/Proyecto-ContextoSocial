@@ -6,6 +6,7 @@ import cl.entrenos.activity.domain.OrganizationPost;
 import cl.entrenos.activity.domain.OrganizationVerificationState;
 
 import jakarta.persistence.LockModeType;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -47,11 +48,28 @@ public interface OrganizationPostRepository
             OffsetDateTime minimumStart
     );
 
-    List<OrganizationPost> findByOrganization_AccountIdOrderByPublishedAtDesc(UUID organizationId);
+    List<OrganizationPost>
+    findByOrganization_AccountIdOrderByPublishedAtDesc(
+            UUID organizationId
+    );
 
-    Optional<OrganizationPost> findByIdAndOrganization_AccountId(UUID id, UUID organizationId);
+    Optional<OrganizationPost> findByIdAndOrganization_AccountId(
+            UUID id,
+            UUID organizationId
+    );
 
     List<OrganizationPost> findByActivity_Id(UUID activityId);
+
+    @Query("""
+            SELECT post.activity.id
+            FROM OrganizationPost post
+            WHERE post.id = :postId
+            AND post.organization.accountId = :organizationId
+            """)
+    Optional<UUID> findOwnedActivityId(
+            @Param("postId") UUID postId,
+            @Param("organizationId") UUID organizationId
+    );
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
@@ -67,11 +85,11 @@ public interface OrganizationPostRepository
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
-        SELECT post
-        FROM OrganizationPost post
-        WHERE post.activity.id = :activityId
-        ORDER BY post.id ASC
-        """)
+            SELECT post
+            FROM OrganizationPost post
+            WHERE post.activity.id = :activityId
+            ORDER BY post.id ASC
+            """)
     List<OrganizationPost> findByActivityIdForUpdate(
             @Param("activityId") UUID activityId
     );
