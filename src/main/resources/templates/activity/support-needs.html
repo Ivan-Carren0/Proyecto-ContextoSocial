@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:class="${supportPage.textSizeClass}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Necesidades de apoyo | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+<main class="page-shell">
+
+    <header class="site-header">
+        <a class="brand" th:href="@{/actividades}">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+    </header>
+
+    <article class="form-card activity-card">
+
+        <h1>Necesidades de apoyo</h1>
+
+        <p th:text="${supportPage.activityTitle}"></p>
+
+        <section th:if="${supportPage.consent != null}">
+
+            <h2>Compartir mis necesidades</h2>
+
+            <p>Solo el organizador de esta actividad podrá
+                consultar las necesidades de apoyo registradas
+                en tu perfil mientras tu autorización y
+                participación estén vigentes.</p>
+
+            <div th:if="${supportPage.consent.supportNeeds != null
+                          and !supportPage.consent.supportNeeds.isBlank()}">
+
+                <h3>Mis necesidades de apoyo</h3>
+
+                <p th:text="${supportPage.consent.supportNeeds}"></p>
+            </div>
+
+            <p th:if="${supportPage.consent.supportNeeds == null
+                        or supportPage.consent.supportNeeds.isBlank()}">
+
+                No tienes necesidades de apoyo registradas.
+            </p>
+
+            <p aria-live="polite"
+               th:text="${supportPage.consent.shareSupportNeeds
+                     ? 'Autorización activa'
+                     : 'No estás compartiendo tus necesidades'}">
+            </p>
+
+            <form th:action="@{/actividades/{activityId}/necesidades-apoyo(
+                                    activityId=${supportPage.activityId})}"
+                  method="post">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <button th:unless="${supportPage.consent.shareSupportNeeds}"
+                        type="submit"
+                        name="shareSupportNeeds"
+                        value="true"
+                        class="button button-primary">
+
+                    Autorizar al organizador
+                </button>
+
+                <button th:if="${supportPage.consent.shareSupportNeeds}"
+                        type="submit"
+                        name="shareSupportNeeds"
+                        value="false"
+                        class="button button-secondary">
+
+                    Retirar autorización
+                </button>
+
+            </form>
+
+        </section>
+
+        <section th:if="${supportPage.organizer}">
+
+            <h2>Necesidades de apoyo de participantes</h2>
+
+            <p th:if="${#lists.isEmpty(supportPage.participants)}">
+
+                No hay participantes que hayan autorizado
+                compartir necesidades de apoyo.
+            </p>
+
+            <ul th:unless="${#lists.isEmpty(supportPage.participants)}">
+
+                <li th:each="participant : ${supportPage.participants}">
+
+                    <h3 th:text="${participant.displayName}"></h3>
+
+                    <p th:text="${participant.supportNeeds}"></p>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+        <a th:href="@{/actividades/{activityId}(
+                        activityId=${supportPage.activityId})}">
+
+            Volver a la actividad
+        </a>
+
+    </article>
+
+</main>
+</body>
+</html>
