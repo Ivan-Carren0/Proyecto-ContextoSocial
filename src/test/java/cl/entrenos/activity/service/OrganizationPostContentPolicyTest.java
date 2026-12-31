@@ -23,6 +23,7 @@ class OrganizationPostContentPolicyTest {
             "Te entregaré un anticipo de efectivo por Telegram",
             "Te facilitaríamos un crédito en https://finanzas.ejemplo.cl",
             "Te doy un préstamo por Telegram",
+            "Te damos dinero por WhatsApp",
             "Te financiamos un crédito personal, contáctanos en t.me/finanzas",
             "Te adelanto efectivo por chat",
             "Te anticipo el sueldo por https://ejemplo.cl/solicitud",
@@ -42,6 +43,9 @@ class OrganizationPostContentPolicyTest {
     @ValueSource(strings = {
             "Jornada de vacunación",
             "Bonos y apoyos sociales",
+            "Te damos una pensión",
+            "Te damos dinero para un apoyo comunitario",
+            "Te entregamos recursos para una iniciativa social",
             "Taller de prevención de estafas de préstamos",
             "Adelanto de la programación cultural",
             "Préstamo de libros",

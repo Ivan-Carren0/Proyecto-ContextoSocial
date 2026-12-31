@@ -62,7 +62,7 @@ public final class OrganizationPostContentPolicy {
                     + "doy|das|da|damos|dan|di|dio|dieron|dare|dara|daran|daria|darian)";
 
     private static final String FINANCIAL_OFFER_TARGET =
-            "(?:" + PRODUCT + "|dinero|efectivo|plata|lucas|sueldo|salario|nomina|pension)";
+            "(?:" + PRODUCT + "|dinero|efectivo|plata|lucas|sueldo|salario|nomina)";
 
     private static final Pattern FINANCIAL_VERBAL_OFFER = Pattern.compile(
             "\\b(?:(?:te|le|les)\\s+)?" + FINANCIAL_OFFER_VERB + "\\s+"
@@ -76,6 +76,13 @@ public final class OrganizationPostContentPolicy {
                     + "(?:dinero|efectivo|plata|lucas)\\b.{0,60}\\b"
                     + "(?:(?:por chat|por whatsapp|por telegram|por mensaje privado|"
                     + "enlace de solicitud|link de solicitud)\\b|https?://|www\\.|wa\\.me/|t\\.me/)"
+    );
+
+    private static final Pattern COMMUNITY_AID_SUPPORT = Pattern.compile(
+            "\\b(?:dinero|plata|recursos?)\\s+para\\s+"
+                    + "(?:(?:un|una|el|la)\\s+)?"
+                    + "(?:apoyo|ayuda|proyecto|programa|iniciativa|actividad|beneficio)\\s+"
+                    + "(?:comunitario|comunitaria|social|vecinal|educativo|educativa|cultural)\\b"
     );
 
     private OrganizationPostContentPolicy() {
@@ -115,7 +122,10 @@ public final class OrganizationPostContentPolicy {
         boolean cashContact =
                 CASH_CONTACT.matcher(normalized).find();
 
-        if (offer || verbalOffer || cashContact || (financial && !educational)) {
+        boolean communityAidSupport =
+                COMMUNITY_AID_SUPPORT.matcher(normalized).find();
+
+        if (offer || (verbalOffer && !communityAidSupport) || cashContact || (financial && !educational)) {
 
             throw new InvalidOrganizationPostException(
                     field,
