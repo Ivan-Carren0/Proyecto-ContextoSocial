@@ -69,7 +69,7 @@ class SavedActivityTest {
     }
 
     @Test
-    void flywayAppliesV1ThroughV14AndCreatesCompositeKeyForeignKeysAndActivityIndex() {
+    void flywayAppliesV1ThroughV16AndCreatesCompositeKeyForeignKeysAndActivityIndex() {
         List<String> appliedVersions = jdbcTemplate.queryForList("""
                 select version
                 from flyway_schema_history
@@ -77,8 +77,9 @@ class SavedActivityTest {
                 order by installed_rank
                 """, String.class);
 
-        assertThat(appliedVersions).startsWith("1", "2", "3", "4", "5", "6", "7",
-                "8", "9", "10", "11", "12", "13", "14");
+        assertThat(appliedVersions).containsExactly(
+                "1", "2", "3", "4", "5", "6", "7", "8",
+                "9", "10", "11", "12", "13", "14", "15", "16");
         assertThat(jdbcTemplate.queryForObject("""
                 select count(*) from information_schema.table_constraints
                 where lower(table_name) = 'saved_activity' and constraint_type = 'PRIMARY KEY'

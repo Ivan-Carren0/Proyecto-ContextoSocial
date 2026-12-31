@@ -536,7 +536,7 @@ class TrustIntegrationTest {
     }
 
     @Test
-    void unavailableCategoriesDoNotExposeUnauthorizedData()
+    void friendshipAndBlockedUserViewsStayUnavailableUntilTheirDataModulesExist()
             throws Exception {
 
         Invitation invitation = invite(
