@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:class="${textSizeClass}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buscar actividades | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <header class="site-header">
+        <a class="brand" th:href="@{/}" aria-label="EntreNos, inicio">
+            <span class="brand-mark" aria-hidden="true">●</span><span>EntreNos</span>
+        </a>
+        <form th:if="${authenticated}" th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="text-button" type="submit">Cerrar sesión</button>
+        </form>
+        <a th:unless="${authenticated}" th:href="@{/login}">Iniciar sesión</a>
+    </header>
+
+    <section class="form-card search-card" aria-labelledby="page-title">
+        <p class="eyebrow">Encuentra un encuentro para tu comunidad</p>
+        <h1 id="page-title">Buscar actividades</h1>
+        <p class="intro">Todas las actividades son gratuitas.</p>
+
+        <form th:action="@{/actividades}" th:object="${filters}" method="get">
+            <div class="field">
+                <label for="q">Buscar por texto</label>
+                <input id="q" type="search" th:field="*{q}" maxlength="120"
+                       aria-describedby="q-error">
+                <p id="q-error" class="field-error" th:if="${#fields.hasErrors('q')}"
+                   th:errors="*{q}" role="alert"></p>
+            </div>
+
+            <div class="activity-field-row">
+                <div class="field">
+                    <label for="date">Fecha</label>
+                    <select id="date" th:field="*{date}">
+                        <option th:each="dateOption : ${dateOptions}"
+                                th:value="${dateOption.parameterValue}" th:text="${dateOption.label}"></option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('date')}"
+                       th:errors="*{date}" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="category">Categoría</label>
+                    <select id="category" th:field="*{category}">
+                        <option value="">Todas las categorías</option>
+                        <option th:each="categoryOption : ${categoryOptions}"
+                                th:value="${categoryOption}" th:text="${categoryOption}"></option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('category')}"
+                       th:errors="*{category}" role="alert"></p>
+                </div>
+            </div>
+
+            <div class="activity-field-row">
+                <div class="field">
+                    <label for="commune">Comuna</label>
+                    <select id="commune" th:field="*{commune}">
+                        <option value="">Todas las comunas</option>
+                        <option th:each="communeOption : ${communeOptions}"
+                                th:value="${communeOption}" th:text="${communeOption}"></option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('commune')}"
+                       th:errors="*{commune}" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="nearKm">Cercanía (km)</label>
+                    <input id="nearKm" type="number" th:field="*{nearKm}" min="0" step="0.1"
+                           inputmode="decimal" aria-describedby="nearKm-help nearKm-error">
+                    <p id="nearKm-help" class="field-help">Se aplica si tu cuenta personal tiene una ubicación aproximada activa.</p>
+                    <p id="nearKm-error" class="field-error" th:if="${#fields.hasErrors('nearKm')}"
+                       th:errors="*{nearKm}" role="alert"></p>
+                </div>
+            </div>
+
+            <button class="button button-primary button-wide" type="submit">Buscar</button>
+        </form>
+        <p class="alert alert-info" role="status" th:if="${proximityUnavailable}">
+            No se aplicó el filtro de cercanía porque no hay una ubicación aproximada activa para esta sesión.
+            Puedes buscar por comuna manualmente.
+        </p>
+    </section>
+
+    <section class="activity-results" aria-label="Resultados de actividades">
+        <div class="empty-state" th:if="${results.empty}">
+            <h2>No encontramos actividades con estos filtros</h2>
+            <p>Prueba con otros términos o amplía el período.</p>
+        </div>
+
+        <article class="review-card activity-result-card" th:each="activity : ${results.content}">
+            <p class="eyebrow" th:text="${activity.category}">Categoría</p>
+            <h2 th:text="${activity.title}">Actividad</h2>
+            <dl class="review-details">
+                <div th:if="${activity.organizerName != null}">
+                    <dt>Organiza</dt>
+                    <dd th:text="${activity.organizerName}">Organizador</dd>
+                </div>
+                <div>
+                    <dt>Fecha y hora</dt>
+                    <dd th:text="${#temporals.format(activity.startsAt, 'dd-MM-yyyy HH:mm')}">Fecha</dd>
+                </div>
+                <div>
+                    <dt>Lugar</dt>
+                    <dd th:text="${activity.location}">Lugar</dd>
+                </div>
+                <div th:if="${activity.commune != null}">
+                    <dt>Comuna</dt>
+                    <dd th:text="${activity.commune}">Comuna</dd>
+                </div>
+                <div>
+                    <dt>Duración</dt>
+                    <dd th:text="${activity.durationMinutes + ' minutos'}">Duración</dd>
+                </div>
+                <div>
+                    <dt>Cupos</dt>
+                    <dd th:text="${activity.capacity}">Cupos</dd>
+                </div>
+                <div th:if="${activity.distanceKm != null}">
+                    <dt>Distancia aproximada</dt>
+                    <dd th:text="${#numbers.formatDecimal(activity.distanceKm, 1, 2) + ' km'}">Distancia</dd>
+                </div>
+            </dl>
+            <p th:if="${activity.description != null}" th:text="${activity.description}">Descripción</p>
+            <div th:if="${!#sets.isEmpty(activity.accessibilityOptions)}">
+                <h3>Accesibilidad</h3>
+                <ul>
+                    <li th:each="option : ${activity.accessibilityOptions}" th:text="${option}">Opción</li>
+                </ul>
+            </div>
+        </article>
+
+        <nav class="pagination" aria-label="Páginas de resultados" th:if="${results.totalPages > 1}">
+            <a th:if="${results.hasPrevious()}"
+               th:href="@{/actividades(page=${results.number - 1}, q=${filters.q}, category=${filters.category}, date=${filters.date}, commune=${filters.commune}, nearKm=${filters.nearKm})}">Anterior</a>
+            <span th:text="${'Página ' + (results.number + 1) + ' de ' + results.totalPages}">Página</span>
+            <a th:if="${results.hasNext()}"
+               th:href="@{/actividades(page=${results.number + 1}, q=${filters.q}, category=${filters.category}, date=${filters.date}, commune=${filters.commune}, nearKm=${filters.nearKm})}">Siguiente</a>
+        </nav>
+    </section>
+</main>
+</body>
+</html>

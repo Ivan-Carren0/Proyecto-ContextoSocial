@@ -3,7 +3,9 @@ package cl.entrenos.activity.service;
 import cl.entrenos.account.domain.Account;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.account.service.EmailAddressNormalizer;
+import cl.entrenos.account.service.RegistrationOptionsProperties;
 import cl.entrenos.activity.domain.Activity;
+import cl.entrenos.activity.domain.ActivityCoordinates;
 import cl.entrenos.activity.domain.OrganizationVerificationState;
 import cl.entrenos.activity.persistence.ActivityRepository;
 import cl.entrenos.activity.persistence.OrganizationProfileRepository;
@@ -38,6 +40,7 @@ public class ActivityCreationService {
     private final OrganizationProfileRepository organizationProfileRepository;
     private final ActivityRepository activityRepository;
     private final ActivityOptionsProperties options;
+    private final RegistrationOptionsProperties registrationOptions;
     private final Clock clock;
 
     public ActivityCreationService(
@@ -45,12 +48,14 @@ public class ActivityCreationService {
             OrganizationProfileRepository organizationProfileRepository,
             ActivityRepository activityRepository,
             ActivityOptionsProperties options,
+            RegistrationOptionsProperties registrationOptions,
             Clock clock) {
 
         this.accountRepository = accountRepository;
         this.organizationProfileRepository = organizationProfileRepository;
         this.activityRepository = activityRepository;
         this.options = options;
+        this.registrationOptions = registrationOptions;
         this.clock = clock;
     }
 
@@ -62,6 +67,11 @@ public class ActivityCreationService {
     @Transactional(readOnly = true)
     public java.util.List<String> getCategoryOptions() {
         return options.getCategoryOptions();
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.List<String> getCommuneOptions() {
+        return registrationOptions.getCommuneOptions();
     }
 
     @Transactional
@@ -83,7 +93,9 @@ public class ActivityCreationService {
                 validated.capacity(),
                 validated.location(),
                 validated.accessibilityOptions(),
-                now
+                now,
+                validated.commune(),
+                validated.coordinates()
         );
 
         return activityRepository.saveAndFlush(activity);
@@ -198,6 +210,14 @@ public class ActivityCreationService {
                 "El lugar no puede superar 200 caracteres."
         );
 
+        String commune = optional(command.commune(), "commune", 100,
+                "La comuna no puede superar 100 caracteres.");
+        if (commune != null && !registrationOptions.getCommuneOptions().contains(commune)) {
+            throw invalid("commune", "Selecciona una comuna disponible.");
+        }
+
+        ActivityCoordinates coordinates = activityCoordinates(command);
+
         if (command.durationMinutes() == null
                 || command.durationMinutes() <= 0) {
 
@@ -269,8 +289,27 @@ public class ActivityCreationService {
                 command.capacity(),
                 description,
                 accessibilityOptions,
-                startsAt
+                startsAt,
+                commune,
+                coordinates
         );
+    }
+
+    private static ActivityCoordinates activityCoordinates(CreateActivityCommand command) {
+        if (command.locationLatitude() == null && command.locationLongitude() == null) {
+            return null;
+        }
+        if (command.locationLatitude() == null) {
+            throw invalid("locationLatitude", "Completa la latitud y la longitud del lugar.");
+        }
+        if (command.locationLongitude() == null) {
+            throw invalid("locationLongitude", "Completa la latitud y la longitud del lugar.");
+        }
+        try {
+            return new ActivityCoordinates(command.locationLatitude(), command.locationLongitude());
+        } catch (IllegalArgumentException exception) {
+            throw invalid("locationLatitude", "Las coordenadas del lugar deben estar dentro de los rangos válidos.");
+        }
     }
 
     private static String required(
@@ -353,6 +392,8 @@ public class ActivityCreationService {
             int capacity,
             String description,
             Set<String> accessibilityOptions,
-            OffsetDateTime startsAt) {
+            OffsetDateTime startsAt,
+            String commune,
+            ActivityCoordinates coordinates) {
     }
 }

@@ -29,6 +29,7 @@ public class ActivityCreationController {
             model.addAttribute("form", new ActivityCreationForm());
         }
         model.addAttribute("categoryOptions", activityCreationService.getCategoryOptions());
+        model.addAttribute("communeOptions", activityCreationService.getCommuneOptions());
         return "activity/create";
     }
 
@@ -39,6 +40,7 @@ public class ActivityCreationController {
         activityCreationService.requireAuthorizedCreator(authentication.getName());
         if (bindingResult.hasErrors()) {
             model.addAttribute("categoryOptions", activityCreationService.getCategoryOptions());
+            model.addAttribute("communeOptions", activityCreationService.getCommuneOptions());
             return "activity/create";
         }
         try {
@@ -48,6 +50,7 @@ public class ActivityCreationController {
         } catch (InvalidActivityDataException exception) {
             bindingResult.rejectValue(exception.getField(), "activity.invalid", exception.getMessage());
             model.addAttribute("categoryOptions", activityCreationService.getCategoryOptions());
+            model.addAttribute("communeOptions", activityCreationService.getCommuneOptions());
             return "activity/create";
         }
     }

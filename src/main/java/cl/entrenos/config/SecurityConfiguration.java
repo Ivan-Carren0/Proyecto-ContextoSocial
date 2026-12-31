@@ -61,6 +61,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/registro", "/registro/**", "/login", "/recuperar-contrasena",
                                 "/restablecer-contrasena", "/css/**", "/error").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/actividades").permitAll()
                         .requestMatchers(HttpMethod.GET, "/personas/*/perfil").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

@@ -64,6 +64,11 @@ input[type="checkbox"] { width: 1.25rem; min-height: 1.25rem; margin: 0; accent-
 .empty-state { margin-top: 1.25rem; }
 .activity-field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
 .activity-card textarea { resize: vertical; }
+.activity-coordinates { margin: 1rem 0; }
+.search-card { margin-bottom: 1.25rem; }
+.activity-results { max-width: 58rem; margin: 1.25rem auto; }
+.activity-result-card h2 { margin-bottom: .5rem; }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; }
 .profile-details { display: grid; gap: .7rem; margin: 0 0 1rem; }
 .profile-details div { display: grid; grid-template-columns: minmax(8rem, .7fr) 1fr; gap: .75rem; }
 .profile-details dt { color: var(--muted); font-weight: 650; }

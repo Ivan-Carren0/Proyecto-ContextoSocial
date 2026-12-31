@@ -186,9 +186,11 @@ class AccountAccessAndPasswordResetTest {
 
         passwordResetService.requestReset(account.getEmailNormalized(), "192.0.2.1");
         String secondToken = rawTokenFrom(captureMail().getText());
+        AccountToken secondStored = tokenRepository.findByTokenHashAndPurpose(
+                TokenHasher.sha256(secondToken), TokenPurpose.PASSWORD_RESET).orElseThrow();
 
         assertThat(tokenRepository.findById(firstStored.getId()).orElseThrow().getExpiresAt())
-                .isBeforeOrEqualTo(OffsetDateTime.now());
+                .isEqualTo(secondStored.getCreatedAt());
         assertThat(passwordResetService.isUsable(firstToken)).isFalse();
         assertThat(passwordResetService.isUsable(secondToken)).isTrue();
         passwordResetService.resetPassword(secondToken, "clave-nueva-segura");
