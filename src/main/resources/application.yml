@@ -14,8 +14,8 @@ spring:
   flyway:
     enabled: true
   mail:
-    host: smtp.gmail.com
-    port: 587
+    host: ${ENTRENOS_MAIL_HOST:smtp.gmail.com}
+    port: ${ENTRENOS_MAIL_PORT:587}
     username: ${ENTRENOS_MAIL_USERNAME:}
     password: ${ENTRENOS_MAIL_APP_PASSWORD:}
     properties:
@@ -32,6 +32,7 @@ spring:
     cache: ${ENTRENOS_THYMELEAF_CACHE:false}
 
 server:
+  port: ${PORT:8080}
   forward-headers-strategy: framework
   servlet:
     session:
