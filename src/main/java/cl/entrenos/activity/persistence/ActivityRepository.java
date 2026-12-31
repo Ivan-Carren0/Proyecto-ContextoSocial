@@ -23,6 +23,10 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
 
     List<Activity> findByCreator_IdAndStatus(UUID creatorId, ActivityStatus status);
 
+    List<Activity> findByCreator_IdOrderByStartsAtAsc(UUID creatorId);
+
+    Optional<Activity> findByIdAndCreator_Id(UUID activityId, UUID creatorId);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
             SELECT activity

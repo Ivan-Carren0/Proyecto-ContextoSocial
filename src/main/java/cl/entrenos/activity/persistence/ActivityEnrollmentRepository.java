@@ -86,4 +86,44 @@ public interface ActivityEnrollmentRepository extends JpaRepository<ActivityEnro
             """)
     List<EnrollmentCancellationRecipientProjection> findConfirmedCancellationRecipients(
             @Param("activityIds") Collection<UUID> activityIds);
+
+    @Modifying(flushAutomatically = true)
+    @Query(value = """
+            UPDATE activity_enrollment
+            SET status = 'CANCELLED', updated_at = :now
+            WHERE activity_id = :activityId AND status = 'CONFIRMED'
+            """, nativeQuery = true)
+    int cancelConfirmedForActivity(@Param("activityId") UUID activityId,
+                                   @Param("now") OffsetDateTime now);
+
+    @Query("""
+            select enrollment.person.id as personId,
+                   enrollment.person.personProfile.displayName as displayName,
+                   enrollment.person.personProfile.showPhotoInActivity as showPhotoInActivity,
+                   enrollment.person.personProfile.showInterestsInActivity as showInterestsInActivity,
+                   case when enrollment.person.personProfile.showInterestsInActivity = true
+                        then interest else null end as interest,
+                   enrollment.status as status
+            from ActivityEnrollment enrollment
+            left join enrollment.person.personProfile.interests interest
+            where enrollment.activity.id = :activityId
+            order by enrollment.person.personProfile.displayName asc, enrollment.id asc
+            """)
+    List<ActivityParticipantProjection> findParticipantsForActivity(@Param("activityId") UUID activityId);
+
+    @Query("""
+            select enrollment.person.id as personId,
+                   enrollment.person.personProfile.displayName as displayName,
+                   enrollment.person.personProfile.showPhotoInActivity as showPhotoInActivity,
+                   enrollment.person.personProfile.showInterestsInActivity as showInterestsInActivity,
+                   case when enrollment.person.personProfile.showInterestsInActivity = true
+                        then interest else null end as interest,
+                   enrollment.status as status
+            from ActivityEnrollment enrollment
+            left join enrollment.person.personProfile.interests interest
+            where enrollment.activity.id = :activityId
+              and enrollment.status = cl.entrenos.activity.domain.ActivityEnrollmentStatus.CONFIRMED
+            order by enrollment.person.personProfile.displayName asc, enrollment.id asc
+            """)
+    List<ActivityParticipantProjection> findConfirmedParticipantsForActivity(@Param("activityId") UUID activityId);
 }

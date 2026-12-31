@@ -125,6 +125,9 @@ class ActivitySupportNeedsIntegrationTest {
                         .with(user(person.getEmailNormalized())
                                 .roles("PERSON")))
                 .andExpect(status().isOk())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.supportNeeds")
+                        .value(PRIVATE_NEEDS))
                 .andExpect(jsonPath("$.shareSupportNeeds").value(false));
 
         mockMvc.perform(get(organizerUrl(activity))
@@ -240,6 +243,24 @@ class ActivitySupportNeedsIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void consentApiRequiresCsrf() throws Exception {
+
+        mockMvc.perform(post(ownConsentUrl(activity))
+                        .with(user(person.getEmailNormalized())
+                                .roles("PERSON"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"shareSupportNeeds\":true}"))
+                .andExpect(status().isForbidden());
+
+        assertThat(enrollmentRepository
+                .findByPerson_IdAndActivity_Id(
+                        person.getId(), activity.getId())
+                .orElseThrow()
+                .isShareSupportNeeds())
+                .isFalse();
     }
 
     @Test
