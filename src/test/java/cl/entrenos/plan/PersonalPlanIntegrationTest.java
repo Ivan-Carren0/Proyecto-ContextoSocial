@@ -16,6 +16,9 @@ import cl.entrenos.plan.domain.GoalProgressEventType;
 import cl.entrenos.plan.event.FriendshipAcceptedEvent;
 import cl.entrenos.plan.persistence.GoalProgressEventRepository;
 import cl.entrenos.plan.service.PersonalPlanService;
+import cl.entrenos.trust.domain.Friendship;
+import cl.entrenos.trust.domain.FriendshipState;
+import cl.entrenos.trust.persistence.FriendshipRepository;
 
 import jakarta.servlet.http.Cookie;
 
@@ -102,6 +105,9 @@ class PersonalPlanIntegrationTest {
     private GoalProgressEventRepository progressRepository;
 
     @Autowired
+    private FriendshipRepository friendshipRepository;
+
+    @Autowired
     private NotificationPreferenceRepository preferenceRepository;
 
     @Autowired
@@ -154,7 +160,7 @@ class PersonalPlanIntegrationTest {
     }
 
     @Test
-    void flywayAppliesV17AndCreatesRequiredTables() {
+    void flywayAppliesV1ThroughV18AndCreatesRequiredTables() {
 
         List<String> versions = jdbcTemplate.queryForList("""
                 SELECT version
@@ -164,19 +170,11 @@ class PersonalPlanIntegrationTest {
                 ORDER BY installed_rank
                 """, String.class);
 
-        assertThat(versions).startsWith(
+        assertThat(versions).containsExactly(
                 "1", "2", "3", "4", "5",
                 "6", "7", "8", "9", "10",
-                "11", "12", "13", "14", "15"
+                "11", "12", "13", "14", "15", "16", "17", "18"
         );
-
-        assertThat(versions).containsOnlyOnce("17");
-
-        if (versions.contains("16")) {
-
-            assertThat(versions.indexOf("16"))
-                    .isLessThan(versions.indexOf("17"));
-        }
 
         Integer tables = jdbcTemplate.queryForObject("""
                 SELECT COUNT(*)
@@ -720,12 +718,17 @@ class PersonalPlanIntegrationTest {
     @Test
     void friendshipEventRegistersProgressForBothPeopleOnlyOnce() {
 
+        Friendship friendship = requestFriendship(person, outsider);
+        OffsetDateTime acceptedAt = now();
+        friendship.accept(outsider, acceptedAt);
+        friendshipRepository.saveAndFlush(friendship);
+
         FriendshipAcceptedEvent event =
                 new FriendshipAcceptedEvent(
-                        UUID.randomUUID(),
+                        friendship.getId(),
                         person.getId(),
                         outsider.getId(),
-                        BASE.minusSeconds(60)
+                        acceptedAt.toInstant()
                 );
 
         TransactionTemplate transaction =
@@ -750,6 +753,11 @@ class PersonalPlanIntegrationTest {
                         outsider.getId(),
                         GoalProgressEventType.FRIENDSHIP_ACCEPTED
                 )).isEqualTo(1);
+
+        assertThat(progressRepository
+                .findAllByPerson_IdOrderByOccurredAtDesc(person.getId())
+                .getFirst()
+                .getSourceId()).isEqualTo(friendship.getId());
 
         var plan = planService.getPersonalPlan(
                 person.getEmailNormalized()
@@ -760,20 +768,77 @@ class PersonalPlanIntegrationTest {
     }
 
     @Test
+    void friendshipEventAcceptsNanosecondDifferenceFromPersistedTimestamp() {
+
+        Friendship friendship = requestFriendship(person, outsider);
+        OffsetDateTime persistedAcceptedAt = now()
+                .minusSeconds(1)
+                .withNano(123_456_000);
+        friendship.accept(outsider, persistedAcceptedAt);
+        friendshipRepository.saveAndFlush(friendship);
+
+        var canonicalFriendship = friendshipRepository
+                .findAcceptanceById(friendship.getId())
+                .orElseThrow();
+        Instant canonicalAcceptedAt = canonicalFriendship
+                .getAcceptedAt()
+                .toInstant();
+        Instant eventAcceptedAt = canonicalAcceptedAt.plusNanos(789);
+
+        FriendshipAcceptedEvent event = new FriendshipAcceptedEvent(
+                friendship.getId(),
+                person.getId(),
+                outsider.getId(),
+                eventAcceptedAt
+        );
+
+        new TransactionTemplate(transactionManager)
+                .executeWithoutResult(status ->
+                        eventPublisher.publishEvent(event));
+
+        assertThat(progressRepository
+                .countByPerson_IdAndEventType(
+                        person.getId(),
+                        GoalProgressEventType.FRIENDSHIP_ACCEPTED
+                )).isEqualTo(1);
+        assertThat(progressRepository
+                .countByPerson_IdAndEventType(
+                        outsider.getId(),
+                        GoalProgressEventType.FRIENDSHIP_ACCEPTED
+                )).isEqualTo(1);
+        assertThat(progressRepository
+                .findAllByPerson_IdOrderByOccurredAtDesc(person.getId())
+                .getFirst()
+                .getOccurredAt()
+                .toInstant())
+                .isEqualTo(canonicalAcceptedAt);
+    }
+
+    @Test
     void friendshipProgressRollsBackWithOriginalTransaction() {
+
+        Friendship friendship = requestFriendship(person, outsider);
+        UUID friendshipId = friendship.getId();
+        OffsetDateTime acceptedAt = now();
 
         FriendshipAcceptedEvent event =
                 new FriendshipAcceptedEvent(
-                        UUID.randomUUID(),
+                        friendshipId,
                         person.getId(),
                         outsider.getId(),
-                        BASE.minusSeconds(60)
+                        acceptedAt.toInstant()
                 );
 
         TransactionTemplate transaction =
                 new TransactionTemplate(transactionManager);
 
         transaction.executeWithoutResult(status -> {
+
+            Friendship pending = friendshipRepository
+                    .findById(friendshipId)
+                    .orElseThrow();
+            pending.accept(outsider, acceptedAt);
+            friendshipRepository.saveAndFlush(pending);
 
             eventPublisher.publishEvent(event);
 
@@ -791,6 +856,93 @@ class PersonalPlanIntegrationTest {
                         outsider.getId(),
                         GoalProgressEventType.FRIENDSHIP_ACCEPTED
                 )).isZero();
+
+        var rolledBackFriendship = friendshipRepository
+                .findAcceptanceById(friendshipId)
+                .orElseThrow();
+        assertThat(rolledBackFriendship.getState())
+                .isEqualTo(FriendshipState.PENDING);
+        assertThat(rolledBackFriendship.getAcceptedAt()).isNull();
+    }
+
+    @Test
+    void friendshipProgressRejectsMissingPendingAndDeclinedSources() {
+
+        Friendship pending = requestFriendship(person, creator);
+
+        assertEventRejected(new FriendshipAcceptedEvent(
+                UUID.randomUUID(),
+                person.getId(),
+                creator.getId(),
+                now().toInstant()
+        ));
+
+        assertEventRejected(new FriendshipAcceptedEvent(
+                pending.getId(),
+                person.getId(),
+                creator.getId(),
+                now().toInstant()
+        ));
+
+        Friendship accepted = requestFriendship(creator, outsider);
+        OffsetDateTime acceptedAt = now();
+        accepted.accept(outsider, acceptedAt);
+        friendshipRepository.saveAndFlush(accepted);
+
+        assertEventRejected(new FriendshipAcceptedEvent(
+                accepted.getId(),
+                person.getId(),
+                creator.getId(),
+                acceptedAt.toInstant()
+        ));
+
+        assertEventRejected(new FriendshipAcceptedEvent(
+                accepted.getId(),
+                creator.getId(),
+                outsider.getId(),
+                // 1,001 ns equivale a 1.001 µs y excede la tolerancia.
+                acceptedAt.toInstant().plusNanos(1_001)
+        ));
+
+        Friendship declined = requestFriendship(person, outsider);
+        declined.decline(outsider);
+        friendshipRepository.saveAndFlush(declined);
+
+        assertEventRejected(new FriendshipAcceptedEvent(
+                declined.getId(),
+                person.getId(),
+                outsider.getId(),
+                now().toInstant()
+        ));
+
+        assertThat(progressRepository.countByPerson_Id(person.getId()))
+                .isZero();
+        assertThat(progressRepository.countByPerson_Id(creator.getId()))
+                .isZero();
+        assertThat(progressRepository.countByPerson_Id(outsider.getId()))
+                .isZero();
+    }
+
+    @Test
+    void friendshipProgressRejectsAnIneligibleParticipant() {
+
+        Account pendingPerson = createPendingPerson();
+        Friendship friendship = requestFriendship(person, pendingPerson);
+        OffsetDateTime acceptedAt = now();
+        friendship.accept(pendingPerson, acceptedAt);
+        friendshipRepository.saveAndFlush(friendship);
+
+        assertEventRejected(new FriendshipAcceptedEvent(
+                friendship.getId(),
+                person.getId(),
+                pendingPerson.getId(),
+                acceptedAt.toInstant()
+        ));
+
+        assertThat(progressRepository.countByPerson_Id(person.getId()))
+                .isZero();
+        assertThat(progressRepository.countByPerson_Id(pendingPerson.getId()))
+                .isZero();
     }
 
     @Test
@@ -950,6 +1102,51 @@ class PersonalPlanIntegrationTest {
         account.markEmailVerified(createdAt);
 
         return accountRepository.saveAndFlush(account);
+    }
+
+    private Account createPendingPerson() {
+
+        OffsetDateTime createdAt = now().minusDays(30);
+        Account account = Account.pendingPerson(
+                randomEmail(),
+                passwordHash,
+                createdAt
+        );
+        account.attachPersonProfile(
+                new PersonProfile(
+                        "Persona pendiente",
+                        1980,
+                        null,
+                        "Temuco",
+                        Set.of("Lectura"),
+                        TextSize.STANDARD,
+                        PRIVATE_SUPPORT
+                )
+        );
+
+        return accountRepository.saveAndFlush(account);
+    }
+
+    private Friendship requestFriendship(
+            Account requester,
+            Account addressee
+    ) {
+
+        return friendshipRepository.saveAndFlush(
+                Friendship.request(requester, addressee, now())
+        );
+    }
+
+    private void assertEventRejected(
+            FriendshipAcceptedEvent event
+    ) {
+
+        TransactionTemplate transaction =
+                new TransactionTemplate(transactionManager);
+
+        assertThatThrownBy(() -> transaction.executeWithoutResult(
+                status -> eventPublisher.publishEvent(event)
+        )).isInstanceOf(IllegalStateException.class);
     }
 
     private Activity createActivity(
