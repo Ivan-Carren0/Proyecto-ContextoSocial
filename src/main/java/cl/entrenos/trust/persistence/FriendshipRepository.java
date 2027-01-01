@@ -20,6 +20,11 @@ public interface FriendshipRepository extends JpaRepository<Friendship, UUID> {
             UUID personOneId,
             UUID personTwoId);
 
+    boolean existsByPersonOne_IdAndPersonTwo_IdAndState(
+            UUID personOneId,
+            UUID personTwoId,
+            FriendshipState state);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select friendship from Friendship friendship where friendship.id = :friendshipId")
     Optional<Friendship> findByIdForUpdate(
