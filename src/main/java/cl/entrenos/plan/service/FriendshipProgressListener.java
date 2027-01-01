@@ -6,6 +6,9 @@ import cl.entrenos.plan.domain.GoalProgressEvent;
 import cl.entrenos.plan.domain.GoalProgressEventType;
 import cl.entrenos.plan.event.FriendshipAcceptedEvent;
 import cl.entrenos.plan.persistence.GoalProgressEventRepository;
+import cl.entrenos.trust.domain.FriendshipState;
+import cl.entrenos.trust.persistence.FriendshipAcceptanceProjection;
+import cl.entrenos.trust.persistence.FriendshipRepository;
 
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -13,18 +16,25 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.Set;
 import java.util.UUID;
 
 @Component
 public class FriendshipProgressListener {
 
+    private static final Duration PERSISTED_TIMESTAMP_PRECISION =
+            Duration.ofNanos(1_000);
+
     private final AccountRepository accountRepository;
 
     private final GoalProgressEventRepository
             progressRepository;
+
+    private final FriendshipRepository friendshipRepository;
 
     private final PersonalPlanPolicy policy;
 
@@ -33,12 +43,14 @@ public class FriendshipProgressListener {
     public FriendshipProgressListener(
             AccountRepository accountRepository,
             GoalProgressEventRepository progressRepository,
+            FriendshipRepository friendshipRepository,
             PersonalPlanPolicy policy,
             Clock clock
     ) {
 
         this.accountRepository = accountRepository;
         this.progressRepository = progressRepository;
+        this.friendshipRepository = friendshipRepository;
         this.policy = policy;
         this.clock = clock;
     }
@@ -48,6 +60,39 @@ public class FriendshipProgressListener {
     public void onFriendshipAccepted(
             FriendshipAcceptedEvent event
     ) {
+
+        FriendshipAcceptanceProjection friendship =
+                friendshipRepository.findAcceptanceById(
+                                event.friendshipId())
+                        .orElseThrow(() ->
+                                new IllegalStateException(
+                                        "La amistad aceptada no existe."
+                                )
+                        );
+
+        Set<UUID> canonicalParticipants = Set.of(
+                friendship.getPersonOneId(),
+                friendship.getPersonTwoId()
+        );
+        Instant canonicalAcceptedAt = friendship.getAcceptedAt() == null
+                ? null
+                : friendship.getAcceptedAt().toInstant();
+
+        if (friendship.getState() != FriendshipState.ACTIVE
+                || canonicalAcceptedAt == null
+                || !canonicalParticipants.equals(Set.of(
+                        event.firstPersonId(),
+                        event.secondPersonId()
+                ))
+                || !timestampsMatchAtPersistencePrecision(
+                        canonicalAcceptedAt,
+                        event.acceptedAt()
+                )) {
+
+            throw new IllegalStateException(
+                    "El evento no coincide con una amistad aceptada."
+            );
+        }
 
         UUID firstId = event.firstPersonId();
         UUID secondId = event.secondPersonId();
@@ -82,7 +127,7 @@ public class FriendshipProgressListener {
                 firstPerson,
                 secondPerson,
                 true,
-                event.acceptedAt(),
+                canonicalAcceptedAt,
                 now
         )) {
 
@@ -93,7 +138,7 @@ public class FriendshipProgressListener {
 
         OffsetDateTime acceptedAt =
                 OffsetDateTime.ofInstant(
-                        event.acceptedAt(),
+                        canonicalAcceptedAt,
                         ZoneOffset.UTC
                 );
 
@@ -116,6 +161,16 @@ public class FriendshipProgressListener {
                 acceptedAt,
                 createdAt
         );
+    }
+
+    private boolean timestampsMatchAtPersistencePrecision(
+            Instant canonicalAcceptedAt,
+            Instant eventAcceptedAt
+    ) {
+
+        return Duration.between(canonicalAcceptedAt, eventAcceptedAt)
+                .abs()
+                .compareTo(PERSISTED_TIMESTAMP_PRECISION) <= 0;
     }
 
     private void registerProgress(

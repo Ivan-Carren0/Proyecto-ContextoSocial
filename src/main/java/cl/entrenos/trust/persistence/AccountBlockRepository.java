@@ -11,6 +11,10 @@ import org.springframework.data.repository.query.Param;
 /** Canonical account-block reads reused by trusted views and RF-23. */
 public interface AccountBlockRepository extends JpaRepository<AccountBlock, UUID> {
 
+    boolean existsByBlocker_IdAndBlocked_IdAndActiveTrue(
+            UUID blockerId,
+            UUID blockedId);
+
     @Query("""
             select new cl.entrenos.trust.service.TrustedPersonSummary(blocked.id, profile.displayName)
             from AccountBlock accountBlock
