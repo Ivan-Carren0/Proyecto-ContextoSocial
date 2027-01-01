@@ -47,6 +47,14 @@
 
         </a>
 
+        <a class="button button-secondary button-wide"
+           th:if="${canManageActivities}"
+           th:href="@{/mis-actividades}">
+
+            Mis actividades
+
+        </a>
+
         <a class="button button-primary button-wide"
            th:href="@{/actividades/crear}">
 

@@ -1,0 +1,126 @@
+.management-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.management-summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    min-height: 9rem;
+    margin: 0;
+    padding: 1.5rem;
+}
+
+.management-summary-card h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.management-summary-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brand);
+}
+
+.management-activity-card {
+    position: relative;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.management-activity-title {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    padding-right: 2rem;
+    font-size: 1.35rem;
+}
+
+.management-status {
+    display: inline-block;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    background-color: #f6eaf0;
+    color: var(--brand-dark);
+    font-weight: 700;
+}
+
+.creator-reminder-dot {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background-color: #c62828;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #9b1c1c;
+}
+
+.creator-reminder-message {
+    color: #a61b1b;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.management-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.management-empty {
+    margin-top: 1.5rem;
+}
+
+.management-activity-card dd {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+
+    .management-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .management-summary-card {
+        min-height: 7rem;
+        padding: 1rem;
+    }
+
+    .management-summary-value {
+        font-size: 2rem;
+    }
+
+    .management-activity-title {
+        font-size: 1.2rem;
+    }
+
+    .creator-reminder-dot {
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .management-actions {
+        flex-direction: column;
+    }
+
+    .management-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+}
