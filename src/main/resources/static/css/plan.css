@@ -1,0 +1,84 @@
+.plan-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.plan-progress-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    min-height: 9rem;
+    padding: 1.5rem;
+}
+
+.plan-progress-card h3 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.plan-progress-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.plan-activity-card {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.plan-activity-card h3 {
+    padding-right: 2rem;
+    overflow-wrap: anywhere;
+}
+
+.plan-reminder-dot {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background-color: #c62828;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #9b1c1c;
+}
+
+.plan-reminder-message {
+    color: #a61b1b;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.plan-activity-card dd {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+
+    .plan-progress-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-progress-card {
+        min-height: 7rem;
+        padding: 1rem;
+    }
+
+    .plan-progress-value {
+        font-size: 2rem;
+    }
+
+    .plan-reminder-dot {
+        top: 1rem;
+        right: 1rem;
+    }
+}

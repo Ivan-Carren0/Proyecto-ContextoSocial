@@ -88,6 +88,38 @@ public class Friendship {
         return new Friendship(requester, addressee, now);
     }
 
+    public UUID getId() {
+        return id;
+    }
+
+    public Account getPersonOne() {
+        return personOne;
+    }
+
+    public Account getPersonTwo() {
+        return personTwo;
+    }
+
+    public Account getRequestedBy() {
+        return requestedBy;
+    }
+
+    public FriendshipState getState() {
+        return state;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getAcceptedAt() {
+        return acceptedAt;
+    }
+
+    public OffsetDateTime getEndedAt() {
+        return endedAt;
+    }
+
     public void accept(Account acceptingPerson, OffsetDateTime now) {
         requirePending();
         requireParticipant(acceptingPerson);

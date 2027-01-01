@@ -135,7 +135,7 @@ class TrustIntegrationTest {
     }
 
     @Test
-    void flywayAppliesV17AndCreatesTrustTables() {
+    void flywayAppliesV1ThroughV18AndCreatesTrustTables() {
 
         List<String> versions = jdbcTemplate.queryForList("""
                 SELECT version
@@ -145,9 +145,9 @@ class TrustIntegrationTest {
                 ORDER BY installed_rank
                 """, String.class);
 
-        assertThat(versions).startsWith(
+        assertThat(versions).containsExactly(
                 "1", "2", "3", "4", "5", "6", "7", "8",
-                "9", "10", "11", "12", "13", "14", "15", "16", "17"
+                "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"
         );
 
         Integer tables = jdbcTemplate.queryForObject("""
