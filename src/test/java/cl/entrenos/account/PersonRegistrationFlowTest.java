@@ -25,9 +25,12 @@ import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.mail.SimpleMailMessage;
@@ -42,7 +45,10 @@ import org.springframework.security.test.context.support.WithMockUser;
 
 import java.sql.SQLException;
 import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.Instant;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -68,6 +74,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 class PersonRegistrationFlowTest {
 
+    @TestConfiguration
+    static class RegistrationClockConfiguration {
+
+        @Bean
+        @Primary
+        Clock registrationTestClock() {
+            return Clock.fixed(Instant.parse("2027-01-01T17:00:00.000000500Z"), ZoneOffset.UTC);
+        }
+    }
+
     private static final Pattern TOKEN_PATTERN = Pattern.compile("token=([A-Za-z0-9_-]+)");
 
     @Autowired
@@ -78,6 +94,9 @@ class PersonRegistrationFlowTest {
 
     @Autowired
     private EmailVerificationService verificationService;
+
+    @Autowired
+    private Clock clock;
 
     @Autowired
     private AdminReviewService adminReviewService;
@@ -380,12 +399,13 @@ class PersonRegistrationFlowTest {
     @Test
     void expiredVerificationTokenIsRejected() {
         Account person = Account.pendingPerson("vencida@ejemplo.cl",
-                passwordEncoder.encode("segura-para-pruebas"), OffsetDateTime.now().minusDays(2));
+                passwordEncoder.encode("segura-para-pruebas"), OffsetDateTime.now(clock).minusDays(2));
         person.attachPersonProfile(new PersonProfile("Persona Prueba", 1958, null, null, Set.of()));
         accountRepository.saveAndFlush(person);
         String rawToken = "token-de-prueba-expirado";
         tokenRepository.saveAndFlush(new AccountToken(person, TokenPurpose.EMAIL_VERIFICATION,
-                TokenHasher.sha256(rawToken), OffsetDateTime.now().minusDays(2), OffsetDateTime.now().minusDays(1)));
+                TokenHasher.sha256(rawToken), OffsetDateTime.now(clock).minusDays(2),
+                OffsetDateTime.now(clock).minusDays(1)));
 
         assertThatThrownBy(() -> verificationService.verify(rawToken))
                 .isInstanceOf(InvalidVerificationTokenException.class);
@@ -405,11 +425,11 @@ class PersonRegistrationFlowTest {
     @Test
     void resendKeepsGenericResponseWhenEmailDeliveryFails() throws Exception {
         Account person = Account.pendingPerson("smtp-reenvio@ejemplo.cl",
-                passwordEncoder.encode("segura-para-pruebas"), OffsetDateTime.now().minusHours(1));
+                passwordEncoder.encode("segura-para-pruebas"), OffsetDateTime.now(clock).minusHours(1));
         person.attachPersonProfile(new PersonProfile("Persona Prueba", 1958, null, null, Set.of()));
         accountRepository.saveAndFlush(person);
         tokenRepository.saveAndFlush(new AccountToken(person, TokenPurpose.EMAIL_VERIFICATION, "hash-smtp-anterior",
-                OffsetDateTime.now().minusMinutes(5), OffsetDateTime.now().plusHours(19)));
+                OffsetDateTime.now(clock).minusMinutes(5), OffsetDateTime.now(clock).plusHours(19)));
         doThrow(new MailSendException("SMTP no disponible"))
                 .when(mailSender).send(any(SimpleMailMessage.class));
 
@@ -430,21 +450,32 @@ class PersonRegistrationFlowTest {
     @Test
     void resendAfterCooldownExpiresPreviousTokenAndIssuesOnlyOneActiveToken() {
         Account person = Account.pendingPerson("reenvio-tardio@ejemplo.cl",
-                passwordEncoder.encode("segura-para-pruebas"), OffsetDateTime.now().minusHours(2));
+                passwordEncoder.encode("segura-para-pruebas"), OffsetDateTime.now(clock).minusHours(2));
         person.attachPersonProfile(new PersonProfile("Persona Prueba", 1890, null, null, Set.of()));
         accountRepository.saveAndFlush(person);
-        AccountToken previous = new AccountToken(person, TokenPurpose.EMAIL_VERIFICATION, "hash-anterior",
-                OffsetDateTime.now().minusMinutes(5), OffsetDateTime.now().plusHours(19));
+        String previousRawToken = "token-anterior-de-verificacion";
+        AccountToken previous = new AccountToken(person, TokenPurpose.EMAIL_VERIFICATION,
+                TokenHasher.sha256(previousRawToken), OffsetDateTime.now(clock).minusMinutes(5),
+                OffsetDateTime.now(clock).plusHours(19));
         tokenRepository.saveAndFlush(previous);
 
         verificationService.requestResend(person.getEmailNormalized());
 
         AccountToken expiredPrevious = tokenRepository.findById(previous.getId()).orElseThrow();
-        assertThat(expiredPrevious.getExpiresAt()).isBeforeOrEqualTo(OffsetDateTime.now());
+        assertThat(verificationService.isUsable(previousRawToken)).isFalse();
+        assertThat(expiredPrevious.getUsedAt()).isNotNull();
+        assertThatThrownBy(() -> verificationService.verify(previousRawToken))
+                .isInstanceOf(InvalidVerificationTokenException.class);
         SimpleMailMessage newMessage = captureVerificationMessage();
         String newRawToken = rawTokenFrom(newMessage.getText());
         assertThat(tokenRepository.findByTokenHashAndPurpose(TokenHasher.sha256(newRawToken),
                 TokenPurpose.EMAIL_VERIFICATION)).isPresent();
+        assertThat(verificationService.isUsable(newRawToken)).isTrue();
+        assertThat(tokenRepository.findAll().stream()
+                .filter(token -> token.getAccount().getId().equals(person.getId()))
+                .filter(token -> token.getPurpose() == TokenPurpose.EMAIL_VERIFICATION)
+                .filter(token -> token.getUsedAt() == null))
+                .hasSize(1);
         assertThat(accountRepository.findByEmailNormalized(person.getEmailNormalized()).orElseThrow()
                 .getPersonProfile().getBirthYear()).isEqualTo(1890);
     }
@@ -472,7 +503,7 @@ class PersonRegistrationFlowTest {
 
     private Account saveAdmin() {
         Account admin = Account.initialAdmin("admin@ejemplo.cl",
-                passwordEncoder.encode("admin-seguro-para-pruebas"), OffsetDateTime.now());
+                passwordEncoder.encode("admin-seguro-para-pruebas"), OffsetDateTime.now(clock));
         return accountRepository.saveAndFlush(admin);
     }
 

@@ -70,7 +70,7 @@ public class PasswordResetService {
 
         OffsetDateTime now = OffsetDateTime.now(clock);
         tokenRepository.findUnusedByAccountIdAndPurposeForUpdate(account.getId(), TokenPurpose.PASSWORD_RESET)
-                .forEach(token -> token.expireAt(now));
+                .forEach(token -> token.markUsedAt(now));
 
         String rawToken = tokenGenerator.generate();
         tokenRepository.save(new AccountToken(account, TokenPurpose.PASSWORD_RESET,

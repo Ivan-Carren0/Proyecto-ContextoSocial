@@ -100,9 +100,8 @@ public class EmailVerificationService {
         if (latest != null && latest.getCreatedAt().plus(resendCooldown).isAfter(now)) {
             return;
         }
-        if (latest != null) {
-            latest.expireAt(now);
-        }
+        tokenRepository.findUnusedByAccountIdAndPurposeForUpdate(account.getId(), TokenPurpose.EMAIL_VERIFICATION)
+                .forEach(token -> token.markUsedAt(now));
 
         String rawToken = tokenGenerator.generate();
         AccountToken token = new AccountToken(account, TokenPurpose.EMAIL_VERIFICATION,

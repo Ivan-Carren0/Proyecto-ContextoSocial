@@ -72,7 +72,7 @@ class AccountAccessAndPasswordResetTest {
         @Bean
         @Primary
         Clock fixedTestClock() {
-            return Clock.fixed(Instant.parse("2026-12-31T12:00:00Z"), ZoneOffset.UTC);
+            return Clock.fixed(Instant.parse("2026-12-31T12:00:00.000000500Z"), ZoneOffset.UTC);
         }
     }
 
@@ -109,11 +109,11 @@ class AccountAccessAndPasswordResetTest {
         saveOrganization("org@ejemplo.cl");
         saveAdmin("admin@ejemplo.cl");
         Account pending = Account.pendingPerson("pendiente@ejemplo.cl", passwordEncoder.encode(OLD_PASSWORD),
-                OffsetDateTime.now());
+                OffsetDateTime.now(clock));
         accountRepository.saveAndFlush(pending);
         Account rejected = Account.pendingPerson("rechazada@ejemplo.cl", passwordEncoder.encode(OLD_PASSWORD),
-                OffsetDateTime.now());
-        rejected.applyAdminDecision(ReviewDecision.REJECT, OffsetDateTime.now());
+                OffsetDateTime.now(clock));
+        rejected.applyAdminDecision(ReviewDecision.REJECT, OffsetDateTime.now(clock));
         accountRepository.saveAndFlush(rejected);
 
         assertThatThrownBy(() -> userDetailsService.loadUserByUsername("pendiente@ejemplo.cl"))
@@ -158,7 +158,7 @@ class AccountAccessAndPasswordResetTest {
     void recoveryResponseDoesNotRevealWhetherEmailCanResetPassword() throws Exception {
         saveActivePerson("activa@ejemplo.cl");
         Account pending = Account.pendingPerson("pendiente-reset@ejemplo.cl", passwordEncoder.encode(OLD_PASSWORD),
-                OffsetDateTime.now());
+                OffsetDateTime.now(clock));
         accountRepository.saveAndFlush(pending);
 
         MvcResult unknown = mockMvc.perform(post("/recuperar-contrasena").with(csrf())
@@ -197,7 +197,7 @@ class AccountAccessAndPasswordResetTest {
         AccountToken firstStored = tokenRepository.findByTokenHashAndPurpose(
                 TokenHasher.sha256(firstToken), TokenPurpose.PASSWORD_RESET).orElseThrow();
         String previousSessionHash = TokenHasher.sha256("sesion-existente-de-prueba");
-        OffsetDateTime now = OffsetDateTime.now();
+        OffsetDateTime now = OffsetDateTime.now(clock);
         jdbcTemplate.update("INSERT INTO account_session (session_hash, account_id, created_at, last_access_at, expires_at) "
                         + "VALUES (?, ?, ?, ?, ?)", previousSessionHash, account.getId(), now, now, now.plusMinutes(30));
 
@@ -206,9 +206,10 @@ class AccountAccessAndPasswordResetTest {
         AccountToken secondStored = tokenRepository.findByTokenHashAndPurpose(
                 TokenHasher.sha256(secondToken), TokenPurpose.PASSWORD_RESET).orElseThrow();
 
-        assertThat(tokenRepository.findById(firstStored.getId()).orElseThrow().getExpiresAt())
-                .isEqualTo(secondStored.getCreatedAt());
+        assertThat(tokenRepository.findById(firstStored.getId()).orElseThrow().getUsedAt()).isNotNull();
         assertThat(passwordResetService.isUsable(firstToken)).isFalse();
+        assertThatThrownBy(() -> passwordResetService.resetPassword(firstToken, "otra-clave-segura"))
+                .isInstanceOf(InvalidPasswordResetTokenException.class);
         assertThat(passwordResetService.isUsable(secondToken)).isTrue();
         passwordResetService.resetPassword(secondToken, "clave-nueva-segura");
 
@@ -299,7 +300,7 @@ class AccountAccessAndPasswordResetTest {
     }
 
     private Account saveActivePerson(String email) {
-        OffsetDateTime now = OffsetDateTime.now();
+        OffsetDateTime now = OffsetDateTime.now(clock);
         Account person = Account.pendingPerson(email, passwordEncoder.encode(OLD_PASSWORD), now);
         person.markEmailVerified(now);
         person.applyAdminDecision(ReviewDecision.APPROVE, now);
@@ -309,12 +310,12 @@ class AccountAccessAndPasswordResetTest {
     private void saveOrganization(String email) {
         jdbcTemplate.update("INSERT INTO account (id, account_type, email_normalized, password_hash, status, "
                         + "email_verified, admin_approved, created_at, version) VALUES (?, 'ORGANIZATION', ?, ?, 'ACTIVE', TRUE, TRUE, ?, 0)",
-                java.util.UUID.randomUUID(), email, passwordEncoder.encode(OLD_PASSWORD), OffsetDateTime.now());
+                java.util.UUID.randomUUID(), email, passwordEncoder.encode(OLD_PASSWORD), OffsetDateTime.now(clock));
     }
 
     private void saveAdmin(String email) {
         accountRepository.saveAndFlush(Account.initialAdmin(email, passwordEncoder.encode(OLD_PASSWORD),
-                OffsetDateTime.now()));
+                OffsetDateTime.now(clock)));
     }
 
     private boolean useToken(CountDownLatch start, String token, String password) throws Exception {
