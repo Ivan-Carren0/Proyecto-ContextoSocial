@@ -1,23 +1,9 @@
-# RF-19 y las fuentes canónicas de relaciones
+# RF-19: relaciones canónicas
 
-RF-19 consulta amistades y personas bloqueadas únicamente después de validar la
-sesión personal, la elegibilidad de la cuenta, el vínculo de confianza vigente y
-el permiso de la categoría solicitada.
+V17 incorpora fuentes persistidas compartibles para las relaciones de amistad y bloqueo. El modelo de amistad se representa con `Friendship` y `FriendshipState`. Los bloqueos se representan con `AccountBlock`.
 
-La rama no tenía modelos persistentes de amistad ni de bloqueo. La migración V17
-agrega dos fuentes compartidas para su uso por los flujos sociales y de seguridad
-de RF-20, RF-22 y RF-23:
+RF-19 reutiliza estas fuentes para las categorías autorizadas `FRIENDSHIPS` y `BLOCKED_USERS`. La lectura exige una cuenta elegible, un vínculo de confianza vigente y el permiso de la categoría correspondiente. Una lista vacía es válida cuando la fuente no contiene relaciones para la persona titular.
 
-- `friendship` conserva una sola relación por par de personas, quién inició la
-  solicitud y su estado pendiente, activo, rechazado o terminado.
-- `account_block` conserva la dirección del bloqueo y si sigue activo, por lo que
-  RF-23 podrá bloquear y desbloquear sin duplicar la relación.
+La respuesta de ambas categorías se limita a `accountId` y `displayName`. No se exponen correos, datos privados del perfil ni campos internos.
 
-Las vistas confiables devuelven solo el identificador de cuenta y el nombre
-público. No incluyen correo, perfil privado, necesidades de apoyo ni información
-interna. Una lista vacía representa que la fuente canónica no contiene filas para
-esa persona. Las lecturas siguen protegidas por el permiso de categoría de RF-19.
-
-La especificación backend v1.15 no está incluida en la carpeta `docs` de este
-clon. La implementación aplica el alcance confirmado en esta tarea para
-`FRIENDSHIPS` y `BLOCKED_USERS`. No agrega mensajería, denuncias ni moderación.
+RF-20, RF-22 y RF-23 pueden reutilizar las fuentes canónicas de V17. Sus flujos propios quedan fuera del alcance de RF-19.

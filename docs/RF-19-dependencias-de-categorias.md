@@ -1,24 +1,22 @@
-# RF-19, dependencias de categorías
+# RF-19: dependencias de categorías
 
-La especificación backend v1.15 incluye amistades y usuarios bloqueados entre
-las categorías de permiso de una persona de confianza. RF-19 permite otorgar o
-revocar esos permisos y vuelve a comprobar el vínculo activo y el permiso en
-cada lectura.
+## Estado de FRIENDSHIPS y BLOCKED_USERS
 
-El análisis inicial de esta rama encontró que RF-19 respondía `501 NOT_IMPLEMENTED`
-para `FRIENDSHIPS` y `BLOCKED_USERS`. Esta rama resuelve la brecha con V17, que
-agrega fuentes canónicas reutilizables: `friendship` para relaciones de amistad
-y `account_block` para bloqueos dirigidos. RF-19 solo consulta las fuentes
-después de validar sesión, elegibilidad, vínculo activo y permiso explícito de
-categoría, y responde con identificador y nombre público. Mensajería, denuncias
-y moderación siguen fuera de RF-19. RF-20, RF-22 y RF-23 pueden reutilizar las
-mismas relaciones sin mantener copias paralelas.
+Las categorías `FRIENDSHIPS` y `BLOCKED_USERS` ya cuentan con lecturas implementadas en RF-19. `TrustService` consulta las fuentes persistidas canónicas incorporadas en V17 y devuelve una lista válida, incluso cuando no hay relaciones guardadas.
 
-Las categorías siguen siendo configurables. Sin permiso, vínculo activo o
-identidad elegible, la solicitud se rechaza antes de llegar al estado `501`.
-La prueba `friendshipAndBlockedUserViewsStayUnavailableUntilTheirDataModulesExist`
-verifica ambas respuestas después de conceder los permisos.
+Antes de exponer resultados se comprueban la elegibilidad de la cuenta, el vínculo de confianza vigente y el permiso concedido para la categoría solicitada. La respuesta incluye únicamente `accountId` y `displayName` por elemento. No incluye correo, otros datos privados del perfil ni campos internos.
 
-La lectura de estas dos categorías queda pendiente hasta integrar las fuentes
-de amistades y bloqueos. Esa integración deberá conservar la autorización de
-RF-19 y exponer solo la información mínima de cada lista.
+## Fuentes canónicas de V17
+
+- `Friendship` y `FriendshipState` representan la fuente persistida reutilizable para amistades.
+- `AccountBlock` representa la fuente persistida reutilizable para bloqueos.
+
+Estas fuentes son compartidas por dominio. RF-19 permite consultar los datos mínimos autorizados mediante el vínculo de confianza. No crea una relación separada de amistad o bloqueo para cada categoría.
+
+## Dependencias y límites
+
+RF-20, RF-22 y RF-23 pueden reutilizar las fuentes canónicas de V17. Sus flujos propios no forman parte de RF-19. Esta implementación no añade mensajería, denuncias ni moderación.
+
+## Verificación
+
+`TrustIntegrationTest` cubre lecturas con datos persistidos, permisos, vínculo revocado, cuenta inelegible y listas vacías autorizadas.
