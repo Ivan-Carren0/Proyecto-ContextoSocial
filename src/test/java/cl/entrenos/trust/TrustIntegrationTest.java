@@ -576,6 +576,43 @@ class TrustIntegrationTest {
     }
 
     @Test
+    void revokedRelationshipDeniesFriendshipAndBlockReads() throws Exception {
+        Invitation invitation = invite(owner, trustedPerson.getEmailNormalized());
+        UUID relationshipId = accept(trustedPerson, invitation);
+        permissions(owner, relationshipId, "FRIENDSHIPS", "BLOCKED_USERS")
+                .andExpect(status().is2xxSuccessful());
+
+        mockMvc.perform(delete(RELATIONSHIPS + "/" + relationshipId)
+                        .with(user(owner.getEmailNormalized()).roles("PERSON"))
+                        .with(csrf()))
+                .andExpect(status().isNoContent());
+
+        trustedView(trustedPerson, owner, "FRIENDSHIPS")
+                .andExpect(status().isForbidden());
+        trustedView(trustedPerson, owner, "BLOCKED_USERS")
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void ineligibleOrganizationCannotReadRelationshipCategories() throws Exception {
+        Invitation invitation = invite(owner, trustedPerson.getEmailNormalized());
+        UUID relationshipId = accept(trustedPerson, invitation);
+        permissions(owner, relationshipId, "FRIENDSHIPS", "BLOCKED_USERS")
+                .andExpect(status().is2xxSuccessful());
+
+        Account organization = Account.pendingOrganization(
+                randomEmail(),
+                passwordEncoder.encode(PASSWORD),
+                now());
+        accountRepository.saveAndFlush(organization);
+
+        trustedView(organization, owner, "FRIENDSHIPS")
+                .andExpect(status().isForbidden());
+        trustedView(organization, owner, "BLOCKED_USERS")
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void authorizedRelationshipCategoriesReturnOnlyMinimalData() throws Exception {
         Invitation invitation = invite(owner, trustedPerson.getEmailNormalized());
         UUID relationshipId = accept(trustedPerson, invitation);
