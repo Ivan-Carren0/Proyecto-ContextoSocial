@@ -2,8 +2,8 @@ package cl.entrenos.activity.service;
 
 import cl.entrenos.activity.domain.ActivityStatus;
 
-import java.time.OffsetDateTime;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.UUID;
 
@@ -22,5 +22,7 @@ public record ActivityManagementView(
         BigDecimal locationLatitude,
         BigDecimal locationLongitude,
         Set<String> accessibilityOptions,
-        ActivityStatus status) {
+        ActivityStatus status,
+        boolean reminderDot
+) {
 }
