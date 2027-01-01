@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:class="${textSizeClass}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Invitación de confianza | EntreNos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+<main class="page-shell">
+
+    <header class="site-header">
+        <a class="brand" th:href="@{/cuenta/acceso}">
+            <span class="brand-mark" aria-hidden="true">●</span>
+            <span>EntreNos</span>
+        </a>
+    </header>
+
+    <article class="form-card">
+
+        <h1>Invitación de confianza</h1>
+
+        <section th:if="${invitation != null}">
+
+            <p>
+                <strong th:text="${invitation.ownerName}"></strong>
+                te ha invitado a ser su persona de confianza.
+            </p>
+
+            <p>
+                Relación:
+                <span th:text="${invitation.relationship}"></span>
+            </p>
+
+            <p>
+                Vencimiento:
+                <span th:text="${#temporals.format(
+                        invitation.expiresAt, 'dd-MM-yyyy HH:mm')}">
+                </span>
+            </p>
+
+            <p>
+                Si aceptas, solamente podrás consultar la información
+                que la persona titular te autorice.
+                No podrás modificar su cuenta.
+            </p>
+
+            <form method="post"
+                  th:action="@{/trust/invitations/{id}/decision(
+                                  id=${invitation.id})}">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <input type="hidden"
+                       name="token"
+                       th:value="${token}">
+
+                <button type="submit"
+                        name="decision"
+                        value="ACCEPT"
+                        class="button button-primary">
+
+                    Aceptar invitación
+                </button>
+
+                <button type="submit"
+                        name="decision"
+                        value="DECLINE"
+                        class="button button-secondary">
+
+                    Rechazar invitación
+                </button>
+
+            </form>
+
+        </section>
+
+        <section th:if="${decisionResult != null}">
+
+            <p role="status"
+               th:text="${decisionResult.state.name() == 'ACCEPTED'
+                         ? 'Has aceptado la invitación correctamente.'
+                         : 'Has rechazado la invitación.'}">
+            </p>
+
+        </section>
+
+        <a th:href="@{/cuenta/acceso}">
+            Volver a mi cuenta
+        </a>
+
+    </article>
+
+</main>
+</body>
+</html>
