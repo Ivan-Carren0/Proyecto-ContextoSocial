@@ -41,6 +41,8 @@ public class TrustService {
     private final AccountRepository accountRepository;
     private final TrustInvitationRepository invitationRepository;
     private final TrustRelationshipRepository relationshipRepository;
+    private final cl.entrenos.trust.persistence.FriendshipRepository friendshipRepository;
+    private final cl.entrenos.trust.persistence.AccountBlockRepository accountBlockRepository;
     private final ActivityRepository activityRepository;
     private final ActivityEnrollmentRepository enrollmentRepository;
     private final PersonProfileService profileService;
@@ -56,6 +58,8 @@ public class TrustService {
             AccountRepository accountRepository,
             TrustInvitationRepository invitationRepository,
             TrustRelationshipRepository relationshipRepository,
+            cl.entrenos.trust.persistence.FriendshipRepository friendshipRepository,
+            cl.entrenos.trust.persistence.AccountBlockRepository accountBlockRepository,
             ActivityRepository activityRepository,
             ActivityEnrollmentRepository enrollmentRepository,
             PersonProfileService profileService,
@@ -70,6 +74,8 @@ public class TrustService {
         this.accountRepository = accountRepository;
         this.invitationRepository = invitationRepository;
         this.relationshipRepository = relationshipRepository;
+        this.friendshipRepository = friendshipRepository;
+        this.accountBlockRepository = accountBlockRepository;
         this.activityRepository = activityRepository;
         this.enrollmentRepository = enrollmentRepository;
         this.profileService = profileService;
@@ -441,11 +447,29 @@ public class TrustService {
             case PUBLIC_PROFILES ->
                     profileService.getPublicProfile(ownerId);
 
-            case FRIENDSHIPS, BLOCKED_USERS ->
-                    throw new ResponseStatusException(
-                            HttpStatus.NOT_IMPLEMENTED,
-                            "La categoría todavía no dispone de un módulo de datos.");
+            case FRIENDSHIPS -> readFriendships(ownerId);
+            case BLOCKED_USERS -> readBlockedUsers(ownerId);
         };
+    }
+
+    private List<TrustedPersonSummary> readFriendships(UUID ownerId) {
+        return java.util.stream.Stream.concat(
+                        friendshipRepository.findActiveFriendsAsPersonOne(
+                                ownerId, cl.entrenos.trust.domain.FriendshipState.ACTIVE).stream(),
+                        friendshipRepository.findActiveFriendsAsPersonTwo(
+                                ownerId, cl.entrenos.trust.domain.FriendshipState.ACTIVE).stream())
+                .sorted(java.util.Comparator
+                        .comparing(TrustedPersonSummary::displayName, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(TrustedPersonSummary::accountId))
+                .toList();
+    }
+
+    private List<TrustedPersonSummary> readBlockedUsers(UUID ownerId) {
+        return accountBlockRepository.findActiveBlockedUsers(ownerId).stream()
+                .sorted(java.util.Comparator
+                        .comparing(TrustedPersonSummary::displayName, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(TrustedPersonSummary::accountId))
+                .toList();
     }
 
     private TrustedActivitiesView readActivities(UUID ownerId) {

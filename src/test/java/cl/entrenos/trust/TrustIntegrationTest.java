@@ -103,6 +103,12 @@ class TrustIntegrationTest {
     private TrustService trustService;
 
     @Autowired
+    private cl.entrenos.trust.persistence.FriendshipRepository friendshipRepository;
+
+    @Autowired
+    private cl.entrenos.trust.persistence.AccountBlockRepository accountBlockRepository;
+
+    @Autowired
     private MutableClock clock;
 
     @MockitoBean
@@ -129,7 +135,7 @@ class TrustIntegrationTest {
     }
 
     @Test
-    void flywayAppliesV16AndCreatesTrustTables() {
+    void flywayAppliesV17AndCreatesTrustTables() {
 
         List<String> versions = jdbcTemplate.queryForList("""
                 SELECT version
@@ -141,7 +147,7 @@ class TrustIntegrationTest {
 
         assertThat(versions).startsWith(
                 "1", "2", "3", "4", "5", "6", "7", "8",
-                "9", "10", "11", "12", "13", "14", "15", "16"
+                "9", "10", "11", "12", "13", "14", "15", "16", "17"
         );
 
         Integer tables = jdbcTemplate.queryForObject("""
@@ -150,11 +156,13 @@ class TrustIntegrationTest {
                 WHERE lower(table_name) IN (
                     'trust_invitation',
                     'trust_relationship',
-                    'trust_permission'
+                'trust_permission',
+                'friendship',
+                'account_block'
                 )
                 """, Integer.class);
 
-        assertThat(tables).isEqualTo(3);
+        assertThat(tables).isEqualTo(5);
     }
 
     @Test
@@ -536,7 +544,7 @@ class TrustIntegrationTest {
     }
 
     @Test
-    void friendshipAndBlockedUserViewsStayUnavailableUntilTheirDataModulesExist()
+    void authorizedRelationshipCategoriesReturnEmptyWhenNoDataExists()
             throws Exception {
 
         Invitation invitation = invite(
@@ -559,10 +567,46 @@ class TrustIntegrationTest {
         ).andExpect(status().is2xxSuccessful());
 
         trustedView(trustedPerson, owner, "FRIENDSHIPS")
-                .andExpect(status().isNotImplemented());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
 
         trustedView(trustedPerson, owner, "BLOCKED_USERS")
-                .andExpect(status().isNotImplemented());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+    }
+
+    @Test
+    void authorizedRelationshipCategoriesReturnOnlyMinimalData() throws Exception {
+        Invitation invitation = invite(owner, trustedPerson.getEmailNormalized());
+        UUID relationshipId = accept(trustedPerson, invitation);
+        permissions(owner, relationshipId, "FRIENDSHIPS", "BLOCKED_USERS")
+                .andExpect(status().is2xxSuccessful());
+
+        java.time.OffsetDateTime now = java.time.OffsetDateTime.ofInstant(
+                BASE,
+                java.time.ZoneOffset.UTC
+        );
+        cl.entrenos.trust.domain.Friendship friendship =
+                cl.entrenos.trust.domain.Friendship.request(owner, outsider, now);
+        friendship.accept(outsider, now.plusSeconds(1));
+        friendshipRepository.saveAndFlush(friendship);
+        accountBlockRepository.saveAndFlush(
+                cl.entrenos.trust.domain.AccountBlock.block(owner, outsider, now)
+        );
+
+        trustedView(trustedPerson, owner, "FRIENDSHIPS")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].accountId").value(outsider.getId().toString()))
+                .andExpect(jsonPath("$[0].displayName").value(outsider.getPersonProfile().getDisplayName()))
+                .andExpect(jsonPath("$[0].email").doesNotExist())
+                .andExpect(jsonPath("$[0].supportNeeds").doesNotExist());
+
+        trustedView(trustedPerson, owner, "BLOCKED_USERS")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].accountId").value(outsider.getId().toString()))
+                .andExpect(jsonPath("$[0].displayName").value(outsider.getPersonProfile().getDisplayName()))
+                .andExpect(jsonPath("$[0].email").doesNotExist())
+                .andExpect(jsonPath("$[0].supportNeeds").doesNotExist());
     }
 
     @Test

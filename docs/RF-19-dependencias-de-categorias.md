@@ -5,14 +5,14 @@ las categorías de permiso de una persona de confianza. RF-19 permite otorgar o
 revocar esos permisos y vuelve a comprobar el vínculo activo y el permiso en
 cada lectura.
 
-En la base actual no existen modelos ni persistencia para la lista de amistades
-ni para los perfiles bloqueados. La especificación sitúa la amistad como dato
-reutilizado por metas y mensajería, y el flujo de bloqueo dentro de RF-23. Por
-eso el endpoint devuelve `501 NOT_IMPLEMENTED` para `FRIENDSHIPS` y
-`BLOCKED_USERS`, incluso cuando la persona titular otorgó el permiso. Devolver
-una lista vacía presentaría como completa una fuente de datos que todavía no
-existe, y agregar esos modelos aquí ampliaría RF-19 con los flujos de otros
-módulos.
+El análisis inicial de esta rama encontró que RF-19 respondía `501 NOT_IMPLEMENTED`
+para `FRIENDSHIPS` y `BLOCKED_USERS`. Esta rama resuelve la brecha con V17, que
+agrega fuentes canónicas reutilizables: `friendship` para relaciones de amistad
+y `account_block` para bloqueos dirigidos. RF-19 solo consulta las fuentes
+después de validar sesión, elegibilidad, vínculo activo y permiso explícito de
+categoría, y responde con identificador y nombre público. Mensajería, denuncias
+y moderación siguen fuera de RF-19. RF-20, RF-22 y RF-23 pueden reutilizar las
+mismas relaciones sin mantener copias paralelas.
 
 Las categorías siguen siendo configurables. Sin permiso, vínculo activo o
 identidad elegible, la solicitud se rechaza antes de llegar al estado `501`.
