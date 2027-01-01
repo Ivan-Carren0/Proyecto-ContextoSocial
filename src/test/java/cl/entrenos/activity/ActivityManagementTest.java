@@ -26,6 +26,11 @@ import cl.entrenos.activity.service.ActivityEnrollmentService;
 import cl.entrenos.activity.service.ActivityManagementService;
 import cl.entrenos.activity.service.ActivityManagementView;
 import cl.entrenos.activity.service.CreateActivityCommand;
+import cl.entrenos.messaging.service.ConversationMessageCleanupService;
+import cl.entrenos.messaging.domain.Conversation;
+import cl.entrenos.messaging.domain.ConversationMessage;
+import cl.entrenos.messaging.persistence.ConversationMessageRepository;
+import cl.entrenos.messaging.persistence.ConversationRepository;
 import cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityFullException;
 import cl.entrenos.activity.service.ActivityEnrollmentExceptions.ActivityNotPublishedException;
 import cl.entrenos.activity.service.ActivityManagementExceptions.CapacityBelowConfirmedException;
@@ -116,6 +121,9 @@ class ActivityManagementTest {
     @Autowired private ActivityEnrollmentService enrollmentService;
     @Autowired private ActivityCancellationNoticeTransactions noticeTransactions;
     @Autowired private ActivityCancellationNoticeDispatcher noticeDispatcher;
+    @Autowired private ConversationMessageCleanupService conversationMessageCleanupService;
+    @Autowired private ConversationRepository conversationRepository;
+    @Autowired private ConversationMessageRepository conversationMessageRepository;
     @Autowired private MutableClock clock;
     @Autowired private Environment environment;
 
@@ -124,6 +132,8 @@ class ActivityManagementTest {
     @BeforeEach
     void clean() {
         noticeRepository.deleteAll();
+        conversationMessageRepository.deleteAllInBatch();
+        conversationRepository.deleteAllInBatch();
         enrollmentRepository.deleteAll();
         organizationPostRepository.deleteAll();
         activityRepository.deleteAll();
@@ -312,6 +322,14 @@ class ActivityManagementTest {
     void failedCancellationEmailRemainsDurableAndIsRetriedAfterBackoff() throws Exception {
         Account creator = savePerson("reintento-creadora@ejemplo.cl", "Creadora", null);
         Account participant = savePerson("reintento-persona@ejemplo.cl", "Participante", null);
+        Conversation conversation = conversationRepository.saveAndFlush(
+                Conversation.direct(creator, participant, now()));
+        ConversationMessage expiredMessage = conversationMessageRepository.saveAndFlush(ConversationMessage.send(
+                conversation, participant, "cuerpo vencido de prueba",
+                OffsetDateTime.ofInstant(BASE.minus(Duration.ofDays(14)), ZoneOffset.UTC)));
+        ConversationMessage currentMessage = conversationMessageRepository.saveAndFlush(ConversationMessage.send(
+                conversation, creator, "cuerpo vigente de prueba",
+                OffsetDateTime.ofInstant(BASE.minus(Duration.ofDays(14)).plusSeconds(1), ZoneOffset.UTC)));
         Activity activity = saveActivity(creator, BASE.plusSeconds(48 * 3600L), 2, "Actividad con reintento");
         enrollmentRepository.saveAndFlush(new ActivityEnrollment(participant, activity, now()));
         doThrow(new MailSendException("smtp temporalmente no disponible"))
@@ -343,7 +361,15 @@ class ActivityManagementTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.claimed").value(1))
                 .andExpect(jsonPath("$.sent").value(0))
-                .andExpect(jsonPath("$.retried").value(1));
+                .andExpect(jsonPath("$.retried").value(1))
+                .andExpect(jsonPath("$.redacted").value(0))
+                .andExpect(jsonPath("$.messagesPurged").value(1))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("cuerpo vencido de prueba"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("cuerpo vigente de prueba"))));
+        assertThat(conversationMessageRepository.findById(expiredMessage.getId())).isEmpty();
+        assertThat(conversationMessageRepository.findById(currentMessage.getId())).isPresent();
         ActivityCancellationNotice retryScheduled = noticeRepository
                 .findByActivityIdOrderByPersonAccountId(activity.getId()).getFirst();
         assertThat(retryScheduled.getAttemptCount()).isEqualTo(1);
@@ -366,6 +392,42 @@ class ActivityManagementTest {
         assertThat(sent.getFirst().getStatus()).isEqualTo(ActivityCancellationNoticeStatus.SENT);
         assertThat(sent.getFirst().getAttemptCount()).isEqualTo(2);
         assertThat(sent.getFirst().getSentAt()).isEqualTo(now());
+    }
+
+    @Test
+    void protectedJobPurgesExpiredMessagesWithNoNoticesAndRejectsUnauthorizedCallsWithoutPurging()
+            throws Exception {
+        Account first = savePerson("limpieza-primera@ejemplo.cl", "Primera", null);
+        Account second = savePerson("limpieza-segunda@ejemplo.cl", "Segunda", null);
+        Conversation conversation = conversationRepository.saveAndFlush(Conversation.direct(first, second, now()));
+        ConversationMessage expiredMessage = conversationMessageRepository.saveAndFlush(ConversationMessage.send(
+                conversation, first, "cuerpo vencido que nunca debe salir",
+                OffsetDateTime.ofInstant(BASE.minus(Duration.ofDays(14)), ZoneOffset.UTC)));
+        ConversationMessage currentMessage = conversationMessageRepository.saveAndFlush(ConversationMessage.send(
+                conversation, second, "cuerpo todavía vigente",
+                OffsetDateTime.ofInstant(BASE.minus(Duration.ofDays(14)).plusSeconds(1), ZoneOffset.UTC)));
+
+        mockMvc.perform(post(JOB_ENDPOINT))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer incorrecto"))
+                .andExpect(status().isUnauthorized());
+        assertThat(conversationMessageRepository.findById(expiredMessage.getId())).isPresent();
+        assertThat(conversationMessageRepository.findById(currentMessage.getId())).isPresent();
+
+        mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.claimed").value(0))
+                .andExpect(jsonPath("$.sent").value(0))
+                .andExpect(jsonPath("$.retried").value(0))
+                .andExpect(jsonPath("$.redacted").value(0))
+                .andExpect(jsonPath("$.messagesPurged").value(1))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("cuerpo vencido que nunca debe salir"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("cuerpo todavía vigente"))));
+        assertThat(conversationMessageRepository.findById(expiredMessage.getId())).isEmpty();
+        assertThat(conversationMessageRepository.findById(currentMessage.getId())).isPresent();
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
     }
 
     @Test
@@ -468,7 +530,8 @@ class ActivityManagementTest {
 
     @Test
     void enabledDispatchRequiresAConfiguredSecret() {
-        assertThatThrownBy(() -> new ActivityCancellationNoticeDispatchController(noticeDispatcher, "  "))
+        assertThatThrownBy(() -> new ActivityCancellationNoticeDispatchController(
+                noticeDispatcher, conversationMessageCleanupService, "  "))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("requiere un token");
     }

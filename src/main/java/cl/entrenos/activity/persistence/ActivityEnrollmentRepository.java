@@ -17,6 +17,21 @@ public interface ActivityEnrollmentRepository extends JpaRepository<ActivityEnro
 
     Optional<ActivityEnrollment> findByPerson_IdAndActivity_Id(UUID personId, UUID activityId);
 
+    @Query("""
+            select enrollment
+            from ActivityEnrollment enrollment
+            join fetch enrollment.activity activity
+            where (enrollment.person.id = :firstPersonId or enrollment.person.id = :secondPersonId)
+              and enrollment.status = cl.entrenos.activity.domain.ActivityEnrollmentStatus.CONFIRMED
+              and activity.status in (
+                  cl.entrenos.activity.domain.ActivityStatus.PUBLISHED,
+                  cl.entrenos.activity.domain.ActivityStatus.COMPLETED)
+            order by activity.id, enrollment.person.id
+            """)
+    List<ActivityEnrollment> findConfirmedMessagingActivitiesForPeople(
+            @Param("firstPersonId") UUID firstPersonId,
+            @Param("secondPersonId") UUID secondPersonId);
+
     long countByActivity_IdAndStatus(UUID activityId, ActivityEnrollmentStatus status);
 
     @Query("""

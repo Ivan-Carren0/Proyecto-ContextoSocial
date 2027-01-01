@@ -213,6 +213,7 @@ public class SecurityConfiguration {
     private static void writeApiError(HttpServletResponse response, int status, String code, String message)
             throws java.io.IOException {
         response.setStatus(status);
+        response.setHeader("Cache-Control", "no-store");
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         response.setContentType("application/json");
         response.getWriter().write("{\"code\":\"" + code + "\",\"message\":\"" + message + "\"}");
