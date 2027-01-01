@@ -8,6 +8,7 @@ import cl.entrenos.account.domain.PersonProfile;
 import cl.entrenos.account.domain.TextSize;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.account.persistence.PersonProfileRepository;
+import cl.entrenos.trust.persistence.AccountBlockRepository;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,15 +30,18 @@ public class PersonProfileService {
 
     private final AccountRepository accountRepository;
     private final PersonProfileRepository profileRepository;
+    private final AccountBlockRepository accountBlockRepository;
     private final RegistrationOptionsProperties registrationOptions;
     private final Clock clock;
 
     public PersonProfileService(AccountRepository accountRepository,
                                 PersonProfileRepository profileRepository,
+                                AccountBlockRepository accountBlockRepository,
                                 RegistrationOptionsProperties registrationOptions,
                                 Clock clock) {
         this.accountRepository = accountRepository;
         this.profileRepository = profileRepository;
+        this.accountBlockRepository = accountBlockRepository;
         this.registrationOptions = registrationOptions;
         this.clock = clock;
     }
@@ -54,7 +58,7 @@ public class PersonProfileService {
             return TextSize.STANDARD;
         }
         return accountRepository.findByEmailNormalized(EmailAddressNormalizer.normalize(authenticatedEmail))
-                .filter(PersonProfileService::isActivePerson)
+                .filter(PersonProfileService::isEligiblePerson)
                 .map(Account::getPersonProfile)
                 .map(PersonProfile::getTextSize)
                 .orElse(TextSize.STANDARD);
@@ -74,9 +78,22 @@ public class PersonProfileService {
 
     @Transactional(readOnly = true)
     public PublicPersonProfileView getPublicProfile(UUID accountId) {
+        return getPublicProfile(accountId, null);
+    }
+
+    @Transactional(readOnly = true)
+    public PublicPersonProfileView getPublicProfile(UUID accountId, String viewerEmail) {
         Account account = accountRepository.findById(accountId)
-                .filter(PersonProfileService::isActivePerson)
+                .filter(PersonProfileService::isPubliclyVisiblePerson)
                 .orElseThrow(PersonProfileNotFoundException::new);
+        if (viewerEmail != null && !viewerEmail.isBlank()) {
+            UUID viewerId = accountRepository.findByEmailNormalized(EmailAddressNormalizer.normalize(viewerEmail))
+                    .map(Account::getId).orElse(null);
+            if (viewerId != null && !viewerId.equals(accountId)
+                    && accountBlockRepository.existsByBlocker_IdAndBlocked_IdAndActiveTrue(accountId, viewerId)) {
+                throw new PersonProfileNotFoundException();
+            }
+        }
         PersonProfile profile = account.getPersonProfile();
         if (profile == null) {
             throw new PersonProfileNotFoundException();
@@ -89,13 +106,17 @@ public class PersonProfileService {
         String normalizedEmail = EmailAddressNormalizer.normalize(authenticatedEmail);
         Account account = accountRepository.findByEmailNormalized(normalizedEmail)
                 .orElseThrow(() -> new AccessDeniedException("La cuenta no puede editar un perfil personal."));
-        if (!isActivePerson(account)) {
+        if (!isEligiblePerson(account)) {
             throw new AccessDeniedException("La cuenta no puede editar un perfil personal.");
         }
         return account;
     }
 
-    private static boolean isActivePerson(Account account) {
+    private static boolean isEligiblePerson(Account account) {
+        return account.getAccountType() == AccountType.PERSON && account.isEligibleForAccess();
+    }
+
+    private static boolean isPubliclyVisiblePerson(Account account) {
         return account.getAccountType() == AccountType.PERSON
                 && account.getStatus() == AccountStatus.ACTIVE
                 && account.isEmailVerified()

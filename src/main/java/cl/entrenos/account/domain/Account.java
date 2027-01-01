@@ -39,6 +39,9 @@ public class Account {
     @Column(name = "admin_approved", nullable = false)
     private boolean adminApproved;
 
+    @Column(name = "moderation_blocked", nullable = false)
+    private boolean moderationBlocked;
+
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
@@ -165,7 +168,20 @@ public class Account {
 
         return status == AccountStatus.ACTIVE
                 && adminApproved
+                && !moderationBlocked
                 && (accountType == AccountType.ORGANIZATION || emailVerified);
+    }
+
+    public boolean isModerationBlocked() {
+        return moderationBlocked;
+    }
+
+    public void blockByModeration() {
+        moderationBlocked = true;
+    }
+
+    public void unblockByModeration() {
+        moderationBlocked = false;
     }
 
     private void activateIfEligible(OffsetDateTime now) {

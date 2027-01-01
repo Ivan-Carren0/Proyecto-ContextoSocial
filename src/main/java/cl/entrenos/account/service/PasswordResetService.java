@@ -1,7 +1,6 @@
 package cl.entrenos.account.service;
 
 import cl.entrenos.account.domain.Account;
-import cl.entrenos.account.domain.AccountStatus;
 import cl.entrenos.account.domain.AccountToken;
 import cl.entrenos.account.domain.TokenPurpose;
 import cl.entrenos.account.persistence.AccountRepository;
@@ -114,8 +113,7 @@ public class PasswordResetService {
     }
 
     private static boolean isEligible(Account account) {
-        return account != null && account.getStatus() == AccountStatus.ACTIVE
-                && account.isEmailVerified() && account.isAdminApproved();
+        return account != null && account.isEligibleForAccess() && account.isEmailVerified();
     }
 
     private static void validatePassword(String password) {

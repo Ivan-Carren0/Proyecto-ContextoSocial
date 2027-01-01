@@ -1,7 +1,6 @@
 package cl.entrenos.activity.service;
 
 import cl.entrenos.account.domain.Account;
-import cl.entrenos.account.domain.AccountStatus;
 import cl.entrenos.account.domain.AccountType;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.account.service.EmailAddressNormalizer;
@@ -98,9 +97,7 @@ public class SavedActivityService {
 
     private static boolean isEligiblePerson(Account account) {
         return account.getAccountType() == AccountType.PERSON
-                && account.getStatus() == AccountStatus.ACTIVE
-                && account.isEmailVerified()
-                && account.isAdminApproved();
+                && account.isEligibleForAccess();
     }
 
     private static AccessDeniedException accessDenied() {

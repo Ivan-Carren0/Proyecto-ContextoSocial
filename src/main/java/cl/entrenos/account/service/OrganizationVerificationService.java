@@ -14,7 +14,10 @@ import cl.entrenos.activity.domain.ActivityStatus;
 import cl.entrenos.activity.domain.OrganizationProfile;
 import cl.entrenos.activity.domain.OrganizationVerificationState;
 import cl.entrenos.activity.persistence.ActivityRepository;
+import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
+import cl.entrenos.activity.persistence.ActivityCancellationNoticeRepository;
 import cl.entrenos.activity.persistence.OrganizationProfileRepository;
+import cl.entrenos.activity.domain.ActivityCancellationNotice;
 import cl.entrenos.activity.service.OrganizationActivitiesCancelledEvent;
 
 import org.springframework.context.ApplicationEventPublisher;
@@ -35,6 +38,8 @@ public class OrganizationVerificationService {
     private final AdminAccountReviewRepository reviewRepository;
     private final OrganizationVerificationRevocationRepository revocationRepository;
     private final ActivityRepository activityRepository;
+    private final ActivityEnrollmentRepository enrollmentRepository;
+    private final ActivityCancellationNoticeRepository cancellationNoticeRepository;
     private final ApplicationEventPublisher eventPublisher;
     private final Clock clock;
 
@@ -44,6 +49,8 @@ public class OrganizationVerificationService {
             AdminAccountReviewRepository reviewRepository,
             OrganizationVerificationRevocationRepository revocationRepository,
             ActivityRepository activityRepository,
+            ActivityEnrollmentRepository enrollmentRepository,
+            ActivityCancellationNoticeRepository cancellationNoticeRepository,
             ApplicationEventPublisher eventPublisher,
             Clock clock) {
         this.accountRepository = accountRepository;
@@ -51,6 +58,8 @@ public class OrganizationVerificationService {
         this.reviewRepository = reviewRepository;
         this.revocationRepository = revocationRepository;
         this.activityRepository = activityRepository;
+        this.enrollmentRepository = enrollmentRepository;
+        this.cancellationNoticeRepository = cancellationNoticeRepository;
         this.eventPublisher = eventPublisher;
         this.clock = clock;
     }
@@ -117,6 +126,16 @@ public class OrganizationVerificationService {
 
     @Transactional
     public int revokeOrganization(UUID accountId, String adminEmail, String reason) {
+        return revokeOrganization(accountId, adminEmail, reason, false);
+    }
+
+    /** Uses the same audited revocation but places cancellation notices in V13's durable outbox. */
+    @Transactional
+    public int revokeOrganizationForConfirmedViolation(UUID accountId, String adminEmail, String reason) {
+        return revokeOrganization(accountId, adminEmail, reason, true);
+    }
+
+    private int revokeOrganization(UUID accountId, String adminEmail, String reason, boolean durableNotices) {
 
         Account admin = requireAdmin(adminEmail);
         String normalizedReason = validateReason(reason);
@@ -140,7 +159,7 @@ public class OrganizationVerificationService {
         profile.revokeVerification();
 
         List<Activity> activities = activityRepository
-                .findByCreator_IdAndStatus(accountId, ActivityStatus.PUBLISHED);
+                .findByCreator_IdAndStatusForUpdate(accountId, ActivityStatus.PUBLISHED);
 
         List<UUID> cancelledActivityIds = new ArrayList<>();
 
@@ -148,6 +167,20 @@ public class OrganizationVerificationService {
 
             if (activity.cancelForOrganizationRevocation(now)) {
                 cancelledActivityIds.add(activity.getId());
+            }
+        }
+
+        if (durableNotices && !cancelledActivityIds.isEmpty()) {
+            List<ActivityCancellationNotice> notices = enrollmentRepository
+                    .findConfirmedCancellationRecipients(cancelledActivityIds)
+                    .stream()
+                    .map(row -> new ActivityCancellationNotice(
+                            row.getActivityId(), row.getPersonId(),
+                            row.getEmail(), row.getActivityTitle(), now))
+                    .toList();
+            if (!notices.isEmpty()) cancellationNoticeRepository.saveAllAndFlush(notices);
+            for (UUID cancelledActivityId : cancelledActivityIds) {
+                enrollmentRepository.cancelConfirmedForActivity(cancelledActivityId, now);
             }
         }
 
@@ -159,7 +192,7 @@ public class OrganizationVerificationService {
                 new OrganizationVerificationEmailSender.Result(organization.getEmailNormalized(), OrganizationVerificationState.REVOKED)
         );
 
-        if (!cancelledActivityIds.isEmpty()) {
+        if (!durableNotices && !cancelledActivityIds.isEmpty()) {
 
             eventPublisher.publishEvent(
                     new OrganizationActivitiesCancelledEvent(accountId, cancelledActivityIds, now)
@@ -168,6 +201,7 @@ public class OrganizationVerificationService {
 
         return cancelledActivityIds.size();
     }
+
 
     private Account requireAdmin(String adminEmail) {
 

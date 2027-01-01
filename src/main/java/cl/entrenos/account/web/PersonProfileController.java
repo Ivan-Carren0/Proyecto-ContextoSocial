@@ -58,8 +58,9 @@ public class PersonProfileController {
     }
 
     @GetMapping("/personas/{accountId}/perfil")
-    public String showPublicProfile(@PathVariable UUID accountId, Model model) {
-        model.addAttribute("publicProfile", profileService.getPublicProfile(accountId));
+    public String showPublicProfile(@PathVariable UUID accountId, Authentication authentication, Model model) {
+        model.addAttribute("publicProfile", profileService.getPublicProfile(
+                accountId, authentication == null ? null : authentication.getName()));
         return "account/public-profile";
     }
 
