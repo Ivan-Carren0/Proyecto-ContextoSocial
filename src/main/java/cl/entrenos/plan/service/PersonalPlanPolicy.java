@@ -6,23 +6,16 @@ import cl.entrenos.activity.domain.Activity;
 import cl.entrenos.activity.domain.ActivityEnrollment;
 import cl.entrenos.activity.domain.ActivityEnrollmentStatus;
 import cl.entrenos.activity.domain.ActivityStatus;
+import cl.entrenos.activity.service.ActivityReminderPolicy;
 
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.Objects;
 
 @Component
 public class PersonalPlanPolicy {
-
-    private static final Duration REMINDER_WINDOW =
-            Duration.ofHours(2);
-
-    private static final ZoneId SANTIAGO_ZONE =
-            ZoneId.of("America/Santiago");
 
     public boolean isEligiblePerson(Account account) {
 
@@ -80,28 +73,13 @@ public class PersonalPlanPolicy {
             Instant now
     ) {
 
-        Objects.requireNonNull(now);
-
-        if (!reminderEnabled) {
-            return false;
-        }
-
-        if (!isUpcomingActivity(person, enrollment, now)) {
-            return false;
-        }
-
-        ZonedDateTime startsAt = enrollment.getActivity()
-                .getStartsAt()
-                .toInstant()
-                .atZone(SANTIAGO_ZONE);
-
-        ZonedDateTime currentTime = now.atZone(SANTIAGO_ZONE);
-
-        ZonedDateTime reminderStartsAt =
-                startsAt.minus(REMINDER_WINDOW);
-
-        return !currentTime.isBefore(reminderStartsAt)
-                && currentTime.isBefore(startsAt);
+        return ActivityReminderPolicy
+                .shouldShowParticipantReminder(
+                        person,
+                        enrollment,
+                        reminderEnabled,
+                        now
+                );
     }
 
     public boolean qualifiesForActivityProgress(
@@ -144,12 +122,14 @@ public class PersonalPlanPolicy {
         Objects.requireNonNull(activity);
 
         if (activity.getStartsAt() == null) {
+
             throw new IllegalArgumentException(
                     "La actividad debe tener una fecha de inicio."
             );
         }
 
         if (activity.getDurationMinutes() <= 0) {
+
             throw new IllegalArgumentException(
                     "La duración de la actividad debe ser positiva."
             );

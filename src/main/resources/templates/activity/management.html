@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:class="${textSizeClass}">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Mis actividades | EntreNos</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/app.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/activity-management.css}">
+
+</head>
+
+<body>
+
+<main class="page-shell">
+
+    <header class="site-header">
+
+        <a class="brand"
+           th:href="@{/cuenta/acceso}"
+           aria-label="EntreNos, cuenta">
+
+            <span class="brand-mark"
+                  aria-hidden="true">●</span>
+
+            <span>EntreNos</span>
+
+        </a>
+
+        <form th:action="@{/logout}"
+              method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button class="text-button"
+                    type="submit">
+
+                Cerrar sesión
+
+            </button>
+
+        </form>
+
+    </header>
+
+    <nav aria-label="Navegación de cuenta">
+
+        <a th:href="@{/cuenta/acceso}">
+
+            Volver a mi cuenta
+
+        </a>
+
+    </nav>
+
+    <section aria-labelledby="management-title">
+
+        <h1 id="management-title">
+            Mis actividades
+        </h1>
+
+        <p class="intro">
+
+            Consulta las actividades que has creado
+            y revisa sus próximos horarios.
+
+        </p>
+
+        <a class="button button-primary"
+           th:href="@{/actividades/crear}">
+
+            Crear una actividad
+
+        </a>
+
+        <div class="management-summary"
+             th:unless="${#lists.isEmpty(activities)}">
+
+            <article class="review-card management-summary-card">
+
+                <span class="management-summary-value"
+                      th:text="${upcomingCount}">
+                    0
+                </span>
+
+                <h2>Próximas actividades</h2>
+
+            </article>
+
+            <article class="review-card management-summary-card">
+
+                <span class="management-summary-value"
+                      th:text="${reminderCount}">
+                    0
+                </span>
+
+                <h2>Comienzan en 24 horas o menos</h2>
+
+            </article>
+
+        </div>
+
+        <div class="empty-state management-empty"
+             th:if="${#lists.isEmpty(activities)}">
+
+            <h2>Todavía no has creado actividades</h2>
+
+            <p>
+
+                Cuando publiques una actividad,
+                podrás consultarla desde este panel.
+
+            </p>
+
+        </div>
+
+        <section th:unless="${#lists.isEmpty(activities)}"
+                 aria-labelledby="activity-list-title">
+
+            <h2 id="activity-list-title">
+
+                Actividades creadas
+
+            </h2>
+
+            <article class="review-card management-activity-card"
+                     th:each="activity : ${activities}">
+
+                <span th:if="${activity.reminderDot}"
+                      class="creator-reminder-dot"
+                      role="img"
+                      aria-label="La actividad comienza en 24 horas o menos"
+                      title="La actividad comienza pronto">
+                </span>
+
+                <h3 class="management-activity-title"
+                    th:text="${activity.title}">
+
+                    Nombre de la actividad
+
+                </h3>
+
+                <p class="management-status"
+                   th:text="${activity.statusLabel}">
+
+                    Estado
+
+                </p>
+
+                <p class="creator-reminder-message"
+                   th:if="${activity.reminderDot}">
+
+                    Esta actividad comienza en 24 horas o menos.
+
+                </p>
+
+                <dl class="review-details">
+
+                    <div>
+
+                        <dt>Categoría</dt>
+
+                        <dd th:text="${activity.category}">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Fecha y hora</dt>
+
+                        <dd th:text="${#temporals.format(
+                            activity.startsAt,
+                            'dd-MM-yyyy HH:mm'
+                        )}">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Duración</dt>
+
+                        <dd th:text="|${activity.durationMinutes} minutos|">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Lugar</dt>
+
+                        <dd th:text="${activity.location}">
+                        </dd>
+
+                    </div>
+
+                    <div th:if="${!#strings.isEmpty(activity.commune)}">
+
+                        <dt>Comuna</dt>
+
+                        <dd th:text="${activity.commune}">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Capacidad</dt>
+
+                        <dd th:text="${activity.capacity}">
+                        </dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Personas inscritas</dt>
+
+                        <dd th:text="${activity.confirmedParticipants}">
+                        </dd>
+
+                    </div>
+
+                    <div th:if="${activity.upcoming}">
+
+                        <dt>Cupos disponibles</dt>
+
+                        <dd th:text="${activity.availableSlots}">
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+                <div class="management-actions"
+                     th:if="${activity.published}">
+
+                    <a class="button button-secondary"
+                       th:href="@{/actividades/{id}(id=${activity.id})}">
+
+                        Ver actividad
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </section>
+
+</main>
+
+</body>
+</html>

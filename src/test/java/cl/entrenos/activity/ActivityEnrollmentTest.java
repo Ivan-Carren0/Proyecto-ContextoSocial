@@ -87,6 +87,9 @@ class ActivityEnrollmentTest {
     @Autowired private PlatformTransactionManager transactionManager;
     @Autowired private MutableClock clock;
 
+    @Autowired
+    private cl.entrenos.account.service.NotificationPreferenceService rf21PreferenceService;
+
     @MockitoBean
     private org.springframework.mail.javamail.JavaMailSender mailSender;
 
@@ -488,7 +491,9 @@ class ActivityEnrollmentTest {
     void cancelledParticipationStopsRemindersAndDoesNotSuppressOtherRevocationEmails() throws Exception {
         Account organization = saveActiveOrganization("org-cancelacion-rf15@ejemplo.cl");
         Account cancelledPerson = saveActivePerson("persona-cancelada-rf15@ejemplo.cl");
+        rf21PreferenceService.updateEventReminder(cancelledPerson.getEmailNormalized(), true);
         Account confirmedPerson = saveActivePerson("persona-confirmada-rf15@ejemplo.cl");
+        rf21PreferenceService.updateEventReminder(confirmedPerson.getEmailNormalized(), true);
         Instant startsAt = BASE.plus(Duration.ofHours(3));
         Activity activity = saveActivity(organization, startsAt, 3, "Avisos tras cancelar participación");
         enrollmentService.register(cancelledPerson.getEmailNormalized(), activity.getId());
@@ -531,6 +536,7 @@ class ActivityEnrollmentTest {
     @Test
     void reminderStartsAtTwoHoursInclusiveCanBeMarkedSeenAndEndsAtActivityStart() throws Exception {
         Account person = saveActivePerson("recordatorio@ejemplo.cl");
+        rf21PreferenceService.updateEventReminder(person.getEmailNormalized(), true);
         Instant activityStart = BASE.plus(Duration.ofHours(3));
         Activity activity = saveActivity(person, activityStart, 2, "Próxima actividad");
         mockMvc.perform(post(registrationUrl(activity)).with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))
@@ -578,6 +584,7 @@ class ActivityEnrollmentTest {
     @Test
     void markingCurrentRemindersDoesNotMarkFutureWindowThatBecomesPendingLater() throws Exception {
         Account person = saveActivePerson("recordatorios-varios@ejemplo.cl");
+        rf21PreferenceService.updateEventReminder(person.getEmailNormalized(), true);
         Instant firstStart = BASE.plus(Duration.ofHours(3));
         Instant laterStart = BASE.plus(Duration.ofHours(5));
         Activity first = saveActivity(person, firstStart, 2, "Primer recordatorio");
@@ -611,6 +618,7 @@ class ActivityEnrollmentTest {
     @Test
     void cancelledActivitiesAndCancelledEnrollmentsDoNotProduceReminderIndicators() throws Exception {
         Account person = saveActivePerson("cancelado@ejemplo.cl");
+        rf21PreferenceService.updateEventReminder(person.getEmailNormalized(), true);
         Instant activityStart = BASE.plus(Duration.ofHours(3));
         Activity activity = saveActivity(person, activityStart, 2, "Actividad cancelada");
         mockMvc.perform(post(registrationUrl(activity)).with(user(person.getEmailNormalized()).roles("PERSON")).with(csrf()))

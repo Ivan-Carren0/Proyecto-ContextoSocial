@@ -7,12 +7,11 @@ import cl.entrenos.activity.domain.ActivityCancellationNotice;
 import cl.entrenos.activity.domain.ActivityCoordinates;
 import cl.entrenos.activity.domain.ActivityEnrollmentStatus;
 import cl.entrenos.activity.domain.ActivityStatus;
-import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
 import cl.entrenos.activity.persistence.ActivityCancellationNoticeRepository;
+import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
 import cl.entrenos.activity.persistence.ActivityParticipantProjection;
 import cl.entrenos.activity.persistence.ActivityRepository;
-import cl.entrenos.activity.persistence.EnrollmentCancellationRecipientProjection;
-import org.springframework.security.access.AccessDeniedException;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +36,9 @@ import static cl.entrenos.activity.service.ActivityManagementExceptions.Particip
 
 @Service
 public class ActivityManagementService {
-    private static final Duration CANCELLATION_CUTOFF = Duration.ofHours(24);
+
+    private static final Duration CANCELLATION_CUTOFF =
+            Duration.ofHours(24);
 
     private final ActivityCreationService creationService;
     private final ActivityRepository activityRepository;
@@ -52,7 +53,9 @@ public class ActivityManagementService {
             ActivityEnrollmentRepository enrollmentRepository,
             ActivityCancellationNoticeRepository noticeRepository,
             OrganizationPostService organizationPostService,
-            Clock clock) {
+            Clock clock
+    ) {
+
         this.creationService = creationService;
         this.activityRepository = activityRepository;
         this.enrollmentRepository = enrollmentRepository;
@@ -62,139 +65,350 @@ public class ActivityManagementService {
     }
 
     @Transactional(readOnly = true)
-    public List<ActivityManagementView> getOwnActivities(String authenticatedEmail) {
-        Account creator = creationService.getAuthorizedCreator(authenticatedEmail);
-        List<Activity> activities = activityRepository.findByCreator_IdOrderByStartsAtAsc(creator.getId());
+    public List<ActivityManagementView> getOwnActivities(
+            String authenticatedEmail
+    ) {
+
+        Account creator = creationService.getAuthorizedCreator(
+                authenticatedEmail
+        );
+
+        List<Activity> activities = activityRepository
+                .findByCreator_IdOrderByStartsAtAsc(
+                        creator.getId()
+                );
+
         if (activities.isEmpty()) {
             return List.of();
         }
-        Map<UUID, Long> confirmedByActivity = confirmedCounts(activities);
+
+        Map<UUID, Long> confirmedByActivity =
+                confirmedCounts(activities);
+
+        Instant now = clock.instant();
+
         return activities.stream()
-                .map(activity -> toView(activity, confirmedByActivity.getOrDefault(activity.getId(), 0L)))
+                .map(activity -> toView(
+                        creator,
+                        activity,
+                        confirmedByActivity.getOrDefault(
+                                activity.getId(),
+                                0L
+                        ),
+                        now
+                ))
                 .toList();
     }
 
     @Transactional
     public ActivityManagementView updateOwnActivity(
-            String authenticatedEmail, UUID activityId, CreateActivityCommand command) {
-        Account creator = creationService.lockAuthorizedCreator(authenticatedEmail);
-        Activity activity = activityRepository.findOwnedActivityForUpdate(activityId, creator.getId())
+            String authenticatedEmail,
+            UUID activityId,
+            CreateActivityCommand command
+    ) {
+
+        Account creator = creationService.lockAuthorizedCreator(
+                authenticatedEmail
+        );
+
+        Activity activity = activityRepository
+                .findOwnedActivityForUpdate(
+                        activityId,
+                        creator.getId()
+                )
                 .orElseThrow(ActivityNotFoundException::new);
+
         Instant now = clock.instant();
+
         if (activity.getStatus() != ActivityStatus.PUBLISHED
                 || !activity.getStartsAt().toInstant().isAfter(now)) {
+
             throw new ActivityNotEditableException();
         }
 
-        ActivityCreationService.ValidatedActivity validated = creationService.validateForManagement(command);
-        long confirmed = enrollmentRepository.countByActivity_IdAndStatus(activityId, ActivityEnrollmentStatus.CONFIRMED);
+        ActivityCreationService.ValidatedActivity validated =
+                creationService.validateForManagement(command);
+
+        long confirmed = enrollmentRepository
+                .countByActivity_IdAndStatus(
+                        activityId,
+                        ActivityEnrollmentStatus.CONFIRMED
+                );
+
         if (validated.capacity() < confirmed) {
+
             throw new CapacityBelowConfirmedException();
         }
 
-        boolean startChanged = !activity.getStartsAt().toInstant().equals(validated.startsAt().toInstant());
+        boolean startChanged = !activity.getStartsAt()
+                .toInstant()
+                .equals(validated.startsAt().toInstant());
+
         ActivityCoordinates coordinates = validated.coordinates();
-        activity.updateDetails(validated.title(), validated.category(), validated.description(),
-                validated.startsAt(), validated.durationMinutes(), validated.capacity(), validated.location(),
-                validated.commune(), coordinates, validated.accessibilityOptions());
+
+        activity.updateDetails(
+                validated.title(),
+                validated.category(),
+                validated.description(),
+                validated.startsAt(),
+                validated.durationMinutes(),
+                validated.capacity(),
+                validated.location(),
+                validated.commune(),
+                coordinates,
+                validated.accessibilityOptions()
+        );
+
         if (startChanged) {
-            organizationPostService.refreshExpirationForActivity(activityId);
+
+            organizationPostService.refreshExpirationForActivity(
+                    activityId
+            );
         }
-        return toView(activity, confirmed);
+
+        return toView(
+                creator,
+                activity,
+                confirmed,
+                now
+        );
     }
 
     @Transactional
-    public ActivityManagementView cancelOwnActivity(String authenticatedEmail, UUID activityId) {
-        Account creator = creationService.lockAuthorizedCreator(authenticatedEmail);
-        Activity activity = activityRepository.findOwnedActivityForUpdate(activityId, creator.getId())
+    public ActivityManagementView cancelOwnActivity(
+            String authenticatedEmail,
+            UUID activityId
+    ) {
+
+        Account creator = creationService.lockAuthorizedCreator(
+                authenticatedEmail
+        );
+
+        Activity activity = activityRepository
+                .findOwnedActivityForUpdate(
+                        activityId,
+                        creator.getId()
+                )
                 .orElseThrow(ActivityNotFoundException::new);
-        long confirmed = enrollmentRepository.countByActivity_IdAndStatus(activityId, ActivityEnrollmentStatus.CONFIRMED);
+
+        long confirmed = enrollmentRepository
+                .countByActivity_IdAndStatus(
+                        activityId,
+                        ActivityEnrollmentStatus.CONFIRMED
+                );
+
+        Instant now = clock.instant();
 
         if (activity.getStatus() == ActivityStatus.CANCELLED) {
-            return toView(activity, 0);
+
+            return toView(
+                    creator,
+                    activity,
+                    0,
+                    now
+            );
         }
+
         if (activity.getStatus() != ActivityStatus.PUBLISHED) {
+
             throw new ActivityNotEditableException();
         }
 
-        Instant now = clock.instant();
-        Instant inclusiveDeadline = activity.getStartsAt().toInstant().minus(CANCELLATION_CUTOFF);
+        Instant inclusiveDeadline = activity
+                .getStartsAt()
+                .toInstant()
+                .minus(CANCELLATION_CUTOFF);
+
         if (now.isAfter(inclusiveDeadline)) {
+
             throw new CancellationClosedException();
         }
 
-        OffsetDateTime occurredAt = OffsetDateTime.ofInstant(now, ZoneOffset.UTC);
-        List<ActivityCancellationNotice> notices = enrollmentRepository
-                .findConfirmedCancellationRecipients(List.of(activityId)).stream()
-                .map(row -> new ActivityCancellationNotice(activityId, row.getPersonId(), row.getEmail(),
-                        row.getActivityTitle(), occurredAt))
-                .toList();
+        OffsetDateTime occurredAt = OffsetDateTime.ofInstant(
+                now,
+                ZoneOffset.UTC
+        );
+
+        List<ActivityCancellationNotice> notices =
+                enrollmentRepository
+                        .findConfirmedCancellationRecipients(
+                                List.of(activityId)
+                        )
+                        .stream()
+                        .map(row -> new ActivityCancellationNotice(
+                                activityId,
+                                row.getPersonId(),
+                                row.getEmail(),
+                                row.getActivityTitle(),
+                                occurredAt
+                        ))
+                        .toList();
 
         if (!activity.cancelByCreator()) {
-            return toView(activity, confirmed);
+
+            return toView(
+                    creator,
+                    activity,
+                    confirmed,
+                    now
+            );
         }
+
         if (!notices.isEmpty()) {
+
             noticeRepository.saveAllAndFlush(notices);
         }
+
         enrollmentRepository.cancelConfirmedForActivity(
-                activityId, occurredAt);
-        return toView(activity, 0);
+                activityId,
+                occurredAt
+        );
+
+        return toView(
+                creator,
+                activity,
+                0,
+                now
+        );
     }
 
     @Transactional(readOnly = true)
-    public List<ActivityParticipantView> getOrganizationParticipants(String authenticatedEmail, UUID activityId) {
-        Account creator = creationService.getAuthorizedCreator(authenticatedEmail);
+    public List<ActivityParticipantView> getOrganizationParticipants(
+            String authenticatedEmail,
+            UUID activityId
+    ) {
+
+        Account creator = creationService.getAuthorizedCreator(
+                authenticatedEmail
+        );
+
         if (creator.getAccountType() != AccountType.ORGANIZATION) {
+
             throw new ParticipantRosterUnavailableException();
         }
-        Activity activity = activityRepository.findByIdAndCreator_Id(activityId, creator.getId())
+
+        Activity activity = activityRepository
+                .findByIdAndCreator_Id(
+                        activityId,
+                        creator.getId()
+                )
                 .orElseThrow(ActivityNotFoundException::new);
-        return toParticipantViews(enrollmentRepository.findParticipantsForActivity(activity.getId()));
+
+        return toParticipantViews(
+                enrollmentRepository.findParticipantsForActivity(
+                        activity.getId()
+                )
+        );
     }
 
     @Transactional(readOnly = true)
-    public List<ActivityParticipantView> getActivityParticipants(String authenticatedEmail, UUID activityId) {
-        Account viewer = creationService.getAuthorizedCreator(authenticatedEmail);
-        Activity activity = activityRepository.findById(activityId).orElseThrow(ActivityNotFoundException::new);
+    public List<ActivityParticipantView> getActivityParticipants(
+            String authenticatedEmail,
+            UUID activityId
+    ) {
+
+        Account viewer = creationService.getAuthorizedCreator(
+                authenticatedEmail
+        );
+
+        Activity activity = activityRepository
+                .findById(activityId)
+                .orElseThrow(ActivityNotFoundException::new);
+
         if (activity.getCreator().getId().equals(viewer.getId())) {
-            return toParticipantViews(enrollmentRepository.findParticipantsForActivity(activityId));
+
+            return toParticipantViews(
+                    enrollmentRepository.findParticipantsForActivity(
+                            activityId
+                    )
+            );
         }
 
-        boolean isConfirmedParticipant = viewer.getAccountType() == AccountType.PERSON
-                && enrollmentRepository.findByPerson_IdAndActivity_Id(viewer.getId(), activityId)
-                .map(enrollment -> enrollment.getStatus() == ActivityEnrollmentStatus.CONFIRMED)
-                .orElse(false);
+        boolean isConfirmedParticipant =
+                viewer.getAccountType() == AccountType.PERSON
+                        && enrollmentRepository
+                        .findByPerson_IdAndActivity_Id(
+                                viewer.getId(),
+                                activityId
+                        )
+                        .map(enrollment ->
+                                enrollment.getStatus()
+                                        == ActivityEnrollmentStatus.CONFIRMED
+                        )
+                        .orElse(false);
+
         if (!isConfirmedParticipant) {
+
             throw new ParticipantRosterUnavailableException();
         }
-        return toParticipantViews(enrollmentRepository.findConfirmedParticipantsForActivity(activityId));
+
+        return toParticipantViews(
+                enrollmentRepository
+                        .findConfirmedParticipantsForActivity(
+                                activityId
+                        )
+        );
     }
 
-    private static List<ActivityParticipantView> toParticipantViews(List<ActivityParticipantProjection> rows) {
-        Map<UUID, ParticipantAccumulator> participants = new LinkedHashMap<>();
+    private static List<ActivityParticipantView> toParticipantViews(
+            List<ActivityParticipantProjection> rows
+    ) {
+
+        Map<UUID, ParticipantAccumulator> participants =
+                new LinkedHashMap<>();
+
         for (ActivityParticipantProjection row : rows) {
-            ParticipantAccumulator participant = participants.computeIfAbsent(row.getPersonId(), ignored ->
-                    new ParticipantAccumulator(row.getDisplayName(), row.getStatus(), row.isShowPhotoInActivity(),
-                            row.isShowInterestsInActivity()));
-            if (participant.showInterests && row.getInterest() != null) {
+
+            ParticipantAccumulator participant =
+                    participants.computeIfAbsent(
+                            row.getPersonId(),
+                            ignored -> new ParticipantAccumulator(
+                                    row.getDisplayName(),
+                                    row.getStatus(),
+                                    row.isShowPhotoInActivity(),
+                                    row.isShowInterestsInActivity()
+                            )
+                    );
+
+            if (participant.showInterests
+                    && row.getInterest() != null) {
+
                 participant.interests.add(row.getInterest());
             }
         }
-        return participants.values().stream()
-                .map(participant -> new ActivityParticipantView(participant.displayName, participant.status,
-                        participant.showPhoto, participant.showInterests ? List.copyOf(participant.interests) : null))
+
+        return participants.values()
+                .stream()
+                .map(participant ->
+                        new ActivityParticipantView(
+                                participant.displayName,
+                                participant.status,
+                                participant.showPhoto,
+                                participant.showInterests
+                                        ? List.copyOf(participant.interests)
+                                        : null
+                        )
+                )
                 .toList();
     }
 
     private static final class ParticipantAccumulator {
+
         private final String displayName;
         private final ActivityEnrollmentStatus status;
         private final boolean showPhoto;
         private final boolean showInterests;
-        private final LinkedHashSet<String> interests = new LinkedHashSet<>();
 
-        private ParticipantAccumulator(String displayName, ActivityEnrollmentStatus status,
-                                       boolean showPhoto, boolean showInterests) {
+        private final LinkedHashSet<String> interests =
+                new LinkedHashSet<>();
+
+        private ParticipantAccumulator(
+                String displayName,
+                ActivityEnrollmentStatus status,
+                boolean showPhoto,
+                boolean showInterests
+        ) {
+
             this.displayName = displayName;
             this.status = status;
             this.showPhoto = showPhoto;
@@ -202,18 +416,62 @@ public class ActivityManagementService {
         }
     }
 
-    private Map<UUID, Long> confirmedCounts(Collection<Activity> activities) {
-        List<UUID> activityIds = activities.stream().map(Activity::getId).toList();
-        return enrollmentRepository.countOccupiedByActivityIds(activityIds, ActivityEnrollmentStatus.CONFIRMED)
-                .stream().collect(Collectors.toMap(row -> row.getActivityId(), row -> row.getOccupiedSlots()));
+    private Map<UUID, Long> confirmedCounts(
+            Collection<Activity> activities
+    ) {
+
+        List<UUID> activityIds = activities.stream()
+                .map(Activity::getId)
+                .toList();
+
+        return enrollmentRepository
+                .countOccupiedByActivityIds(
+                        activityIds,
+                        ActivityEnrollmentStatus.CONFIRMED
+                )
+                .stream()
+                .collect(Collectors.toMap(
+                        row -> row.getActivityId(),
+                        row -> row.getOccupiedSlots()
+                ));
     }
 
-    private static ActivityManagementView toView(Activity activity, long confirmed) {
+    private static ActivityManagementView toView(
+            Account creator,
+            Activity activity,
+            long confirmed,
+            Instant now
+    ) {
+
         int occupied = Math.toIntExact(confirmed);
-        return new ActivityManagementView(activity.getId(), activity.getTitle(), activity.getCategory(),
-                activity.getDescription(), activity.getStartsAt(), activity.getDurationMinutes(),
-                activity.getCapacity(), occupied, Math.max(0, activity.getCapacity() - occupied),
-                activity.getLocation(), activity.getCommune(), activity.getLocationLatitude(),
-                activity.getLocationLongitude(), activity.getAccessibilityOptions(), activity.getStatus());
+
+        boolean reminderDot = ActivityReminderPolicy
+                .shouldShowCreatorReminder(
+                        creator,
+                        activity,
+                        now
+                );
+
+        return new ActivityManagementView(
+                activity.getId(),
+                activity.getTitle(),
+                activity.getCategory(),
+                activity.getDescription(),
+                activity.getStartsAt(),
+                activity.getDurationMinutes(),
+                activity.getCapacity(),
+                occupied,
+                Math.max(
+                        0,
+                        activity.getCapacity() - occupied
+                ),
+                activity.getLocation(),
+                activity.getCommune(),
+                activity.getLocationLatitude(),
+                activity.getLocationLongitude(),
+                activity.getAccessibilityOptions(),
+                activity.getStatus(),
+                reminderDot
+        );
     }
 }
