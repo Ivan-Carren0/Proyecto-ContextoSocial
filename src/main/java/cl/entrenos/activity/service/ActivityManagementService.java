@@ -11,6 +11,7 @@ import cl.entrenos.activity.persistence.ActivityCancellationNoticeRepository;
 import cl.entrenos.activity.persistence.ActivityEnrollmentRepository;
 import cl.entrenos.activity.persistence.ActivityParticipantProjection;
 import cl.entrenos.activity.persistence.ActivityRepository;
+import cl.entrenos.trust.persistence.AccountBlockRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,6 +46,7 @@ public class ActivityManagementService {
     private final ActivityEnrollmentRepository enrollmentRepository;
     private final ActivityCancellationNoticeRepository noticeRepository;
     private final OrganizationPostService organizationPostService;
+    private final AccountBlockRepository accountBlockRepository;
     private final Clock clock;
 
     public ActivityManagementService(
@@ -53,6 +55,7 @@ public class ActivityManagementService {
             ActivityEnrollmentRepository enrollmentRepository,
             ActivityCancellationNoticeRepository noticeRepository,
             OrganizationPostService organizationPostService,
+            AccountBlockRepository accountBlockRepository,
             Clock clock
     ) {
 
@@ -61,6 +64,7 @@ public class ActivityManagementService {
         this.enrollmentRepository = enrollmentRepository;
         this.noticeRepository = noticeRepository;
         this.organizationPostService = organizationPostService;
+        this.accountBlockRepository = accountBlockRepository;
         this.clock = clock;
     }
 
@@ -318,9 +322,7 @@ public class ActivityManagementService {
         if (activity.getCreator().getId().equals(viewer.getId())) {
 
             return toParticipantViews(
-                    enrollmentRepository.findParticipantsForActivity(
-                            activityId
-                    )
+                    visibleToViewer(enrollmentRepository.findParticipantsForActivity(activityId), viewer.getId())
             );
         }
 
@@ -343,11 +345,38 @@ public class ActivityManagementService {
         }
 
         return toParticipantViews(
-                enrollmentRepository
-                        .findConfirmedParticipantsForActivity(
-                                activityId
-                        )
+                visibleToViewer(enrollmentRepository.findConfirmedParticipantsForActivity(activityId), viewer.getId())
         );
+    }
+
+    /** Cancels a published activity for an administrator-confirmed violation and records its notice outbox. */
+    @Transactional
+    public int cancelForConfirmedViolation(UUID activityId) {
+        Activity activity = activityRepository.findByIdForUpdate(activityId)
+                .orElseThrow(ActivityNotFoundException::new);
+        if (activity.getStatus() != ActivityStatus.PUBLISHED) return 0;
+        OffsetDateTime occurredAt = OffsetDateTime.ofInstant(clock.instant(), ZoneOffset.UTC);
+        List<ActivityCancellationNotice> notices = enrollmentRepository
+                .findConfirmedCancellationRecipients(List.of(activityId)).stream()
+                .map(row -> new ActivityCancellationNotice(activityId, row.getPersonId(), row.getEmail(),
+                        row.getActivityTitle(), occurredAt))
+                .toList();
+        if (!activity.cancelByCreator()) return 0;
+        if (!notices.isEmpty()) noticeRepository.saveAllAndFlush(notices);
+        enrollmentRepository.cancelConfirmedForActivity(activityId, occurredAt);
+        return notices.size();
+    }
+
+    private List<ActivityParticipantProjection> visibleToViewer(
+            List<ActivityParticipantProjection> rows, UUID viewerId) {
+        if (rows.isEmpty()) return rows;
+        List<UUID> participantIds = rows.stream().map(ActivityParticipantProjection::getPersonId)
+                .filter(id -> !id.equals(viewerId)).distinct().toList();
+        if (participantIds.isEmpty()) return rows;
+        java.util.Set<UUID> participantsWhoBlockedViewer = java.util.Set.copyOf(
+                accountBlockRepository.findActiveBlockerIdsAmong(participantIds, viewerId));
+        if (participantsWhoBlockedViewer.isEmpty()) return rows;
+        return rows.stream().filter(row -> !participantsWhoBlockedViewer.contains(row.getPersonId())).toList();
     }
 
     private static List<ActivityParticipantView> toParticipantViews(

@@ -84,4 +84,12 @@ public class AccountBlock {
         unblockedAt = null;
         updatedAt = Objects.requireNonNull(now, "now");
     }
+
+    public UUID getId() { return id; }
+    public Account getBlocker() { return blocker; }
+    public Account getBlocked() { return blocked; }
+    public boolean isActive() { return active; }
+    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public OffsetDateTime getUpdatedAt() { return updatedAt; }
+    public OffsetDateTime getUnblockedAt() { return unblockedAt; }
 }

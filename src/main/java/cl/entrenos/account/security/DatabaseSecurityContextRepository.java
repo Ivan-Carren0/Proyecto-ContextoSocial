@@ -82,6 +82,7 @@ public class DatabaseSecurityContextRepository implements SecurityContextReposit
                         + "JOIN account a ON a.id = s.account_id "
                         + "WHERE s.session_hash = ? AND s.expires_at > ? "
                         + "AND a.status = 'ACTIVE' "
+                        + "AND a.moderation_blocked = FALSE "
                         + "AND (a.email_verified = TRUE OR a.account_type = 'ORGANIZATION') "
                         + "AND a.admin_approved = TRUE",
                 (resultSet, rowNumber) ->
@@ -223,6 +224,7 @@ public class DatabaseSecurityContextRepository implements SecurityContextReposit
                         + "JOIN account a ON a.id = s.account_id "
                         + "WHERE s.session_hash = ? AND s.expires_at > ? "
                         + "AND a.status = 'ACTIVE' "
+                        + "AND a.moderation_blocked = FALSE "
                         + "AND (a.email_verified = TRUE OR a.account_type = 'ORGANIZATION') "
                         + "AND a.admin_approved = TRUE",
                 Integer.class,

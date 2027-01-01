@@ -91,7 +91,8 @@ public interface ActivityEnrollmentRepository extends JpaRepository<ActivityEnro
             @Param("horizon") OffsetDateTime horizon);
 
     @Query("""
-            select enrollment.person.id as personId,
+            select enrollment.activity.id as activityId,
+                   enrollment.person.id as personId,
                    enrollment.person.emailNormalized as email,
                    enrollment.activity.title as activityTitle
             from ActivityEnrollment enrollment
