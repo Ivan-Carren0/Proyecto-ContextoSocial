@@ -82,6 +82,18 @@ public class AuthRateLimitService {
     }
 
     @Transactional
+    public boolean allowEmergencyAlertRequest(UUID ownerId) {
+        return ownerId != null
+                && consume(List.of(hash("emergency:owner:" + ownerId)));
+    }
+
+    @Transactional
+    public boolean allowEmergencyAlertResponse(UUID recipientId) {
+        return recipientId != null
+                && consume(List.of(hash("emergency:response:" + recipientId)));
+    }
+
+    @Transactional
     public void clearSuccessfulLogin(String email) {
 
         String normalizedEmail =

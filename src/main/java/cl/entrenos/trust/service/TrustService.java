@@ -3,6 +3,7 @@ package cl.entrenos.trust.service;
 import cl.entrenos.account.domain.Account;
 import cl.entrenos.account.persistence.AccountRepository;
 import cl.entrenos.account.security.AuthRateLimitService;
+import cl.entrenos.emergency.service.EmergencyAlertService;
 import cl.entrenos.account.service.EmailAddressNormalizer;
 import cl.entrenos.account.service.PersonProfileService;
 import cl.entrenos.account.service.TokenHasher;
@@ -38,6 +39,8 @@ import java.util.UUID;
 @Service
 public class TrustService {
 
+    private static final int MAX_ACTIVE_EMERGENCY_ALERT_RECIPIENTS = 10;
+
     private final AccountRepository accountRepository;
     private final TrustInvitationRepository invitationRepository;
     private final TrustRelationshipRepository relationshipRepository;
@@ -53,6 +56,7 @@ public class TrustService {
     private final Validator validator;
     private final Clock clock;
     private final TransactionTemplate transactions;
+    private final EmergencyAlertService emergencyAlertService;
 
     public TrustService(
             AccountRepository accountRepository,
@@ -69,7 +73,8 @@ public class TrustService {
             AuthRateLimitService rateLimitService,
             Validator validator,
             Clock clock,
-            PlatformTransactionManager transactionManager) {
+            PlatformTransactionManager transactionManager,
+            EmergencyAlertService emergencyAlertService) {
 
         this.accountRepository = accountRepository;
         this.invitationRepository = invitationRepository;
@@ -85,6 +90,7 @@ public class TrustService {
         this.rateLimitService = rateLimitService;
         this.validator = validator;
         this.clock = clock;
+        this.emergencyAlertService = emergencyAlertService;
 
         this.transactions =
                 new TransactionTemplate(transactionManager);
@@ -391,10 +397,28 @@ public class TrustService {
             throw accessDenied();
         }
 
+        Set<TrustPermissionCategory> previousPermissions = relationship.getPermissions();
+        boolean grantingEmergencyAlerts = !previousPermissions.contains(
+                TrustPermissionCategory.EMERGENCY_ALERTS)
+                && permissions.contains(TrustPermissionCategory.EMERGENCY_ALERTS);
+        if (grantingEmergencyAlerts
+                && relationshipRepository.countByOwner_IdAndStateAndPermission(
+                owner.getId(), TrustRelationshipState.ACTIVE,
+                TrustPermissionCategory.EMERGENCY_ALERTS)
+                >= MAX_ACTIVE_EMERGENCY_ALERT_RECIPIENTS) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Ya alcanzaste el máximo de 10 personas de confianza con permiso de alertas SOS.");
+        }
+
         relationship.replacePermissions(permissions, now());
 
-        return toRelationshipView(
-                relationshipRepository.saveAndFlush(relationship));
+        TrustRelationship saved = relationshipRepository.saveAndFlush(relationship);
+        if (previousPermissions.contains(TrustPermissionCategory.EMERGENCY_ALERTS)
+                && !permissions.contains(TrustPermissionCategory.EMERGENCY_ALERTS)) {
+            emergencyAlertService.onEmergencyPermissionRevoked(relationshipId);
+        }
+        return toRelationshipView(saved);
     }
 
     @Transactional
@@ -410,9 +434,14 @@ public class TrustService {
 
         requireOwner(owner, relationship);
 
+        boolean hadEmergencyPermission = relationship.hasPermission(
+                TrustPermissionCategory.EMERGENCY_ALERTS);
         relationship.revoke(now());
 
         relationshipRepository.saveAndFlush(relationship);
+        if (hadEmergencyPermission) {
+            emergencyAlertService.onEmergencyPermissionRevoked(relationshipId);
+        }
     }
 
     @Transactional(readOnly = true)
@@ -449,6 +478,7 @@ public class TrustService {
 
             case FRIENDSHIPS -> readFriendships(ownerId);
             case BLOCKED_USERS -> readBlockedUsers(ownerId);
+            case EMERGENCY_ALERTS -> throw accessDenied();
         };
     }
 

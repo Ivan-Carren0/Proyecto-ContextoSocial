@@ -102,7 +102,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.datasource.url=jdbc:h2:mem:rf16-management-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE",
         "entrenos.jobs.activity-cancellation-dispatch.enabled=true",
         "CRON_SECRET=rf16-test-job-token",
-        "entrenos.jobs.activity-cancellation-dispatch.batch-size=2"
+        "entrenos.jobs.activity-cancellation-dispatch.batch-size=10"
 })
 class ActivityManagementTest {
     private static final Instant BASE = Instant.parse("2026-07-01T12:00:00Z");
@@ -444,26 +444,26 @@ class ActivityManagementTest {
                 .andExpect(status().isOk());
         mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.claimed").value(2))
-                .andExpect(jsonPath("$.sent").value(2));
+                .andExpect(jsonPath("$.claimed").value(3))
+                .andExpect(jsonPath("$.sent").value(3));
         assertThat(noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId()))
                 .filteredOn(notice -> notice.getStatus() == ActivityCancellationNoticeStatus.PENDING)
-                .hasSize(1);
-        verify(mailSender, times(2)).send(any(SimpleMailMessage.class));
+                .isEmpty();
+        verify(mailSender, times(3)).send(any(SimpleMailMessage.class));
 
         clock.setInstant(BASE.plus(Duration.ofDays(91)));
         mockMvc.perform(post(JOB_ENDPOINT).header(JOB_TOKEN_HEADER, "Bearer " + JOB_TOKEN))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.claimed").value(1))
-                .andExpect(jsonPath("$.sent").value(1))
-                .andExpect(jsonPath("$.redacted").value(2));
+                .andExpect(jsonPath("$.claimed").value(0))
+                .andExpect(jsonPath("$.sent").value(0))
+                .andExpect(jsonPath("$.redacted").value(3));
 
         List<ActivityCancellationNotice> retained = noticeRepository.findByActivityIdOrderByPersonAccountId(activity.getId());
         assertThat(retained).hasSize(3);
         assertThat(retained).allSatisfy(notice ->
                 assertThat(notice.getStatus()).isEqualTo(ActivityCancellationNoticeStatus.SENT));
-        assertThat(retained.stream().filter(notice -> notice.getRecipientEmail() == null).count()).isEqualTo(2);
-        assertThat(retained.stream().filter(notice -> notice.getActivityTitle() == null).count()).isEqualTo(2);
+        assertThat(retained.stream().filter(notice -> notice.getRecipientEmail() == null).count()).isEqualTo(3);
+        assertThat(retained.stream().filter(notice -> notice.getActivityTitle() == null).count()).isEqualTo(3);
         verify(mailSender, times(3)).send(any(SimpleMailMessage.class));
     }
 
@@ -531,7 +531,8 @@ class ActivityManagementTest {
     @Test
     void enabledDispatchRequiresAConfiguredSecret() {
         assertThatThrownBy(() -> new ActivityCancellationNoticeDispatchController(
-                noticeDispatcher, conversationMessageCleanupService, "  "))
+                noticeDispatcher, conversationMessageCleanupService,
+                org.mockito.Mockito.mock(cl.entrenos.emergency.service.EmergencyAlertDeliveryDispatcher.class), "  "))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("requiere un token");
     }

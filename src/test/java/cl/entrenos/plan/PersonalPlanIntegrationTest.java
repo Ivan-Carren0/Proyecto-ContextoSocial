@@ -160,7 +160,7 @@ class PersonalPlanIntegrationTest {
     }
 
     @Test
-    void flywayAppliesV1ThroughV20AndCreatesRequiredTables() {
+    void flywayAppliesV1ThroughV21AndCreatesRequiredTables() {
 
         List<String> versions = jdbcTemplate.queryForList("""
                 SELECT version
@@ -173,7 +173,7 @@ class PersonalPlanIntegrationTest {
         assertThat(versions).containsExactly(
                 "1", "2", "3", "4", "5",
                 "6", "7", "8", "9", "10",
-                "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"
+                "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"
         );
 
         Integer tables = jdbcTemplate.queryForObject("""

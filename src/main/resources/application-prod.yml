@@ -14,3 +14,5 @@ entrenos:
       enabled: true
       token: ${CRON_SECRET:}
       batch-size: ${ENTRENOS_ACTIVITY_CANCELLATION_DISPATCH_BATCH_SIZE:10}
+    emergency-alert-dispatch:
+      batch-size: ${ENTRENOS_EMERGENCY_ALERT_DISPATCH_BATCH_SIZE:2}
