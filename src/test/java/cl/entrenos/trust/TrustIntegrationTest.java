@@ -135,7 +135,7 @@ class TrustIntegrationTest {
     }
 
     @Test
-    void flywayAppliesV1ThroughV20AndCreatesTrustTables() {
+    void flywayAppliesV1ThroughV21AndCreatesTrustAndEmergencyTables() {
 
         List<String> versions = jdbcTemplate.queryForList("""
                 SELECT version
@@ -147,7 +147,7 @@ class TrustIntegrationTest {
 
         assertThat(versions).containsExactly(
                 "1", "2", "3", "4", "5", "6", "7", "8",
-                "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"
+                "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"
         );
 
         Integer tables = jdbcTemplate.queryForObject("""
@@ -158,11 +158,13 @@ class TrustIntegrationTest {
                     'trust_relationship',
                 'trust_permission',
                 'friendship',
-                'account_block'
+                    'account_block',
+                    'emergency_alert',
+                    'emergency_alert_delivery'
                 )
                 """, Integer.class);
 
-        assertThat(tables).isEqualTo(5);
+        assertThat(tables).isEqualTo(7);
     }
 
     @Test
@@ -268,6 +270,58 @@ class TrustIntegrationTest {
 
         decision(trustedPerson, invitation, "ACCEPT")
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void limitsEmergencyAlertPermissionToTenActiveRelationshipsAndReleasesSlots()
+            throws Exception {
+
+        List<UUID> relationshipIds = new java.util.ArrayList<>();
+        for (int index = 1; index <= 11; index++) {
+            if (index == 6 || index == 11) {
+                clock.setInstant(clock.instant().plus(16, ChronoUnit.MINUTES));
+            }
+
+            Account recipient = createPerson("Contacto SOS " + index, randomEmail());
+            Invitation invitation = invite(owner, recipient.getEmailNormalized());
+            UUID relationshipId = accept(recipient, invitation);
+            relationshipIds.add(relationshipId);
+
+            if (index <= 10) {
+                permissions(owner, relationshipId, "EMERGENCY_ALERTS")
+                        .andExpect(status().isOk());
+            } else {
+                permissions(owner, relationshipId, "EMERGENCY_ALERTS")
+                        .andExpect(status().isConflict());
+            }
+        }
+
+        assertThat(activeEmergencyPermissionCount(owner)).isEqualTo(10);
+
+        permissions(owner, relationshipIds.getFirst(),
+                "EMERGENCY_ALERTS", "PUBLIC_PROFILES")
+                .andExpect(status().isOk());
+        assertThat(activeEmergencyPermissionCount(owner)).isEqualTo(10);
+
+        permissions(owner, relationshipIds.getFirst(), "PUBLIC_PROFILES")
+                .andExpect(status().isOk());
+        assertThat(activeEmergencyPermissionCount(owner)).isEqualTo(9);
+
+        permissions(owner, relationshipIds.getLast(), "EMERGENCY_ALERTS")
+                .andExpect(status().isOk());
+        assertThat(activeEmergencyPermissionCount(owner)).isEqualTo(10);
+    }
+
+    private long activeEmergencyPermissionCount(Account account) {
+        return jdbcTemplate.queryForObject("""
+                SELECT COUNT(*)
+                FROM trust_permission permission
+                JOIN trust_relationship relationship
+                  ON relationship.id = permission.relationship_id
+                WHERE relationship.owner_account_id = ?
+                  AND relationship.state = 'ACTIVE'
+                  AND permission.category = 'EMERGENCY_ALERTS'
+                """, Long.class, account.getId());
     }
 
     @Test

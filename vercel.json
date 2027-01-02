@@ -7,5 +7,20 @@
       "path": "/internal/jobs/activity-cancellation-notices",
       "requestMethod": "POST"
     }
+  },
+  "daemons": {
+    "emergency-alert-worker": {
+      "root": ".",
+      "entrypoint": "Dockerfile.emergency-worker",
+      "instances": {
+        "gru1": 1
+      },
+      "resources": {
+        "requests": {
+          "memory": "1Gi"
+        }
+      },
+      "terminationGracePeriodSeconds": 30
+    }
   }
 }

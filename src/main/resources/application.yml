@@ -51,6 +51,11 @@ entrenos:
       token: ${CRON_SECRET:}
       batch-size: ${ENTRENOS_ACTIVITY_CANCELLATION_DISPATCH_BATCH_SIZE:10}
       sent-snapshot-retention: ${ENTRENOS_ACTIVITY_CANCELLATION_SENT_RETENTION:P90D}
+    emergency-alert-dispatch:
+      batch-size: ${ENTRENOS_EMERGENCY_ALERT_DISPATCH_BATCH_SIZE:2}
+    emergency-alert-worker:
+      enabled: ${ENTRENOS_EMERGENCY_ALERT_WORKER_ENABLED:false}
+      idle-poll-interval: ${ENTRENOS_EMERGENCY_ALERT_WORKER_IDLE_POLL_INTERVAL:PT2S}
   registration:
     verification-token-ttl: PT24H
     verification-resend-cooldown: PT1M

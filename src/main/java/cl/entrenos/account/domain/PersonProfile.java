@@ -56,10 +56,10 @@ public class PersonProfile {
     @Column(name = "location_enabled", nullable = false)
     private boolean locationEnabled;
 
-    @Column(name = "approximate_latitude", precision = 4, scale = 2)
+    @Column(name = "approximate_latitude", precision = 6, scale = 4)
     private BigDecimal approximateLatitude;
 
-    @Column(name = "approximate_longitude", precision = 5, scale = 2)
+    @Column(name = "approximate_longitude", precision = 7, scale = 4)
     private BigDecimal approximateLongitude;
 
     @ElementCollection(fetch = FetchType.EAGER)

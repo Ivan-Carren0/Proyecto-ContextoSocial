@@ -592,13 +592,13 @@ class ModerationIntegrationTest {
     }
 
     @Test
-    void flywayAppliesV1ThroughV20WithoutChangingEarlierVersions() {
+    void flywayAppliesV1ThroughV21WithoutChangingEarlierVersions() {
         List<String> versions = jdbcTemplate.queryForList("""
                 select version from flyway_schema_history
                 where success = true and version is not null order by installed_rank
                 """, String.class);
         assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
-                "11", "12", "13", "14", "15", "16", "17", "18", "19", "20");
+                "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21");
         assertThat(jdbcTemplate.queryForObject("""
                 select count(*) from information_schema.columns
                 where lower(table_name) = 'account' and lower(column_name) = 'moderation_blocked'

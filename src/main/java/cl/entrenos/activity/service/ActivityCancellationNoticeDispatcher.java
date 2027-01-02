@@ -1,5 +1,6 @@
 package cl.entrenos.activity.service;
 
+import cl.entrenos.jobs.DispatchBudget;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -48,12 +49,32 @@ public class ActivityCancellationNoticeDispatcher {
     }
 
     public DispatchResult dispatchOneBatch() {
+        return dispatchOneBatch(batchSize, DispatchBudget.unbounded());
+    }
+
+    public DispatchResult dispatchOneBatch(int maxNotices) {
+        return dispatchOneBatch(maxNotices, DispatchBudget.unbounded());
+    }
+
+    public DispatchResult dispatchOneBatch(DispatchBudget budget) {
+        return dispatchOneBatch(batchSize, budget);
+    }
+
+    public DispatchResult dispatchOneBatch(int maxNotices, DispatchBudget budget) {
+        if (maxNotices < 1) {
+            throw new IllegalArgumentException("El lote de avisos debe contener al menos una fila.");
+        }
+        java.util.Objects.requireNonNull(budget, "budget");
+        int boundedBatchSize = Math.min(batchSize, maxNotices);
         OffsetDateTime now = nowUtc();
         int claimed = 0;
         int sent = 0;
         int failed = 0;
 
-        for (int index = 0; index < batchSize; index++) {
+        for (int index = 0; index < boundedBatchSize; index++) {
+            if (!budget.canStartEmailAttempt()) {
+                break;
+            }
             var batch = noticeTransactions.claimDueBatch(nowUtc(), 1);
             if (batch.isEmpty()) {
                 break;
